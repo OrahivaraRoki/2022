@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Rule Name="DebuggerGeneralProperties" DisplayName="Общие свойства отладчика" Description="Общие параметры отладчика" xmlns="http://schemas.microsoft.com/build/2009/properties">
+    <Rule.DataSource>
+        <DataSource Persistence="UserFile" SourceOfDefaultValue="AfterContext"/>
+    </Rule.DataSource>
+
+    <Rule.Categories>
+        <Category Name="StartAction" DisplayName="Действие при запуске" Description="Действие при запуске"/>
+        <Category Name="StartOptions" DisplayName="Параметры запуска" Description="Параметры запуска"/>
+        <Category Name="DebuggerType" DisplayName="Тип отладчика" Description="Тип отладчика"/>
+        <Category Name="PackageLayout" DisplayName="Макет пакета" Description="Макет пакета"/>
+    </Rule.Categories>
+
+    <BoolProperty Name="DoNotLaunchApp" DisplayName="Не запускать, но отлаживать код при запуске" Category="StartAction" Description="Указывает, запускать приложение сразу или дождаться его запуска и начинать отладку после этого."/>
+
+    <BoolProperty Name="AllowLocalNetworkLoopback" DisplayName="Разрешить петлевой адрес в локальной сети" Category="StartAction" Description="Позволяет при отладке приложений Microsoft Store использовать локальные службы, отлаживать сетевой трафик и связываться с компонентами на том же компьютере по локальным петлевым адресам."/>
+
+    <StringProperty Name="DebuggerFlavor" Visible="false"/>
+
+    <StringProperty Name="CommandLineArguments" DisplayName="Аргументы командной строки" Category="StartOptions" Description="Разрешает указывать аргументы командной строки, передаваемые приложению при запуске">
+    </StringProperty>
+
+    <BoolProperty Name="AlwaysReinstall" Category="StartOptions"/>
+    <BoolProperty Name="DeployOptionalPackages" Category="StartOptions"/>
+
+    <EnumProperty Name="DebuggerType" Category="DebuggerType" Description="Указывает, какой отладчик нужно включить. Если выбран смешанный режим, будут вызываться отладчики как для управляемого, так и для машинного кода.">
+        <EnumValue Name="NativeOnly" DisplayName="Только машинный код" Description="Только машинный код"/>
+        <EnumValue Name="ManagedOnly" DisplayName="Только управляемый код" Description="Только управляемый код"/>
+        <EnumValue Name="Script" DisplayName="Только скрипт" Description="Только скрипт"/>
+        <EnumValue Name="Mixed" DisplayName="Смешанный (управляемый и машинный)" Description="Смешанный (управляемый и машинный)"/>
+        <EnumProperty.Metadata>
+            <NameValuePair Name="IsDebugType" Value="true"/>
+        </EnumProperty.Metadata>
+    </EnumProperty>
+    
+    <EnumProperty Name="BackgroundTaskDebugEngines" Category="DebuggerType" Description="Указывает, какой отладчик нужно включить. Если выбран смешанный режим, используются отладчики как для управляемого, так и для машинного кода.">
+        <EnumValue Name="NativeOnly" DisplayName="Только машинный код" Description="Только машинный код"/>
+        <EnumValue Name="DesktopClr" DisplayName="Среда CLR для настольных ПК" Description="Только среда CLR для настольных ПК"/>
+        <EnumValue Name="CoreClr" DisplayName="Основная среда CLR" Description="Только основная среда CLR"/>
+        <EnumValue Name="Script" DisplayName="Только скрипт" Description="Только скрипт"/>
+        <EnumValue Name="CoreClrAndNative" DisplayName="Основная среда CLR и машинный код" Description="Основная среда CLR и смешанный машинный код"/>
+        <EnumValue Name="DesktopClrAndNative" DisplayName="Среда CLR для настольных компьютеров и машинный код" Description="Среда CLR для настольных компьютеров и смешанный машинный код"/>
+        <EnumProperty.Metadata>
+            <NameValuePair Name="IsDebugType" Value="true"/>
+        </EnumProperty.Metadata>
+    </EnumProperty>
+    
+    <StringProperty Name="LayoutDir" Category="PackageLayout" Description="Расположение макета пакета, в которое будут копироваться двоичные выходные данные. Это расположение может также содержать недвоичные ресурсы проекта."/>
+    
+    <StringProperty Name="SymbolsPath" DisplayName="Путь поиска символов" Description="Путь поиска используется отладчиком для поиска символов."/>
+
+    <EnumProperty Name="ImageClrType" Visible="false">
+        <EnumProperty.DataSource>
+            <DataSource Persistence="UserFile" HasConfigurationCondition="false" PersistedName="_TargetImageClrType" SourceOfDefaultValue="AfterContext"/>
+        </EnumProperty.DataSource>
+        <EnumValue Name="Native" DisplayName="Машинный образ" Description="Исполняемый образ для отладки является полностью родным приложением."/>
+        <EnumValue Name="Mixed" DisplayName="Смешанный образ" Description="Исполняемый образ для отладки — это сочетание машинного и управляемого кода."/>
+        <EnumValue Name="Managed" DisplayName="Управляемый образ" Description="Исполняемый образ для отладки является полностью управляемым приложением."/>
+    </EnumProperty>
+</Rule>

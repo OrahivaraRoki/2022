@@ -1,0 +1,153 @@
+/***
+ * Unified Settings Registration for XAML Hot Reload settings.
+ */
+{
+  "properties": {
+    "debugging.xamlHotReload.enableXamlHotReload": {
+      "type": "boolean",
+      "title": "@Debugging_XamlHotReload_EnableXamlHotReload;{8291c340-36b8-4c91-8c40-cce75398ff75}",
+      "default": true,
+      "migration": {
+        "pass": {
+          "input": {
+            "store": "VsUserSettingsRegistry",
+            "path": "debugger\\EnableXamlVisualDiagnostics"
+          }
+        }
+      }
+    },
+    "debugging.xamlHotReload.enableWpf": {
+      "type": "boolean",
+      "title": "@Debugging_XamlHotReload_EnableWpf;{8291c340-36b8-4c91-8c40-cce75398ff75}",
+      "default": true,
+      "enableWhen": "${config:debugging.xamlHotReload.enableXamlHotReload}==\u0027true\u0027",
+      "migration": {
+        "pass": {
+          "input": {
+            "store": "VsUserSettingsRegistry",
+            "path": "debugger\\XamlVisualDiagnosticsIsWpfEnabled"
+          }
+        }
+      }
+    },
+    "debugging.xamlHotReload.enableUwp": {
+      "type": "boolean",
+      "title": "@Debugging_XamlHotReload_EnableUwp;{8291c340-36b8-4c91-8c40-cce75398ff75}",
+      "default": true,
+      "enableWhen": "${config:debugging.xamlHotReload.enableXamlHotReload}==\u0027true\u0027",
+      "migration": {
+        "pass": {
+          "input": {
+            "store": "VsUserSettingsRegistry",
+            "path": "debugger\\XamlVisualDiagnosticsIsUwpEnabled"
+          }
+        }
+      }
+    },
+    "debugging.xamlHotReload.enableWinui": {
+      "type": "boolean",
+      "title": "@Debugging_XamlHotReload_EnableWinUI;{8291c340-36b8-4c91-8c40-cce75398ff75}",
+      "default": true,
+      "enableWhen": "${config:debugging.xamlHotReload.enableXamlHotReload}==\u0027true\u0027",
+      "migration": {
+        "pass": {
+          "input": {
+            "store": "VsUserSettingsRegistry",
+            "path": "debugger\\XamlVisualDiagnosticsIsWinUIEnabled"
+          }
+        }
+      }
+    },
+    "debugging.xamlHotReload.enableMaui": {
+      "type": "boolean",
+      "title": "@Debugging_XamlHotReload_EnableMaui;{8291c340-36b8-4c91-8c40-cce75398ff75}",
+      "default": true,
+      "enableWhen": "${config:debugging.xamlHotReload.enableXamlHotReload}==\u0027true\u0027",
+      "migration": {
+        "pass": {
+          "input": {
+            "store": "VsUserSettingsRegistry",
+            "path": "debugger\\XamlVisualDiagnosticsIsMauiEnabled"
+          }
+        }
+      }
+    },
+    "debugging.xamlHotReload.applyOnSave": {
+      "type": "boolean",
+      "title": "@Debugging_XamlHotReload_ApplyOnSave;{8291c340-36b8-4c91-8c40-cce75398ff75}",
+      "default": false,
+      "enableWhen": "${config:debugging.xamlHotReload.enableXamlHotReload}==\u0027true\u0027",
+      "migration": {
+        "pass": {
+          "input": {
+            "store": "VsUserSettingsRegistry",
+            "path": "debugger\\XamlVisualDiagnosticsIsHotReloadOnSaveEnabled"
+          }
+        }
+      }
+    },
+    "debugging.xamlHotReload.justMyXaml": {
+      "type": "boolean",
+      "title": "@Debugging_XamlHotReload_JustMyXaml;{8291c340-36b8-4c91-8c40-cce75398ff75}",
+      "default": true,
+      "enableWhen": "${config:debugging.xamlHotReload.enableXamlHotReload}==\u0027true\u0027",
+      "migration": {
+        "pass": {
+          "input": {
+            "store": "VsUserSettingsRegistry",
+            "path": "debugger\\XamlVisualDiagnosticsIsJustMyXamlEnabled"
+          }
+        }
+      }
+    },
+    "debugging.xamlHotReload.previewSelected": {
+      "type": "boolean",
+      "title": "@Debugging_XamlHotReload_PreviewSelected;{8291c340-36b8-4c91-8c40-cce75398ff75}",
+      "default": false,
+      "enableWhen": "${config:debugging.xamlHotReload.enableXamlHotReload}==\u0027true\u0027",
+      "migration": {
+        "pass": {
+          "input": {
+            "store": "VsUserSettingsRegistry",
+            "path": "debugger\\XamlVisualDiagnosticsIsPreviewSelectedEnabled"
+          }
+        }
+      }
+    },
+    "debugging.xamlHotReload.inAppSelectionAutoOff": {
+      "type": "boolean",
+      "title": "@Debugging_XamlHotReload_InAppSelectionAutoOff;{8291c340-36b8-4c91-8c40-cce75398ff75}",
+      "default": true,
+      "enableWhen": "${config:debugging.xamlHotReload.enableXamlHotReload}==\u0027true\u0027",
+      "migration": {
+        "pass": {
+          "input": {
+            "store": "VsUserSettingsRegistry",
+            "path": "debugger\\XamlVisualDiagnosticsIsInAppSelectionAutoOff"
+          }
+        }
+      }
+    },
+    "debugging.xamlHotReload.inAppToolbar": {
+      "type": "boolean",
+      "title": "@Debugging_XamlHotReload_InAppToolbar;{8291c340-36b8-4c91-8c40-cce75398ff75}",
+      "default": true,
+      "enableWhen": "${config:debugging.xamlHotReload.enableXamlHotReload}==\u0027true\u0027",
+      "migration": {
+        "pass": {
+          "input": {
+            "store": "VsUserSettingsRegistry",
+            "path": "debugger\\XamlVisualDiagnosticsIsInAppMenuEnabled"
+          }
+        }
+      }
+    }
+  },
+  "categories": {
+    "debugging.xamlHotReload": {
+      "title": "@Debugging_XamlHotReload_Category;{8291c340-36b8-4c91-8c40-cce75398ff75}",
+      "legacyOptionPageId": "1EDEEF2C-AB2F-4119-A041-325D980D6861",
+      "helpUri": "https://go.microsoft.com/fwlink/?linkid=2093363"
+    }
+  }
+}

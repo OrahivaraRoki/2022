@@ -1,0 +1,9 @@
+{
+  "categories": {
+    "dotnetMaui": {
+      // The GUID below should match the PackageGuidString property located in the ShellPackage.cs file
+      "title": "@MauiSettings_Category_Maui_Title;{2d510815-1c4e-4210-bd82-3d9d2c56c140}",
+      "canBeVisibleWhenEmpty": true
+    }
+  }
+}

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--Copyright, Microsoft Corporation, All rights reserved.-->
+<Rule Name="WindowsDeviceDebugger" DisplayName="Устройство" PageTemplate="debugger" Order="500" Description="Параметры отладчика устройства Windows Phone" xmlns:sys="clr-namespace:System;assembly=mscorlib" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns="http://schemas.microsoft.com/build/2009/properties">
+
+  <Rule.Metadata>
+    <sys:Guid x:Key="DebugTargetTypeCommandGuid">FEEA6E9D-77D8-423F-9EDE-3970CBB76125</sys:Guid>
+    <sys:UInt32 x:Key="DebugTargetTypeCommandId">0x300</sys:UInt32>
+  </Rule.Metadata>
+  <Rule.DataSource>
+    <DataSource Persistence="UserFile"/>
+  </Rule.DataSource>
+  <Rule.Categories>
+    <Category Name="StartOptions" DisplayName="Параметры запуска" Description="Start Options"/>
+    <Category Name="RemoteOptions" DisplayName="Параметры удаленной работы" Description="Remote Options"/>
+  </Rule.Categories>
+  <EnumProperty Name="DebuggerType" DisplayName="Тип отладчика" Category="StartOptions" F1Keyword="VC.Project.IVCAppHostRemoteDebugPageObject.DebuggerType" Description="Указывает активируемый отладчик. Для выбора доступен только отладчик машинного кода.">
+    <EnumProperty.Metadata>
+      <NameValuePair Name="IsDebugType" Value="true"/>
+    </EnumProperty.Metadata>
+    <EnumValue Name="NativeOnly" DisplayName="Только машинный код" Description="Только машинный код"/>
+  </EnumProperty>
+  <BoolProperty Name="Tombstone" DisplayName="Отметка полного удаления при деактивации" Description="Указывает, нужна ли отметка полного удаления при деактивации."/>
+  <StringProperty Name="LayoutDir" DisplayName="Путь макета пакета" Description="Расположение макета пакета, в которое будут копироваться двоичные выходные данные. Это расположение может также содержать недвоичные ресурсы проекта."/>
+  <StringProperty Name="CommandLineArgs" DisplayName="Аргументы командной строки" Description="Аргументы командной строки, передаваемые в отладчик."/>
+</Rule>

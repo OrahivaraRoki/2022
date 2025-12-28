@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--Copyright, Microsoft Corporation, All rights reserved.-->
+<Rule Name="WindowsAppEmulatorDebugger" DisplayName="Эмулятор" PageTemplate="debugger" Order="100" Description="Параметры отладчика эмулятора приложений Windows" xmlns:sys="clr-namespace:System;assembly=mscorlib" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns="http://schemas.microsoft.com/build/2009/properties">
+
+  <Rule.Metadata>
+    <sys:Guid x:Key="DebugTargetTypeCommandGuid">FEEA6E9D-77D8-423F-9EDE-3970CBB76125</sys:Guid>
+    <sys:UInt32 x:Key="DebugTargetTypeCommandId">0x500</sys:UInt32>
+    <sys:String x:Key="DebugTargetDropdownEnum">WindowsAppEmulatorID</sys:String>
+  </Rule.Metadata>
+  <Rule.DataSource>
+    <DataSource Persistence="UserFile"/>
+  </Rule.DataSource>
+  <DynamicEnumProperty Name="WindowsAppEmulatorID" DisplayName="Цель отладки" EnumProvider="WindowsAppEmulators" Description="Указывает эмулятор, использующийся для отладки. Если эмуляторы не установлены, выберите пункт &quot;Скачать эмулятор 8.2...&quot; в раскрывающемся списке целевых объектов отладки" F1Keyword="VC.Project.IVCAppHostRemoteDebugPageObject.MachineName"/>
+  <BoolProperty Name="DebuggerLaunchApplication" DisplayName="Запустить приложение" F1Keyword="VC.Project.IVCAppHostRemoteDebugPageObject.LaunchApplication" Description="Указывает, нужно ли сразу запускать приложение или же требуется подождать его отладки."/>
+  <EnumProperty Name="DebuggerType" DisplayName="Тип отладчика" F1Keyword="VC.Project.IVCAppHostRemoteDebugPageObject.DebuggerType" Description="Указывает тип кода для отладки.">
+    <EnumProperty.Metadata>
+      <NameValuePair Name="IsDebugType" Value="true"/>
+    </EnumProperty.Metadata>
+    <EnumValue Name="NativeOnly" DisplayName="Только машинный код"/>
+    <EnumValue Name="ManagedOnly" DisplayName="Только управляемый код"/>
+    <EnumValue Name="Mixed" DisplayName="Управляемый и машинный код"/>
+  </EnumProperty>
+  <StringProperty Name="LayoutDir" DisplayName="Путь макета пакета" Description="Расположение макета пакета, в которое будут копироваться двоичные выходные данные. Это расположение может также содержать недвоичные ресурсы проекта."/>
+  <StringProperty Name="CommandLineArgs" DisplayName="Аргументы командной строки" Description="Аргументы командной строки, передаваемые в отладчик."/>
+</Rule>

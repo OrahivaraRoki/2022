@@ -1,0 +1,8 @@
+[$RootKey$\Editors\{A4B51DF8-501B-45AD-A022-1A0D18A2B7B0}] 
+"DeferUntilIntellisenseIsReady"=dword:00000000
+
+[$RootKey$\Editors\{BD7E51C2-2AFC-4557-8606-CDA742914832}] 
+"DeferUntilIntellisenseIsReady"=dword:00000000
+
+[$RootKey$\Editors\{6B79B2C4-8503-4A04-8248-ADCEF2B49CB1}] 
+"DeferUntilIntellisenseIsReady"=dword:00000000 

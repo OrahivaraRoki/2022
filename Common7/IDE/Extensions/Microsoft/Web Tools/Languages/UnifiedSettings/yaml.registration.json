@@ -1,0 +1,57 @@
+﻿// Comments are allowed in this file, both // style and /* */ style
+// Update "CacheTag" in src\Languages\Extensions\Core\Microsoft.WebTools.Languages.Extensions.pkgdef if this file is modified,
+{
+  "properties": {
+    "languages.yaml.general.enableValidation": {
+      "type": "boolean",
+      "title": "@Settings_EnableValidation;{60116bb0-6f13-49e2-a1ce-a185c783b68b}",
+      "default": true,
+      "description": "@Settings_EnableValidation_Description;{60116bb0-6f13-49e2-a1ce-a185c783b68b}",
+      "migration": {
+        "pass": {
+          "input": {
+            "store": "SettingsManager",
+            "path": "TextEditor.YAML.Specific.EnableValidation"
+          }
+        }
+      }
+    },
+    "languages.yaml.general.validationExclusions": {
+      "type": "array",
+      "title": "@Settings_IgnoreValidationForFilesAndGlobPatternsLabel;{60116bb0-6f13-49e2-a1ce-a185c783b68b}",
+      "enableWhen": "${config:languages.yaml.general.enableValidation}=='true'",
+      "items": {
+        "type": "object",
+        "properties": {
+          "exclude": {
+            "type": "string",
+            "title": "@Settings_ExlusionPatterns;{60116bb0-6f13-49e2-a1ce-a185c783b68b}"
+          }
+        }
+      },
+      "default": [
+        {
+          "exclude": "azure-pipelines.y?(a)ml"
+        },
+        {
+          "exclude": "deployment.y?(a)ml"
+        },
+        {
+          "exclude": "ingress.y?(a)ml"
+        },
+        {
+          "exclude": "secrets.y?(a)ml"
+        }
+      ]
+    }
+  },
+  "categories": {
+    "languages.yaml": {
+      "title": "@Settings_Yaml;{60116bb0-6f13-49e2-a1ce-a185c783b68b}"
+    },
+    "languages.yaml.general": {
+      "title": "@Settings_GeneralCategory;{60116bb0-6f13-49e2-a1ce-a185c783b68b}",
+      "legacyOptionPageId": "83c839a2-64b3-44bc-bb7a-4ced7f9fcb55"
+    }
+  }
+}

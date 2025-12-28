@@ -1,0 +1,49 @@
+// Comments are allowed in this file, both // style and /* */ style
+{
+  "properties": {
+    "languages.rest.advanced.response.requestTimeout": {
+      "type": "integer",
+      "title": "@Settings_RequestTimeout;{70a33ee9-3617-487c-a918-66212bc6b2ec}",
+      "description": "@Settings_RequestTimeout_Description;{70a33ee9-3617-487c-a918-66212bc6b2ec}",
+      "default": 20,
+      "transientScopesSupported": false,
+      "migration": {
+        "pass": {
+          "mode": "full",
+          "input": {
+            "store": "SettingsManager",
+            "path": "TextEditor.Rest.Specific.Timeout"
+          }
+        }
+      }
+    },
+    "languages.rest.advanced.validation.enableValidation": {
+      "type": "boolean",
+      "title": "@Settings_EnableValidation;{70a33ee9-3617-487c-a918-66212bc6b2ec}",
+      "description": "@Settings_EnableValidation_Description;{70a33ee9-3617-487c-a918-66212bc6b2ec}",
+      "default": true,
+      "transientScopesSupported": false,
+      "migration": {
+        "pass": {
+          "mode": "full",
+          "input": {
+            "store": "SettingsManager",
+            "path": "TextEditor.Rest.Specific.ValidationEnabled"
+          }
+        }
+      }
+    }
+  },
+  "categories": {
+    "languages.rest.advanced": {
+      "title": "@Settings_AdvancedCategory;{70a33ee9-3617-487c-a918-66212bc6b2ec}",
+      "legacyOptionPageId": "0c011b09-cbde-377f-9cc3-325d1ec31b73"
+    },
+    "languages.rest.advanced.response": {
+      "title": "@Settings_ResponseCategory;{70a33ee9-3617-487c-a918-66212bc6b2ec}"
+    },
+    "languages.rest.advanced.validation": {
+      "title": "@Settings_ValidationCategory;{70a33ee9-3617-487c-a918-66212bc6b2ec}"
+    }
+  }
+}

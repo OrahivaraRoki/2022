@@ -1,0 +1,161 @@
+﻿// Comments are allowed in this file, both // style and /* */ style
+{
+  "properties": {
+    "languages.json.advanced.formatting.bracePositionStyle": {
+      "type": "string",
+      "title": "@Settings_BracePositionStyle;{a6efef5f-be9b-432a-adfe-74a119ab4478}",
+      "default": "semi-expanded",
+      "enum": ["compact", "semi-expanded", "expanded"],
+      "enumItemLabels": [
+        "@Settings_BracePositionCompact;{a6efef5f-be9b-432a-adfe-74a119ab4478}",
+        "@Settings_BracePositionSemiExpanded;{a6efef5f-be9b-432a-adfe-74a119ab4478}",
+        "@Settings_BracePositionExpanded;{a6efef5f-be9b-432a-adfe-74a119ab4478}"
+      ],
+      "description": "@Settings_BracePositionStyle_Description;{a6efef5f-be9b-432a-adfe-74a119ab4478}",
+      "migration": {
+        "enumIntegerToString": {
+          "input": {
+            "store": "SettingsManager",
+            "path": "TextEditor.JSON.Specific.BracePositionStyleInternal"
+          },
+          "map": [
+            {
+              "result": "compact",
+              "match": 0
+            },
+            {
+              "result": "semi-expanded",
+              "match": 1
+            },
+            {
+              "result": "expanded",
+              "match": 2
+            }
+          ]
+        }
+      }
+    },
+    "languages.json.advanced.formatting.autoStructureCompletion": {
+      "type": "boolean",
+      "title": "@Settings_AutoStructureCompletion;{a6efef5f-be9b-432a-adfe-74a119ab4478}",
+      "default": true,
+      "description": "@Settings_AutoStructureCompletion_Description;{a6efef5f-be9b-432a-adfe-74a119ab4478}",
+      "migration": {
+        "pass": {
+          "input": {
+            "store": "SettingsManager",
+            "path": "TextEditor.JSON.Specific.AutoStructureCompletion"
+          }
+        }
+      }
+    },
+    "languages.json.advanced.formatting.autoFormat": {
+      "type": "boolean",
+      "title": "@Settings_AutoFormat;{a6efef5f-be9b-432a-adfe-74a119ab4478}",
+      "default": true,
+      "description": "@Settings_AutoFormat_Description;{a6efef5f-be9b-432a-adfe-74a119ab4478}",
+      "migration": {
+        "pass": {
+          "input": {
+            "store": "SettingsManager",
+            "path": "TextEditor.JSON.Specific.AutoFormatInternal"
+          }
+        }
+      }
+    },
+    "languages.json.advanced.formatting.formatOnPaste": {
+      "type": "boolean",
+      "title": "@Settings_FormatOnPaste;{a6efef5f-be9b-432a-adfe-74a119ab4478}",
+      "default": true,
+      "description": "@Settings_FormatOnPaste_Description;{a6efef5f-be9b-432a-adfe-74a119ab4478}",
+      "migration": {
+        "pass": {
+          "input": {
+            "store": "SettingsManager",
+            "path": "TextEditor.JSON.Specific.FormatOnPasteInternal"
+          }
+        }
+      }
+    },
+    "languages.json.advanced.validation.enableValidation": {
+      "type": "boolean",
+      "title": "@Settings_EnableValidation;{a6efef5f-be9b-432a-adfe-74a119ab4478}",
+      "default": true,
+      "description": "@Settings_EnableValidation_Description;{a6efef5f-be9b-432a-adfe-74a119ab4478}",
+      "migration": {
+        "pass": {
+          "input": {
+            "store": "SettingsManager",
+            "path": "TextEditor.JSON.Specific.EnableValidation"
+          }
+        }
+      }
+    },
+    "languages.json.advanced.validation.errorsAsWarnings": {
+      "type": "boolean",
+      "title": "@Settings_ShowErrorsAsWarnings;{a6efef5f-be9b-432a-adfe-74a119ab4478}",
+      "default": true,
+      "description": "@Settings_ShowErrorsAsWarnings_Description;{a6efef5f-be9b-432a-adfe-74a119ab4478}",
+      "enableWhen": "${config:languages.json.advanced.validation.enableValidation}=='true'",
+      "migration": {
+        "pass": {
+          "input": {
+            "store": "SettingsManager",
+            "path": "TextEditor.JSON.Specific.ErrorsAsWarnings"
+          }
+        }
+      }
+    },
+    "languages.json.schema.showFullSchemaPaths": {
+      "type": "boolean",
+      "title": "@Settings_ShowFullSchemaPaths;{a6efef5f-be9b-432a-adfe-74a119ab4478}",
+      "default": false
+    },
+    "languages.json.schema.schemaCatalogs": {
+      "type": "array",
+      "title": "@Settings_SchemaCatalogs;{a6efef5f-be9b-432a-adfe-74a119ab4478}",
+      "messages": [
+        {
+          "text": "@Settings_SchemaCatalogs_Description;{a6efef5f-be9b-432a-adfe-74a119ab4478}"
+        }
+      ],
+      "items": {
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "type": "boolean",
+            "title": "@Settings_Enabled;{a6efef5f-be9b-432a-adfe-74a119ab4478}",
+            "default": true
+          },
+          "location": {
+            "type": "string",
+            "title": "@Settings_CatalogLocation;{a6efef5f-be9b-432a-adfe-74a119ab4478}",
+            "example": "http://schemastore.org/api/json/catalog.json"
+          }
+        }
+      },
+      "default": [
+        {
+          "enabled": true,
+          "location": "http://schemastore.org/api/json/catalog.json"
+        }
+      ]
+    }
+  },
+  "categories": {
+    "languages.json.advanced": {
+      "title": "@Settings_Category_Advanced;{a6efef5f-be9b-432a-adfe-74a119ab4478}",
+      "legacyOptionPageId": "78c48687-be97-424b-a3fa-378de0dac07c"
+    },
+    "languages.json.advanced.formatting": {
+      "title": "@Settings_Category_Formatting;{a6efef5f-be9b-432a-adfe-74a119ab4478}"
+    },
+    "languages.json.advanced.validation": {
+      "title": "@Settings_Category_Validation;{a6efef5f-be9b-432a-adfe-74a119ab4478}"
+    },
+    "languages.json.schema": {
+      "title": "@Settings_Category_Schema;{a6efef5f-be9b-432a-adfe-74a119ab4478}",
+      "legacyOptionPageId": "A274BD6E-74E6-4698-B631-1690B1E514BB"
+    }
+  }
+}

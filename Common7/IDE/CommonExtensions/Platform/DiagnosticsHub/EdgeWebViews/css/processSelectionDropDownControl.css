@@ -1,0 +1,138 @@
+﻿#processSelectionControl {
+    overflow: visible;
+    display: inline-grid;
+    grid-template-rows: auto 0px;
+    position: relative;
+}
+
+#processSelectionDropDown {
+    position: relative;
+    grid-row: 1;
+    padding-left: 6px;
+    display: flex;
+    align-items: center;
+    gap: var(--PrimitiveXS, 4px);
+    border-radius: var(--M, 4px);
+    background: transparent;
+}
+
+#processSelectionDropDown:hover {
+    background: var(--Fluent-Shell-Fill-Control-Secondary, rgba(249, 249, 249, 0.50));
+    border: 1px solid var(--Fluent-Shell-Stroke-Control-Default, rgba(0, 0, 0, 0.06));
+}
+
+    #processSelectionDropDown.flyoutActive {
+        color: var(--Fluent-Shell-Fill-Text-Secondary, rgba(0, 0, 0, 0.62));
+        background: var(--Fluent-Shell-Fill-Control-Tertiary, rgba(249, 249, 249, 0.30));
+        border: 1px solid var(--Fluent-Shell-Stroke-Control-Default, rgba(0, 0, 0, 0.06));
+    }
+
+    #processSelectionDropDown > .button-image {
+        background-repeat: no-repeat;
+        height: 1.333em;
+        width: 1.333em;
+        flex-shrink: 0;
+    }
+
+#processSelectionFlyout {
+    position: absolute;
+    grid-row: 2;
+    margin-top: -1px;
+    display: none;
+    overflow: auto;
+    border: var(--Thin, 1px) solid var(--Fluent-Shell-Stroke-Surface-Flyout, rgba(0, 0, 0, 0.06));
+    background: var(--Fluent-Shell-Background-Solid-Tertiary, #F9F9F9);
+    box-shadow: 0px 4px 12px 0px var(--Fluent-Shell-Shadow-Flyout, rgba(0, 0, 0, 0.14));
+    min-width: max-content;
+}
+
+    #processSelectionFlyout.flyoutActive {
+        display: flex;
+        flex-direction: column;
+        border-radius: var(--M, 4px);
+        gap: var(--PrimitiveXS, 4px);
+    }
+
+    #processList {
+        overflow: auto;
+    }
+
+        #processList > li > .flyoutItem {
+            display: flex;
+            align-items: center;
+            width: 100%;
+
+            border-radius: var(--M, 4px);
+            border: var(--Thin, 1px) solid var(--Fluent-Shell-Stroke-Control-Transparent, rgba(255, 255, 255, 0.00));;
+            background: var(--Fluent-Shell-Fill-Subtle-Transparent, rgba(255, 255, 255, 0.00));
+            padding: var(--PrimitiveXXS, 2px) 20px var(--PrimitiveXXS, 2px) var(--PrimitiveXS, 4px);
+
+            gap: var(--PrimitiveXS, 4px);
+            align-self: stretch;
+        }
+
+            #processList > li > .flyoutItem.hasFocus {
+                background: var(--Fluent-Shell-Fill-Subtle-Tertiary, rgba(255, 255, 255, 0.00));
+            }
+
+            #processList > li > .flyoutItem:active {
+                background: var(--Fluent-Shell-Fill-Subtle-Secondary, rgba(0, 0, 0, 0.06));
+            }
+
+            #processList > li > .flyoutItem.disabled {
+                background: var(--Shell-Fill-Subtle-Disabled, rgba(0, 0, 0, 0.00));
+            }
+
+            #processList > li > .flyoutItem > span {
+                line-height: 20px;
+            }
+
+            #processList > li > .flyoutItem:active > span {
+                color: var(--Fluent-Shell-Fill-Text-Secondary, rgba(0, 0, 0, 0.62));
+            }
+
+            #processList > li > .flyoutItem.disabled > span {
+                color: var(--Fluent-Shell-Fill-Text-Disabled, rgba(0, 0, 0, 0.36));
+            }
+
+            #processList > li > .flyoutItem > div.button-image {
+                grid-column: 1;
+                background-repeat: no-repeat;
+                height: 1.333em;
+                width: 1.333em;
+                margin-left: 8px;
+            }
+
+            #processList > li > .flyoutItem > input[type="checkbox"] {
+                position: absolute;
+                opacity: 0;
+                width: 0;
+                height: 0;
+                margin: 0;
+            }
+
+            #processList > li > .flyoutItem > div[role="img"] {
+                width: 16px;
+                height: 16px;
+                cursor: pointer;
+                display: inline-block;
+                vertical-align: middle;
+            }
+
+            #processList > li > .flyoutItem  > input[type="checkbox"]:not(:checked) + div[role="img"] > svg {
+                visibility: hidden;
+            }
+
+            #processList > li > .flyoutItem > input:focus {
+                outline: none;
+            }
+
+#filterFooter {
+    align-self: end;
+    padding: 9px 9px;
+    margin-bottom: 9px;
+}
+
+#filterFooter button {
+    padding: 1px 19px 2px 19px;
+}

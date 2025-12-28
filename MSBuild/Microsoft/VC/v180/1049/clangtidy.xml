@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--Copyright, Microsoft Corporation, All rights reserved.-->
+<Rule Name="Microsoft.CodeAnalysis.ClangTidy" PageTemplate="tool" DisplayName="Code Analysis" Order="200" xmlns="http://schemas.microsoft.com/build/2009/properties" xmlns:sys="clr-namespace:System;assembly=mscorlib">
+
+  <Rule.Categories>
+    <Category Name="ClangTidy" DisplayName="Clang-Tidy"/>
+  </Rule.Categories>
+  <Rule.DataSource>
+    <DataSource Persistence="ProjectFile" HasConfigurationCondition="true"/>
+  </Rule.DataSource>
+
+  <StringProperty Name="ClangTidyChecks" Category="ClangTidy" DisplayName="Выбор выполняемых проверок" Description="Задание проверок, которые будут выполняться при использовании Clang-Tidy.    (--checks=[checks])" F1Keyword="vs.codeanalysis.propertypages.native"/>
+  
+  <StringProperty Name="ClangTidyExtraArgs" Category="ClangTidy" DisplayName="Дополнительные параметры" Description="Параметры для добавления в командную строку компилятора. (--extra-arg=[arg])" F1Keyword="vs.codeanalysis.propertypages.AdditionalOptions"/>
+  
+  <StringProperty Name="ClangTidyPrependExtraArgs" Category="ClangTidy" DisplayName="Дополнительные параметры для добавления в начало" Description="Параметры для добавления в начало командной строки компилятора. (--extra-arg-before=[arg])" F1Keyword="vs.codeanalysis.propertypages.AdditionalOptions"/>
+
+  <StringProperty Name="ClangTidyToolPath" Category="ClangTidy" DisplayName="Каталог инструментов Clang-Tidy" Subtype="folder" Description="Расположение clang-tidy.exe" F1Keyword="vs.codeanalysis.propertypages.ClangTidyToolPath"/>
+  
+  <StringProperty Name="MaxNumberOfProcesses" Category="ClangTidy" DisplayName="Максимальное количество процессов" Description="Количество процессов для параллельного выполнения Clang-Tidy. По умолчанию настраивается использование одного процессора. Настройте значение 0, чтобы использовать все доступные процессоры." F1Keyword="vs.codeanalysis.propertypages.ClangTidyToolPath"/>
+
+</Rule>

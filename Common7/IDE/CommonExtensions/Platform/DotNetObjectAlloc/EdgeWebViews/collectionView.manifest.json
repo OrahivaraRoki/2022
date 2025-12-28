@@ -1,0 +1,244 @@
+{
+  "start_url": "collectionView.html",
+  "domain": "http://microsoft.com",
+  "name": ".NET Object Collection",
+  "browserHostVersion": "2.0",
+  "use_css_variables": true,
+  "resource_aliases": {
+    "DiagnosticsHubSwimlaneResources": {
+      "path": "..\\..\\DiagnosticsHub\\EdgeWebViews\\DiagnosticsHub.TypeScript.Swimlanes.ScriptResources",
+      "is_default": false
+    },
+    "Resources": {
+      "path": "DotNetObjectAlloc.ScriptResources",
+      "is_default": true
+    }
+  },
+  "vs": {
+    "theme_token_aliases": {
+      "CommonControls-Button-Foreground": {
+        "category": "c01072a1-a915-4abf-89b7-e2f9e8ec4c7f",
+        "key_type": "ForegroundColor",
+        "name": "Button"
+      },
+      "CommonControls-FocusVisual-Foreground": {
+        "category": "c01072a1-a915-4abf-89b7-e2f9e8ec4c7f",
+        "key_type": "ForegroundColor",
+        "name": "FocusVisual"
+      },
+      "CommonControls-InnerTabActiveBackground-Background": {
+        "category": "c01072a1-a915-4abf-89b7-e2f9e8ec4c7f",
+        "key_type": "BackgroundColor",
+        "name": "InnerTabActiveBackground"
+      },
+      "TreeGridCellLabelText": {
+        "category": "02071ec8-0cf0-4822-af30-9f001537e7eb",
+        "key_type": "BackgroundColor",
+        "name": "TreeGridCellLabelText"
+      },
+      "DetailsView-CommandBarHoverOverSelected-Background": {
+        "category": "a128c60e-947c-4f26-95c9-fb4b3d53547f",
+        "key_type": "BackgroundColor",
+        "name": "CommandBarHoverOverSelected"
+      },
+      "DetailsView-CommandBarMouseOverBackground-Background": {
+        "category": "a128c60e-947c-4f26-95c9-fb4b3d53547f",
+        "key_type": "BackgroundColor",
+        "name": "CommandBarMouseOverBackground"
+      },
+      "Environment-CommandBarBorder-Background": {
+        "category": "624ed9c3-bdfd-41fa-96c3-7c824ea32e3d",
+        "key_type": "BackgroundColor",
+        "name": "CommandBarBorder"
+      },
+      "Environment-CommandBarMouseOverBackgroundBegin-Background": {
+        "category": "624ed9c3-bdfd-41fa-96c3-7c824ea32e3d",
+        "key_type": "BackgroundColor",
+        "name": "CommandBarMouseOverBackgroundBegin"
+      },
+      "Environment-CommandBarMouseDownBackgroundBegin-Background": {
+        "category": "624ed9c3-bdfd-41fa-96c3-7c824ea32e3d",
+        "key_type": "BackgroundColor",
+        "name": "CommandBarMouseDownBackgroundBegin"
+      },
+      "Environment-CommandBarSelected-Background": {
+        "category": "624ed9c3-bdfd-41fa-96c3-7c824ea32e3d",
+        "key_type": "BackgroundColor",
+        "name": "CommandBarSelected"
+      },
+      "Environment-CommandBarSelectedBorder-Background": {
+        "category": "624ed9c3-bdfd-41fa-96c3-7c824ea32e3d",
+        "key_type": "BackgroundColor",
+        "name": "CommandBarSelectedBorder"
+      },
+      "Environment-CommandBarTextActive-Background": {
+        "category": "624ed9c3-bdfd-41fa-96c3-7c824ea32e3d",
+        "key_type": "BackgroundColor",
+        "name": "CommandBarTextActive"
+      },
+      "Environment-CommandBarTextHover-Background": {
+        "category": "624ed9c3-bdfd-41fa-96c3-7c824ea32e3d",
+        "key_type": "BackgroundColor",
+        "name": "CommandBarTextHover"
+      },
+      "Environment-CommandBarTextHoverOverSelected-Background": {
+        "category": "624ed9c3-bdfd-41fa-96c3-7c824ea32e3d",
+        "key_type": "BackgroundColor",
+        "name": "CommandBarTextHoverOverSelected"
+      },
+      "Environment-CommandBarHoverOverSelectedIconBorder-Background": {
+        "category": "624ed9c3-bdfd-41fa-96c3-7c824ea32e3d",
+        "key_type": "BackgroundColor",
+        "name": "CommandBarHoverOverSelectedIconBorder"
+      },
+      "Environment-CommandBarTextInactive-Background": {
+        "category": "624ed9c3-bdfd-41fa-96c3-7c824ea32e3d",
+        "key_type": "BackgroundColor",
+        "name": "CommandBarTextInactive"
+      },
+      "Environment-CommandBarTextMouseDown-Background": {
+        "category": "624ed9c3-bdfd-41fa-96c3-7c824ea32e3d",
+        "key_type": "BackgroundColor",
+        "name": "CommandBarTextMouseDown"
+      },
+      "Environment-CommandBarTextSelected-Background": {
+        "category": "624ed9c3-bdfd-41fa-96c3-7c824ea32e3d",
+        "key_type": "BackgroundColor",
+        "name": "CommandBarTextSelected"
+      },
+      "Environment-CommandBarOptionsBackground-Background": {
+        "category": "624ed9c3-bdfd-41fa-96c3-7c824ea32e3d",
+        "key_type": "BackgroundColor",
+        "name": "CommandBarOptionsBackground"
+      },
+      "Environment-CommandBarGradientBegin-Background": {
+        "category": "624ed9c3-bdfd-41fa-96c3-7c824ea32e3d",
+        "key_type": "BackgroundColor",
+        "name": "CommandBarGradientBegin"
+      },
+      "Environment-GridLine-Background": {
+        "category": "624ed9c3-bdfd-41fa-96c3-7c824ea32e3d",
+        "key_type": "BackgroundColor",
+        "name": "GridLine"
+      },
+      "Header-Default-Background": {
+        "category": "4997f547-1379-456e-b985-2f413cdfa536",
+        "key_type": "BackgroundColor",
+        "name": "Default"
+      },
+      "Header-MouseOver-Background": {
+        "category": "4997f547-1379-456e-b985-2f413cdfa536",
+        "key_type": "BackgroundColor",
+        "name": "MouseOver"
+      },
+      "Header-SeparatorLine-Background": {
+        "category": "4997f547-1379-456e-b985-2f413cdfa536",
+        "key_type": "BackgroundColor",
+        "name": "SeparatorLine"
+      },
+      "ProgressBar-IndicatorFill-Background": {
+        "category": "94acf70f-a81d-4512-a31d-8196616751ee",
+        "key_type": "BackgroundColor",
+        "name": "IndicatorFill"
+      },
+      "ProgressBar-Background-Background": {
+        "category": "94acf70f-a81d-4512-a31d-8196616751ee",
+        "key_type": "BackgroundColor",
+        "name": "Background"
+      },
+      "Fluent-Shell-Fill-Subtle-Secondary": {
+        "category": "73708ded-2d56-4aad-b8eb-73b20d3f4bff",
+        "key_type": "BackgroundColor",
+        "name": "SubtleFillSecondary"
+      },
+      "Fluent-Shell-Fill-Subtle-Tertiary": {
+        "category": "73708ded-2d56-4aad-b8eb-73b20d3f4bff",
+        "key_type": "BackgroundColor",
+        "name": "SubtleFillTertiary"
+      },
+      "Fluent-Shell-Fill-Text-Secondary": {
+        "category": "73708ded-2d56-4aad-b8eb-73b20d3f4bff",
+        "key_type": "BackgroundColor",
+        "name": "TextFillSecondary"
+      },
+      "Fluent-Shell-Fill-Text-Disabled": {
+        "category": "73708ded-2d56-4aad-b8eb-73b20d3f4bff",
+        "key_type": "BackgroundColor",
+        "name": "TextFillDisabled"
+      },
+      "Fluent-Shell-Fill-Accent-Default": {
+        "category": "73708ded-2d56-4aad-b8eb-73b20d3f4bff",
+        "key_type": "BackgroundColor",
+        "name": "AccentFillDefault"
+      },
+      "Fluent-Shell-Stroke-Focus-Outer": {
+        "category": "73708ded-2d56-4aad-b8eb-73b20d3f4bff",
+        "key_type": "BackgroundColor",
+        "name": "FocusStrokeOuter"
+      },
+      "Fluent-Shell-Stroke-Divider-Default": {
+        "category": "73708ded-2d56-4aad-b8eb-73b20d3f4bff",
+        "key_type": "BackgroundColor",
+        "name": "DividerStrokeDefault"
+      },
+      "Fluent-Shell-Internal-Environment-Border-Inactive": {
+        "category": "5af241b7-5627-4d12-bfb1-2b67d11127d7",
+        "key_type": "BackgroundColor",
+        "name": "EnvironmentBorderInactive"
+      },
+      "Fluent-Shell-Internal-Environment-Layered-Background": {
+        "category": "5af241b7-5627-4d12-bfb1-2b67d11127d7",
+        "key_type": "BackgroundColor",
+        "name": "EnvironmentLayeredBackground"
+      },
+      "Fluent-Shell-Fill-Control-Default": {
+        "category": "73708ded-2d56-4aad-b8eb-73b20d3f4bff",
+        "key_type": "BackgroundColor",
+        "name": "ControlFillDefault"
+      },
+      "Fluent-Shell-Stroke-Control-Default": {
+        "category": "73708ded-2d56-4aad-b8eb-73b20d3f4bff",
+        "key_type": "BackgroundColor",
+        "name": "ControlStrokeDefault"
+      },
+      "Fluent-Shell-Fill-Control-Disabled": {
+        "category": "73708ded-2d56-4aad-b8eb-73b20d3f4bff",
+        "key_type": "BackgroundColor",
+        "name": "ControlFillDisabled"
+      },
+      "Fluent-Shell-Fill-Control-Secondary": {
+        "category": "73708ded-2d56-4aad-b8eb-73b20d3f4bff",
+        "key_type": "BackgroundColor",
+        "name": "ControlFillSecondary"
+      },
+      "Fluent-Shell-Fill-Control-Tertiary": {
+        "category": "73708ded-2d56-4aad-b8eb-73b20d3f4bff",
+        "key_type": "BackgroundColor",
+        "name": "ControlFillTertiary"
+      },
+      "Fluent-Shell-Stroke-Control-Transparent": {
+        "category": "73708ded-2d56-4aad-b8eb-73b20d3f4bff",
+        "key_type": "BackgroundColor",
+        "name": "ControlStrokeTransparent"
+      }
+    },
+    "themed_images": {
+      "itemCollapsed": {
+        "bitmap_source": "Images\\itemCollapsed.png",
+        "background_color": "plugin-background-color"
+      },
+      "itemExpanded": {
+        "bitmap_source": "Images\\itemExpanded.png",
+        "background_color": "plugin-background-color"
+      },
+      "vs-image-dropdown-button": {
+        "svg_source": "Images\\chevronDown.svg",
+        "background_color": "plugin-background-color"
+      },
+      "vs-image-icon-tree-collapsed": {
+        "svg_source": "Images\\chevronRight.svg",
+        "background_color": "plugin-background-color"
+      }
+    }
+  }
+}

@@ -1,0 +1,125 @@
+* {
+    /* TODO for Dev15 - Remove this. Since the old tree grid set this all of the styles
+    assume it. We should remove this and use standard content-box sizing */
+    box-sizing: border-box;
+}
+
+#plugin-contextmenu-container {
+    /**
+     * This puts the plugin context menu element behind all of our view
+     * so that it does not intercept any events. This element is only used
+     * to generate HTML passed to the context menu ScriptedSandbox instance
+     * and is never shown on this DOM.
+     */
+    z-index: -1;
+}
+
+html, body {
+    height: 100%;
+    width: 100%;
+    -ms-high-contrast-adjust: none;
+    cursor: default;
+}
+
+body {
+    margin: 0px;
+    padding: 0px;
+    font-family: var(--plugin-font-family, "Segoe Script"), Arial, sans-serif;
+    font-size: var(--plugin-font-size, 12px);
+    color: var(--plugin-color, rgb(0, 0, 0));
+    /* This will set the toolbar as the top row and the grid using the remaining space */
+    display: grid;
+    grid-template-rows: auto auto 1fr;
+    grid-template-columns: 1fr;
+}
+
+.icon {
+    display: inline-block;
+    width: var(--IconS, 16px);
+    height: var(--IconS, 16px);
+}
+
+    .icon svg {
+        width: auto;
+        height: 100%;
+        vertical-align: baseline;
+    }
+
+.hideOverflow {
+    overflow: hidden;
+}
+
+.mainArea {
+    display: flex;
+    grid-row: 3;
+    position: relative;
+    flex-direction: row;
+    overflow: hidden;
+}
+
+.treeGridContainer {
+    flex: 1;
+    width: 100%;
+    height: 100%;
+}
+
+#analyzeMessage {
+    background: none;
+    border: none;
+    color: var(--DiagnosticsHub-Hyperlink, fuchsia);
+    cursor: pointer;
+}
+
+    #analyzeMessage:hover, #analyzeMessage:focus {
+        color: var(--DiagnosticsHub-HyperlinkHover, chartreuse);
+    }
+
+/* Toolbar element styles */
+.toolbar-container {
+    grid-row: 1;
+}
+
+#message-overlay .toolbar-button {
+    float: none;
+}
+
+#breakMessage {
+    display: block;
+}
+
+.breakPending > #breakMessage {
+    display: none;
+}
+
+#breakPendingMessage {
+    display: none;
+}
+
+.breakPending > #breakPendingMessage {
+    display: block;
+}
+
+/* Default element styles */
+a {
+    cursor: pointer;
+}
+
+::-webkit-input-placeholder {
+    color: var(--vs-command-search-watermark-text, fuchsia);
+}
+
+    ::-webkit-input-placeholder:hover {
+        color: var(--SearchControl-MouseOverWatermarkText-Background, fuchsia);
+    }
+
+    tr.selected > td > button.hyperlink-button, tr.selected > td > button.toolbar-button.hyperlink-button {
+        color: var(--DiagnosticsHub-TreeContent-Selected-Hyperlink, chartreuse);
+    }
+
+    tr.selected > td > button.hyperlink-button, tr.selected > td > button.toolbar-button.hyperlink-button:hover {
+        color: var(--DiagnosticsHub-TreeContent-Selected-HyperlinkHover, chartreuse);
+    }
+
+    tr.selected > td > button.hyperlink-button, tr.selected > td > button.toolbar-button.hyperlink-button:focus {
+        color: var(--DiagnosticsHub-TreeContent-Selected-HyperlinkHover, chartreuse);
+    }

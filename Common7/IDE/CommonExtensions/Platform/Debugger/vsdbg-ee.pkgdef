@@ -1,0 +1,9 @@
+﻿[$RootKey$\Debugger\vsdbg]
+"InstallPath"="$BaseInstallDir$\Common7\IDE\vsdbg"
+
+[$RootKey$\Debugger\vsdbg\args]
+"CppDebug registration"="--compdir="$BaseInstallDir$\Common7\IDE\CommonExtensions\Microsoft\VC\Debugger""
+"VB CS EEs dir"="--compdir="$BaseInstallDir$\Common7\IDE\CommonExtensions\Microsoft\VBCSharp\ExpressionEvaluators""
+"CodeAnalysis dir"="--assemblydir="$BaseInstallDir$\Common7\IDE\CommonExtensions\Microsoft\VBCSharp\LanguageServices""
+"PrivateAssemblies"="--assemblydir="$BaseInstallDir$\Common7\IDE\PrivateAssemblies""
+"PublicAssemblies"="--assemblydir="$BaseInstallDir$\Common7\IDE\PublicAssemblies""

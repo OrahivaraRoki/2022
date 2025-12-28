@@ -1,0 +1,676 @@
+{
+  "controlContainers": [
+    {
+      "tooltipText": "%AppModernization.Menus.CustomTasks%",
+      "type": "Menu",
+      "name": "Microsoft.VisualStudio.AppModernization.Extension.Menus.CustomTasksMenu.MenuConfig",
+      "displayName": "%AppModernization.Menus.CustomTasks%"
+    },
+    {
+      "tooltipText": "%AppModernization.Menus.InProcContainer%",
+      "type": "Menu",
+      "name": "Microsoft.VisualStudio.AppModernization.Extension.Menus.InProcContainerMenu.MenuConfig",
+      "displayName": "%AppModernization.Menus.InProcContainer%"
+    },
+    {
+      "tooltipText": "%AppModernization.Menus.MigrationTasks%",
+      "type": "Menu",
+      "name": "Microsoft.VisualStudio.AppModernization.Extension.Menus.MigrationTasksMenu.MenuConfig",
+      "displayName": "%AppModernization.Menus.MigrationTasks%"
+    }
+  ],
+  "controlGroups": [
+    {
+      "name": "Microsoft.VisualStudio.AppModernization.Extension.Menus.InProcContainerMenu.MenuConfig.DefaultGeneratedGroup0"
+    },
+    {
+      "name": "Microsoft.VisualStudio.AppModernization.Extension.Menus.MigrationTasksMenu.MenuConfig.DefaultGeneratedGroup0"
+    }
+  ],
+  "controlPlacements": [
+    {
+      "controlName": "Microsoft.VisualStudio.AppModernization.Extension.Menus.InProcContainerMenu.MenuConfig.DefaultGeneratedGroup0",
+      "parent": {
+        "parentName": "Microsoft.VisualStudio.AppModernization.Extension.Menus.InProcContainerMenu.MenuConfig",
+        "relativeDisplayOrder": 100
+      }
+    },
+    {
+      "controlName": "Microsoft.VisualStudio.AppModernization.Extension.Commands.InProcContainer.GetAppCatInitializeStatusCommand",
+      "parent": {
+        "parentName": "Microsoft.VisualStudio.AppModernization.Extension.Menus.InProcContainerMenu.MenuConfig.DefaultGeneratedGroup0",
+        "relativeDisplayOrder": 100
+      }
+    },
+    {
+      "controlName": "Microsoft.VisualStudio.AppModernization.Extension.Menus.MigrationTasksMenu.MenuConfig.DefaultGeneratedGroup0",
+      "parent": {
+        "parentName": "Microsoft.VisualStudio.AppModernization.Extension.Menus.MigrationTasksMenu.MenuConfig",
+        "relativeDisplayOrder": 100
+      }
+    },
+    {
+      "controlName": "Microsoft.VisualStudio.AppModernization.Extension.Commands.MigrationPlans.MigrateToStorageBlobCommand",
+      "parent": {
+        "parentName": "Microsoft.VisualStudio.AppModernization.Extension.Menus.MigrationTasksMenu.MenuConfig.DefaultGeneratedGroup0",
+        "relativeDisplayOrder": 100
+      }
+    },
+    {
+      "controlName": "Microsoft.VisualStudio.AppModernization.Extension.Commands.MigrationPlans.MigrateLocalFileToStorageMountCommand",
+      "parent": {
+        "parentName": "Microsoft.VisualStudio.AppModernization.Extension.Menus.MigrationTasksMenu.MenuConfig.DefaultGeneratedGroup0",
+        "relativeDisplayOrder": 200
+      }
+    },
+    {
+      "controlName": "Microsoft.VisualStudio.AppModernization.Extension.Commands.MigrationPlans.MigrateLocalFileToStorageBlobCommand",
+      "parent": {
+        "parentName": "Microsoft.VisualStudio.AppModernization.Extension.Menus.MigrationTasksMenu.MenuConfig.DefaultGeneratedGroup0",
+        "relativeDisplayOrder": 300
+      }
+    },
+    {
+      "controlName": "Microsoft.VisualStudio.AppModernization.Extension.Commands.MigrationPlans.MigrateToServiceBusCommand",
+      "parent": {
+        "parentName": "Microsoft.VisualStudio.AppModernization.Extension.Menus.MigrationTasksMenu.MenuConfig.DefaultGeneratedGroup0",
+        "relativeDisplayOrder": 400
+      }
+    },
+    {
+      "controlName": "Microsoft.VisualStudio.AppModernization.Extension.Commands.MigrationPlans.MigrateToSecuredCredentialsCommand",
+      "parent": {
+        "parentName": "Microsoft.VisualStudio.AppModernization.Extension.Menus.MigrationTasksMenu.MenuConfig.DefaultGeneratedGroup0",
+        "relativeDisplayOrder": 500
+      }
+    },
+    {
+      "controlName": "Microsoft.VisualStudio.AppModernization.Extension.Commands.MigrationPlans.MigrateToSecuredCertificateCommand",
+      "parent": {
+        "parentName": "Microsoft.VisualStudio.AppModernization.Extension.Menus.MigrationTasksMenu.MenuConfig.DefaultGeneratedGroup0",
+        "relativeDisplayOrder": 600
+      }
+    },
+    {
+      "controlName": "Microsoft.VisualStudio.AppModernization.Extension.Commands.MigrationPlans.MigrateToCommunicationEmailCommand",
+      "parent": {
+        "parentName": "Microsoft.VisualStudio.AppModernization.Extension.Menus.MigrationTasksMenu.MenuConfig.DefaultGeneratedGroup0",
+        "relativeDisplayOrder": 700
+      }
+    },
+    {
+      "controlName": "Microsoft.VisualStudio.AppModernization.Extension.Commands.MigrationPlans.MigrateToSqlDatabaseCommand",
+      "parent": {
+        "parentName": "Microsoft.VisualStudio.AppModernization.Extension.Menus.MigrationTasksMenu.MenuConfig.DefaultGeneratedGroup0",
+        "relativeDisplayOrder": 800
+      }
+    },
+    {
+      "controlName": "Microsoft.VisualStudio.AppModernization.Extension.Commands.MigrationPlans.MigrateToPostgreSqlCommand",
+      "parent": {
+        "parentName": "Microsoft.VisualStudio.AppModernization.Extension.Menus.MigrationTasksMenu.MenuConfig.DefaultGeneratedGroup0",
+        "relativeDisplayOrder": 900
+      }
+    },
+    {
+      "controlName": "Microsoft.VisualStudio.AppModernization.Extension.Commands.MigrationPlans.MigrateToAzureRedisCacheCommand",
+      "parent": {
+        "parentName": "Microsoft.VisualStudio.AppModernization.Extension.Menus.MigrationTasksMenu.MenuConfig.DefaultGeneratedGroup0",
+        "relativeDisplayOrder": 1000
+      }
+    },
+    {
+      "controlName": "Microsoft.VisualStudio.AppModernization.Extension.Commands.MigrationPlans.MigrateToConfluentKafkaCommand",
+      "parent": {
+        "parentName": "Microsoft.VisualStudio.AppModernization.Extension.Menus.MigrationTasksMenu.MenuConfig.DefaultGeneratedGroup0",
+        "relativeDisplayOrder": 1100
+      }
+    },
+    {
+      "controlName": "Microsoft.VisualStudio.AppModernization.Extension.Commands.MigrationPlans.MigrateToEventHubsKafkaCommand",
+      "parent": {
+        "parentName": "Microsoft.VisualStudio.AppModernization.Extension.Menus.MigrationTasksMenu.MenuConfig.DefaultGeneratedGroup0",
+        "relativeDisplayOrder": 1200
+      }
+    },
+    {
+      "controlName": "Microsoft.VisualStudio.AppModernization.Extension.Commands.MigrationPlans.MigrateToMicrosoftEntraIDCommand",
+      "parent": {
+        "parentName": "Microsoft.VisualStudio.AppModernization.Extension.Menus.MigrationTasksMenu.MenuConfig.DefaultGeneratedGroup0",
+        "relativeDisplayOrder": 1300
+      }
+    },
+    {
+      "controlName": "Microsoft.VisualStudio.AppModernization.Extension.Commands.MigrationPlans.MigrateToOpenTelemetryCommand",
+      "parent": {
+        "parentName": "Microsoft.VisualStudio.AppModernization.Extension.Menus.MigrationTasksMenu.MenuConfig.DefaultGeneratedGroup0",
+        "relativeDisplayOrder": 1400
+      }
+    },
+    {
+      "controlName": "Microsoft.VisualStudio.AppModernization.Extension.Commands.MigrationPlans.MigrateToConsoleLoggingCommand",
+      "parent": {
+        "parentName": "Microsoft.VisualStudio.AppModernization.Extension.Menus.MigrationTasksMenu.MenuConfig.DefaultGeneratedGroup0",
+        "relativeDisplayOrder": 1500
+      }
+    }
+  ],
+  "toolWindows": [
+    {
+      "identifier": "AppModernizationForDotNet.Views.AssessmentReport.AssessmentReportView",
+      "placement": "DocumentWell",
+      "dockDirection": "None",
+      "allowAutoCreation": false,
+      "serviceMoniker": "AppModernizationForDotNet.GeneratedToolWindowProvider;1.0"
+    }
+  ],
+  "commandSets": [
+    {
+      "name": "Microsoft.VisualStudio.AppModernization.Extension.AppModernizationExtensionHost",
+      "serviceMoniker": {
+        "name": "Microsoft.VisualStudio.AppModernization.Extension.AppModernizationExtensionHostCommandSet",
+        "version": "1.0"
+      },
+      "commands": [
+        {
+          "tooltipText": "%AppModernization.Commands.OpenAssessmentReport.Description%",
+          "flags": "None",
+          "appliesWhen": {
+            "identifier": "6a6287b84f364a0591b80c63a499c2d9",
+            "expression": "c0",
+            "terms": {
+              "c0": "SolutionState:FullyLoaded"
+            }
+          },
+          "icon": {
+            "IconName": "KnownMonikers.Log",
+            "iconSettings": "IconAndText"
+          },
+          "name": "Microsoft.VisualStudio.AppModernization.Extension.Commands.Assessment.OpenAssessmentReportCommand",
+          "displayName": "%AppModernization.Commands.OpenAssessmentReport.DisplayName%",
+          "contextProviderName": "Editor,Shell"
+        },
+        {
+          "tooltipText": "%AppModernization.Commands.RunAssessment.Description%",
+          "flags": "None",
+          "appliesWhen": {
+            "identifier": "53c417c10087471695ae27ced2b556ae",
+            "expression": "c0",
+            "terms": {
+              "c0": "SolutionState:FullyLoaded"
+            }
+          },
+          "icon": {
+            "IconName": "KnownMonikers.Analysis",
+            "iconSettings": "IconAndText"
+          },
+          "name": "Microsoft.VisualStudio.AppModernization.Extension.Commands.Assessment.RunAssessmentCommand",
+          "displayName": "%AppModernization.Commands.RunAssessment.DisplayName%",
+          "contextProviderName": "Editor,Shell"
+        },
+        {
+          "tooltipText": "%AppModernization.Commands.ConfigureMcpServer.Description%",
+          "flags": "None",
+          "appliesWhen": {
+            "identifier": "f800e6ee4d934d73957d480ee634e831",
+            "expression": "c0",
+            "terms": {
+              "c0": "SolutionState:FullyLoaded"
+            }
+          },
+          "icon": {
+            "IconName": "KnownMonikers.Settings",
+            "iconSettings": "IconAndText"
+          },
+          "name": "Microsoft.VisualStudio.AppModernization.Extension.Commands.ConfigureMcpServerCommand",
+          "displayName": "%AppModernization.Commands.ConfigureMcpServer.DisplayName%",
+          "contextProviderName": "Editor,Shell"
+        },
+        {
+          "tooltipText": "%AppModernization.Commands.GetAppCatInitializeStatusCommand.Description%",
+          "flags": "None",
+          "appliesWhen": {
+            "identifier": "f8ec30f4cf9847aabec60c987aae7df9",
+            "expression": "c0",
+            "terms": {
+              "c0": "SolutionState:FullyLoaded"
+            }
+          },
+          "icon": {
+            "IconName": "KnownMonikers.StatusHelp",
+            "iconSettings": "IconAndText"
+          },
+          "name": "Microsoft.VisualStudio.AppModernization.Extension.Commands.InProcContainer.GetAppCatInitializeStatusCommand",
+          "displayName": "%AppModernization.Commands.GetAppCatInitializeStatusCommand.DisplayName%",
+          "contextProviderName": "Editor,Shell"
+        },
+        {
+          "tooltipText": "%AppModernization.Commands.MigrateLocalFileToStorageBlob.Description%",
+          "flags": "None",
+          "appliesWhen": {
+            "identifier": "9baa306313f448d49efa9f46397a12d5",
+            "expression": "c0",
+            "terms": {
+              "c0": "SolutionState:FullyLoaded"
+            }
+          },
+          "icon": {
+            "IconName": "KnownMonikers.Run",
+            "iconSettings": "IconAndText"
+          },
+          "name": "Microsoft.VisualStudio.AppModernization.Extension.Commands.MigrationPlans.MigrateLocalFileToStorageBlobCommand",
+          "displayName": "%AppModernization.Commands.MigrateLocalFileToStorageBlob.DisplayName%",
+          "contextProviderName": "Editor,Shell"
+        },
+        {
+          "tooltipText": "%AppModernization.Commands.MigrateLocalFileToStorageMount.Description%",
+          "flags": "None",
+          "appliesWhen": {
+            "identifier": "80fd27d16244431e915790fdfcbf4997",
+            "expression": "c0",
+            "terms": {
+              "c0": "SolutionState:FullyLoaded"
+            }
+          },
+          "icon": {
+            "IconName": "KnownMonikers.Run",
+            "iconSettings": "IconAndText"
+          },
+          "name": "Microsoft.VisualStudio.AppModernization.Extension.Commands.MigrationPlans.MigrateLocalFileToStorageMountCommand",
+          "displayName": "%AppModernization.Commands.MigrateLocalFileToStorageMount.DisplayName%",
+          "contextProviderName": "Editor,Shell"
+        },
+        {
+          "tooltipText": "%AppModernization.Commands.MigrateToAzureRedisCache.Description%",
+          "flags": "None",
+          "appliesWhen": {
+            "identifier": "25df82cbbb934fd8a1aadcb5754851de",
+            "expression": "c0",
+            "terms": {
+              "c0": "SolutionState:FullyLoaded"
+            }
+          },
+          "icon": {
+            "IconName": "KnownMonikers.Run",
+            "iconSettings": "IconAndText"
+          },
+          "name": "Microsoft.VisualStudio.AppModernization.Extension.Commands.MigrationPlans.MigrateToAzureRedisCacheCommand",
+          "displayName": "%AppModernization.Commands.MigrateToAzureRedisCache.DisplayName%",
+          "contextProviderName": "Editor,Shell"
+        },
+        {
+          "tooltipText": "%AppModernization.Commands.MigrateToCommunicationEmail.Description%",
+          "flags": "None",
+          "appliesWhen": {
+            "identifier": "6712bbfb8a724dfbb4ffcc422b083c16",
+            "expression": "c0",
+            "terms": {
+              "c0": "SolutionState:FullyLoaded"
+            }
+          },
+          "icon": {
+            "IconName": "KnownMonikers.Run",
+            "iconSettings": "IconAndText"
+          },
+          "name": "Microsoft.VisualStudio.AppModernization.Extension.Commands.MigrationPlans.MigrateToCommunicationEmailCommand",
+          "displayName": "%AppModernization.Commands.MigrateToCommunicationEmail.DisplayName%",
+          "contextProviderName": "Editor,Shell"
+        },
+        {
+          "tooltipText": "%AppModernization.Commands.MigrateToConfluentKafka.Description%",
+          "flags": "None",
+          "appliesWhen": {
+            "identifier": "ccea716fbe6243b891578e1aba16ff8c",
+            "expression": "c0",
+            "terms": {
+              "c0": "SolutionState:FullyLoaded"
+            }
+          },
+          "icon": {
+            "IconName": "KnownMonikers.Run",
+            "iconSettings": "IconAndText"
+          },
+          "name": "Microsoft.VisualStudio.AppModernization.Extension.Commands.MigrationPlans.MigrateToConfluentKafkaCommand",
+          "displayName": "%AppModernization.Commands.MigrateToConfluentKafka.DisplayName%",
+          "contextProviderName": "Editor,Shell"
+        },
+        {
+          "tooltipText": "%AppModernization.Commands.MigrateToConsoleLogging.Description%",
+          "flags": "None",
+          "appliesWhen": {
+            "identifier": "36f1f5f6fbc545cd852a14a08cd93866",
+            "expression": "c0",
+            "terms": {
+              "c0": "SolutionState:FullyLoaded"
+            }
+          },
+          "icon": {
+            "IconName": "KnownMonikers.Run",
+            "iconSettings": "IconAndText"
+          },
+          "name": "Microsoft.VisualStudio.AppModernization.Extension.Commands.MigrationPlans.MigrateToConsoleLoggingCommand",
+          "displayName": "%AppModernization.Commands.MigrateToConsoleLogging.DisplayName%",
+          "contextProviderName": "Editor,Shell"
+        },
+        {
+          "tooltipText": "%AppModernization.Commands.MigrateToEventHubsKafka.Description%",
+          "flags": "None",
+          "appliesWhen": {
+            "identifier": "c138995def30464cbe5d4ccc876351a0",
+            "expression": "c0",
+            "terms": {
+              "c0": "SolutionState:FullyLoaded"
+            }
+          },
+          "icon": {
+            "IconName": "KnownMonikers.Run",
+            "iconSettings": "IconAndText"
+          },
+          "name": "Microsoft.VisualStudio.AppModernization.Extension.Commands.MigrationPlans.MigrateToEventHubsKafkaCommand",
+          "displayName": "%AppModernization.Commands.MigrateToEventHubsKafka.DisplayName%",
+          "contextProviderName": "Editor,Shell"
+        },
+        {
+          "tooltipText": "%AppModernization.Commands.MigrateToMicrosoftEntraID.Description%",
+          "flags": "None",
+          "appliesWhen": {
+            "identifier": "7b2df263e9564035930e81baa4b5f873",
+            "expression": "c0",
+            "terms": {
+              "c0": "SolutionState:FullyLoaded"
+            }
+          },
+          "icon": {
+            "IconName": "KnownMonikers.Run",
+            "iconSettings": "IconAndText"
+          },
+          "name": "Microsoft.VisualStudio.AppModernization.Extension.Commands.MigrationPlans.MigrateToMicrosoftEntraIDCommand",
+          "displayName": "%AppModernization.Commands.MigrateToMicrosoftEntraID.DisplayName%",
+          "contextProviderName": "Editor,Shell"
+        },
+        {
+          "tooltipText": "%AppModernization.Commands.MigrateWindowsEventLogToOpenTelemetryPrompt.Description%",
+          "flags": "None",
+          "appliesWhen": {
+            "identifier": "b300bcbc23144a38938d77cbb2f7e0d6",
+            "expression": "c0",
+            "terms": {
+              "c0": "SolutionState:FullyLoaded"
+            }
+          },
+          "icon": {
+            "IconName": "KnownMonikers.Run",
+            "iconSettings": "IconAndText"
+          },
+          "name": "Microsoft.VisualStudio.AppModernization.Extension.Commands.MigrationPlans.MigrateToOpenTelemetryCommand",
+          "displayName": "%AppModernization.Commands.MigrateWindowsEventLogToOpenTelemetryPrompt.DisplayName%",
+          "contextProviderName": "Editor,Shell"
+        },
+        {
+          "tooltipText": "%AppModernization.Commands.MigrateToPostgreSQL.Description%",
+          "flags": "None",
+          "appliesWhen": {
+            "identifier": "e221a6e73a404e9bb4f1c6cbab4ece6d",
+            "expression": "c0",
+            "terms": {
+              "c0": "SolutionState:FullyLoaded"
+            }
+          },
+          "icon": {
+            "IconName": "KnownMonikers.Run",
+            "iconSettings": "IconAndText"
+          },
+          "name": "Microsoft.VisualStudio.AppModernization.Extension.Commands.MigrationPlans.MigrateToPostgreSqlCommand",
+          "displayName": "%AppModernization.Commands.MigrateToPostgreSQL.DisplayName%",
+          "contextProviderName": "Editor,Shell"
+        },
+        {
+          "tooltipText": "%AppModernization.Commands.MigrateToSecuredCertificate.Description%",
+          "flags": "None",
+          "appliesWhen": {
+            "identifier": "03259f242dad4c2fbbedb7ed5b194022",
+            "expression": "c0",
+            "terms": {
+              "c0": "SolutionState:FullyLoaded"
+            }
+          },
+          "icon": {
+            "IconName": "KnownMonikers.Run",
+            "iconSettings": "IconAndText"
+          },
+          "name": "Microsoft.VisualStudio.AppModernization.Extension.Commands.MigrationPlans.MigrateToSecuredCertificateCommand",
+          "displayName": "%AppModernization.Commands.MigrateToSecuredCertificate.DisplayName%",
+          "contextProviderName": "Editor,Shell"
+        },
+        {
+          "tooltipText": "%AppModernization.Commands.MigrateToSecuredCredentialsCommand.Description%",
+          "flags": "None",
+          "appliesWhen": {
+            "identifier": "2dac785adcd14899a0d7041638a882e3",
+            "expression": "c0",
+            "terms": {
+              "c0": "SolutionState:FullyLoaded"
+            }
+          },
+          "icon": {
+            "IconName": "KnownMonikers.Run",
+            "iconSettings": "IconAndText"
+          },
+          "name": "Microsoft.VisualStudio.AppModernization.Extension.Commands.MigrationPlans.MigrateToSecuredCredentialsCommand",
+          "displayName": "%AppModernization.Commands.MigrateToSecuredCredentialsCommand.DisplayName%",
+          "contextProviderName": "Editor,Shell"
+        },
+        {
+          "tooltipText": "%AppModernization.Commands.MigrateToServiceBus.Description%",
+          "flags": "None",
+          "appliesWhen": {
+            "identifier": "5e8c3a74629b4cdab7f6b193f612409c",
+            "expression": "c0",
+            "terms": {
+              "c0": "SolutionState:FullyLoaded"
+            }
+          },
+          "icon": {
+            "IconName": "KnownMonikers.Run",
+            "iconSettings": "IconAndText"
+          },
+          "name": "Microsoft.VisualStudio.AppModernization.Extension.Commands.MigrationPlans.MigrateToServiceBusCommand",
+          "displayName": "%AppModernization.Commands.MigrateToServiceBus.DisplayName%",
+          "contextProviderName": "Editor,Shell"
+        },
+        {
+          "tooltipText": "%AppModernization.Commands.MigrateToSqlDatabase.Description%",
+          "flags": "None",
+          "appliesWhen": {
+            "identifier": "89c43a21ddc34467b88bb9b1d6976ab3",
+            "expression": "c0",
+            "terms": {
+              "c0": "SolutionState:FullyLoaded"
+            }
+          },
+          "icon": {
+            "IconName": "KnownMonikers.Run",
+            "iconSettings": "IconAndText"
+          },
+          "name": "Microsoft.VisualStudio.AppModernization.Extension.Commands.MigrationPlans.MigrateToSqlDatabaseCommand",
+          "displayName": "%AppModernization.Commands.MigrateToSqlDatabase.DisplayName%",
+          "contextProviderName": "Editor,Shell"
+        },
+        {
+          "tooltipText": "%AppModernization.Commands.MigrateToStorageBlob.Description%",
+          "flags": "None",
+          "appliesWhen": {
+            "identifier": "a7b578572876477c8eef7c9a8b0ee878",
+            "expression": "c0",
+            "terms": {
+              "c0": "SolutionState:FullyLoaded"
+            }
+          },
+          "icon": {
+            "IconName": "KnownMonikers.Run",
+            "iconSettings": "IconAndText"
+          },
+          "name": "Microsoft.VisualStudio.AppModernization.Extension.Commands.MigrationPlans.MigrateToStorageBlobCommand",
+          "displayName": "%AppModernization.Commands.MigrateToStorageBlob.DisplayName%",
+          "contextProviderName": "Editor,Shell"
+        },
+        {
+          "tooltipText": "%AppModernization.Commands.Documentation.Description%",
+          "flags": "None",
+          "appliesWhen": {
+            "identifier": "c3dc09c1a6bd466394591c13905a69dc",
+            "expression": "c0",
+            "terms": {
+              "c0": "SolutionState:FullyLoaded"
+            }
+          },
+          "icon": {
+            "IconName": "KnownMonikers.StatusHelp",
+            "iconSettings": "IconAndText"
+          },
+          "name": "Microsoft.VisualStudio.AppModernization.Extension.Commands.Support.DocumentationCommand",
+          "displayName": "%AppModernization.Commands.Documentation.DisplayName%",
+          "contextProviderName": "Editor,Shell"
+        },
+        {
+          "tooltipText": "%AppModernization.Commands.ReportIssue.Description%",
+          "flags": "None",
+          "appliesWhen": {
+            "identifier": "eae2990aa73c4746991187b5fadd2622",
+            "expression": "c0",
+            "terms": {
+              "c0": "SolutionState:FullyLoaded"
+            }
+          },
+          "icon": {
+            "IconName": "KnownMonikers.GitHub",
+            "iconSettings": "IconAndText"
+          },
+          "name": "Microsoft.VisualStudio.AppModernization.Extension.Commands.Support.ReportIssueCommand",
+          "displayName": "%AppModernization.Commands.ReportIssue.DisplayName%",
+          "contextProviderName": "Editor,Shell"
+        }
+      ],
+      "dynamicCommandAnchors": []
+    },
+    {
+      "name": "AppModernizationForDotNet.InprocContainer.Entrypoint",
+      "serviceMoniker": {
+        "name": "AppModernizationForDotNet.InprocContainer.EntrypointCommandSet",
+        "version": "1.0"
+      },
+      "commands": [],
+      "dynamicCommandAnchors": []
+    }
+  ],
+  "services": [
+    {
+      "host": "dotnetExtensibility",
+      "name": "Microsoft.VisualStudio.AppModernization.Extension.AppModernizationExtensionHostCommandSet",
+      "serviceBaseDirectory": ".",
+      "serviceAudience": "Local | RemoteExclusiveClient",
+      "version": "1.0",
+      "entryPoint": {
+        "assemblyPath": "AppModernizationForDotNet.dll",
+        "fullClassName": "Microsoft.VisualStudio.AppModernization.Extension.AppModernizationExtensionHost"
+      },
+      "allowHostingInProcess": false
+    },
+    {
+      "host": "dotnetExtensibility",
+      "name": "AppModernizationForDotNet.GeneratedToolWindowProvider",
+      "serviceBaseDirectory": ".",
+      "serviceAudience": "Local | RemoteExclusiveClient",
+      "version": "1.0",
+      "entryPoint": {
+        "assemblyPath": "AppModernizationForDotNet.dll",
+        "fullClassName": "Microsoft.VisualStudio.AppModernization.Extension.AppModernizationExtensionHost"
+      },
+      "allowHostingInProcess": false
+    },
+    {
+      "host": "dotnetExtensibility",
+      "name": "Microsoft.VisualStudio.AppModernization.AssessmentFunctionHandler",
+      "serviceBaseDirectory": ".",
+      "serviceAudience": "Local | RemoteExclusiveClient",
+      "version": "0.3",
+      "entryPoint": {
+        "assemblyPath": "AppModernizationForDotNet.dll",
+        "fullClassName": "Microsoft.VisualStudio.AppModernization.Extension.AppModernizationExtensionHost"
+      },
+      "allowHostingInProcess": false
+    },
+    {
+      "host": "dotnetExtensibility",
+      "name": "Microsoft.VisualStudio.AppModernization.CopilotChatFunctionHandler",
+      "serviceBaseDirectory": ".",
+      "serviceAudience": "Local | RemoteExclusiveClient",
+      "version": "0.3",
+      "entryPoint": {
+        "assemblyPath": "AppModernizationForDotNet.dll",
+        "fullClassName": "Microsoft.VisualStudio.AppModernization.Extension.AppModernizationExtensionHost"
+      },
+      "allowHostingInProcess": false
+    },
+    {
+      "host": "dotnetExtensibility",
+      "name": "Microsoft.VisualStudio.AppModernization.Copilot.AgentModeResponder",
+      "serviceBaseDirectory": ".",
+      "serviceAudience": "Local | RemoteExclusiveClient | PublicSdk",
+      "version": "0.3",
+      "entryPoint": {
+        "assemblyPath": "AppModernizationForDotNet.dll",
+        "fullClassName": "Microsoft.VisualStudio.AppModernization.Extension.AppModernizationExtensionHost"
+      },
+      "allowHostingInProcess": false
+    },
+    {
+      "host": "dotnetExtensibility",
+      "name": "Microsoft.VisualStudio.AppModernization.McpToolsCopilotFunctionHandler",
+      "serviceBaseDirectory": ".",
+      "serviceAudience": "Local | RemoteExclusiveClient",
+      "version": "0.3",
+      "entryPoint": {
+        "assemblyPath": "AppModernizationForDotNet.dll",
+        "fullClassName": "Microsoft.VisualStudio.AppModernization.Extension.AppModernizationExtensionHost"
+      },
+      "allowHostingInProcess": false
+    },
+    {
+      "host": "dotnetExtensibility",
+      "name": "Microsoft.VisualStudio.AppModernization.StartMigrationSessionFunctionHandler",
+      "serviceBaseDirectory": ".",
+      "serviceAudience": "Local | RemoteExclusiveClient",
+      "version": "0.3",
+      "entryPoint": {
+        "assemblyPath": "AppModernizationForDotNet.dll",
+        "fullClassName": "Microsoft.VisualStudio.AppModernization.Extension.AppModernizationExtensionHost"
+      },
+      "allowHostingInProcess": false
+    },
+    {
+      "host": "dotnetExtensibility",
+      "name": "AppModernizationForDotNet.InprocContainer.EntrypointCommandSet",
+      "serviceBaseDirectory": ".\\InProcContainer",
+      "serviceAudience": "Local | RemoteExclusiveClient",
+      "version": "1.0",
+      "entryPoint": {
+        "assemblyPath": "AppModernizationForDotNet.InprocContainer.dll",
+        "fullClassName": "AppModernizationForDotNet.InprocContainer.Entrypoint"
+      },
+      "allowHostingInProcess": true
+    },
+    {
+      "host": "dotnetExtensibility",
+      "name": "AppModernizationForDotNet.InProcContainer.IAppCatApiService",
+      "serviceBaseDirectory": ".\\InProcContainer",
+      "serviceAudience": "Local | RemoteExclusiveClient | PublicSdk",
+      "version": "1.0",
+      "entryPoint": {
+        "assemblyPath": "AppModernizationForDotNet.InprocContainer.dll",
+        "fullClassName": "AppModernizationForDotNet.InprocContainer.Entrypoint"
+      },
+      "allowHostingInProcess": true
+    }
+  ]
+}

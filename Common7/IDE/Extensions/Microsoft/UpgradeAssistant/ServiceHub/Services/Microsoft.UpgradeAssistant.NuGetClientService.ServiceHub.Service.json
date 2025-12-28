@@ -1,0 +1,9 @@
+{
+  "host": "dotnet",
+  "hostId": "UpgradeAssistant",
+  "entryPoint": {
+    "assemblyPath": "Microsoft.UpgradeAssistant.VS.Services.dll",
+    "fullClassName": "Microsoft.UpgradeAssistant.VS.Services.NuGetClientServiceFactory",
+    "assemblySearchPathsConfig": "AssemblySearchPaths.json"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "properties": {
+    "projectsAndSolutions.modernization.enableclassicupgradeassistant": {
+      "type": "boolean",
+      "title": "@EnableClassicUpgradeAssistantOptionTitle;{752B9D96-073B-4E60-9244-BCE1338B45F4}",
+      "description": "@EnableClassicUpgradeAssistantOptionDescription;{752B9D96-073B-4E60-9244-BCE1338B45F4}",
+      "default": false,
+      "requiresRestart": true
+    }
+  },
+  "categories": {
+    "projectsAndSolutions": {
+      "title": "@ProjectsAndSolutionsOptionCategoryTitle;{752B9D96-073B-4E60-9244-BCE1338B45F4}"
+    },
+    "projectsAndSolutions.modernization": {
+      "title": "@ModernizationOptionCategoryTitle;{752B9D96-073B-4E60-9244-BCE1338B45F4}",
+      "order": 1
+    }
+  }
+}

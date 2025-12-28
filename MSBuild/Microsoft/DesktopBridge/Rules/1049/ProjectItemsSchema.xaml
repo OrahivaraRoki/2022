@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ProjectSchemaDefinitions xmlns="http://schemas.microsoft.com/build/2009/properties">
+
+    <ContentType Name="Default" DisplayName="Тип файлов по умолчанию" ItemType="Content"/>
+    <ContentType Name="AppxManifest" DisplayName="Манифест приложения" ItemType="AppxManifest"/>
+    <ContentType Name="PackageLayout" DisplayName="Макет пакета" ItemType="PackageLayout"/>
+    <ContentType Name="Text" DisplayName="Текстовый файл" ItemType="None"/>
+    <ContentType Name="Resource" DisplayName="Файл ресурсов" ItemType="PRIResource"/>
+
+    <ItemType Name="Content" DisplayName="Содержимое"/>
+    <ItemType Name="None" DisplayName="Не участвовать в сборке"/>
+    <ItemType Name="AppxManifest" DisplayName="Манифест приложения"/>
+    <ItemType Name="PackageLayout" DisplayName="Макет пакета"/>
+    <ItemType Name="PRIResource" DisplayName="Ресурс"/>
+
+    <FileExtension Name=".txt" ContentType="Text"/>
+    <FileExtension Name=".appxmanifest" ContentType="AppxManifest"/>
+    <FileExtension Name=".packagelayout" ContentType="PackageLayout"/>
+
+</ProjectSchemaDefinitions>

@@ -1,0 +1,371 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CssModule name="Mozilla Extensions" standard-reference="https://developer.mozilla.org/en/CSS_Reference/Mozilla_Extensions" pub-date="2012-02-23">
+
+  <CssAtDirective name="-moz-viewport" version="3.0" browsers="FF" include-root-properties="false" include-root-directives="false" syntax="@$(name) { width: device-width; }" standard-reference="http://msdn.microsoft.com/en-us/library/windows/apps/hh868813.aspx">
+
+    <CssProperty ref="width">
+      <entry value="device-width" />
+      <entry value="device-height" />
+    </CssProperty>
+
+    <CssProperty ref="height">
+      <entry value="device-width" />
+      <entry value="device-height" />
+    </CssProperty>
+
+    <CssProperty ref="max-width">
+      <entry value="device-width" />
+      <entry value="device-height" />
+    </CssProperty>
+
+    <CssProperty ref="min-width">
+      <entry value="device-width" />
+      <entry value="device-height" />
+    </CssProperty>
+
+    <CssProperty name="zoom" restriction="number, percentage">
+      <entry value="auto" />
+    </CssProperty>
+
+    <CssProperty name="max-zoom" restriction="number, percentage">
+    </CssProperty>
+
+    <CssProperty name="min-zoom" restriction="number, percentage">
+    </CssProperty>
+
+    <CssProperty name="user-zoom">
+      <entry value="zoom" />
+      <entry value="fixed" />
+    </CssProperty>
+
+    <CssProperty name="orientation">
+      <entry value="auto" />
+      <entry value="landscape" />
+      <entry value="portrait" />
+    </CssProperty>
+  </CssAtDirective>
+
+  <CssAtDirective name="-moz-keyframes" _locID="moz-keyframes-rule" _locAttrData="description" version="3.0" browsers="FF5" syntax="@-moz-keyframes animation-name" description="Определяет набор ключевых кадров анимации." standard-reference="https://developer.mozilla.org/en/CSS/@keyframes" />
+
+  <CssAtDirective name="-moz-document" _locID="moz-document-rule" _locAttrData="description" version="3.0" browsers="FF1.8" description="Правило @-moz-document представляет собой at-правило, характерное для Gecko, которое ограничивает состав правил стиля, содержащихся в основанном на этом правиле URL-адресе документа." standard-reference="https://developer.mozilla.org/en/CSS/@document" />
+
+  <CssPseudo name=":-moz-any-link" version="3.0" browsers="FF1" />
+  <CssPseudo name=":-moz-broken" version="3.0" browsers="FF3" />
+  <CssPseudo name=":-moz-any" version="3.0" browsers="FF4" />
+  <CssPseudo name=":-moz-placeholder" version="3.0" browsers="FF4" />
+  <CssPseudo name="::-moz-selection" version="3.0" browsers="FF1" />
+  <CssPseudo name=":-moz-drag-over" version="3.0" browsers="FF1" />
+  <CssPseudo name=":-moz-first-node" version="3.0" browsers="FF1" />
+  <CssPseudo name=":-moz-focusring" version="3.0" browsers="FF4" />
+  <CssPseudo name=":-moz-last-node" version="3.0" browsers="FF1" />
+  <CssPseudo name="::-moz-list-bullet" version="3.0" browsers="FF1" />
+  <CssPseudo name="::-moz-list-number" version="3.0" browsers="FF1" />
+  <CssPseudo name=":-moz-loading" version="3.0" browsers="FF3" />
+  <CssPseudo name=":-moz-only-whitespace" version="3.0" browsers="FF1.5" />
+  <CssPseudo name=":-moz-suppressed" version="3.0" browsers="FF3" />
+  <CssPseudo name=":-moz-submit-invalid" version="3.0" browsers="FF4" />
+  <CssPseudo name="::-moz-placeholder" version="3.0" browsers="FF9" />
+  <CssPseudo name=":-moz-ui-valid" version="3.0" browsers="FF4" />
+  <CssPseudo name=":-moz-ui-invalid" version="3.0" browsers="FF4" />
+  <CssPseudo name=":-moz-user-disabled" version="3.0" browsers="FF3" />
+  <CssPseudo name=":-moz-window-inactive" version="3.0" browsers="FF4" />
+  <CssPseudo name="::-moz-focus-inner" version="3.0" browsers="FF4" />
+  <CssPseudo name="::-moz-focus-outer" version="3.0" browsers="FF4" />
+  <CssPseudo name="::-moz-progress-bar" version="3.0" browsers="FF9" />
+  <CssPseudo name=":-moz-full-screen" version="3.0" browsers="FF9" />
+  <CssPseudo name=":-moz-range-track" version="3.0" browsers="FF22" />
+  <CssPseudo name="::-moz-range-thumb" version="3.0" browsers="FF22" />
+
+  <CssProperty _locID="-moz-appearance" _locAttrData="description" version="3.0" browsers="FF1" restriction="enum" syntax=".example { $(name): toolbarbutton; }" description="Свойство &quot;-moz-appearance&quot; по спецификации CSS применяется в Gecko (Firefox) для отображения элемента с использованием стиля собственной платформы, выбранного с учетом темы операционной системы." standard-reference="https://developer.mozilla.org/en/CSS/-moz-appearance">
+
+    <entry value="none" />
+    <entry value="button" />
+    <entry value="button-arrow-down" />
+    <entry value="button-arrow-next" />
+    <entry value="button-arrow-previous" />
+    <entry value="button-arrow-up" />
+    <entry value="button-bevel" />
+    <entry value="checkbox" />
+    <entry value="checkbox-container" />
+    <entry value="checkbox-label" />
+    <entry value="dialog" />
+    <entry value="groupbox" />
+    <entry value="listbox" />
+    <entry value="menuarrow" />
+    <entry value="menuimage" />
+    <entry value="menuitem" />
+    <entry value="menuitemtext" />
+    <entry value="menulist" />
+    <entry value="menulist-text" />
+    <entry value="menulist-button" />
+    <entry value="menulist-textfield" />
+    <entry value="menupopup" />
+    <entry value="menuradio" />
+    <entry value="menuseparator" />
+    <entry value="progressbar" />
+    <entry value="progresschunk" />
+    <entry value="radio" />
+    <entry value="radio-container" />
+    <entry value="radio-label" />
+    <entry value="radiomenuitem" />
+    <entry value="resizer" />
+    <entry value="resizerpanel" />
+    <entry value="scrollbarbutton-down" />
+    <entry value="scrollbarbutton-left" />
+    <entry value="scrollbarbutton-right" />
+    <entry value="scrollbarbutton-up" />
+    <entry value="scrollbartrack-horizontal" />
+    <entry value="scrollbartrack-vertical" />
+    <entry value="scrollbar-small" />
+
+    <entry value="spinner" />
+    <entry value="spinner-downbutton" />
+    <entry value="spinner-textfield" />
+    <entry value="spinner-upbutton" />
+
+    <entry value="separator" />
+    <entry value="statusbar" />
+    <entry value="statusbarpanel" />
+    <entry value="tab" />
+    <entry value="tab-scroll-arrow-back" />
+    <entry value="tab-scroll-arrow-forward" />
+    <entry value="tabpanels" />
+    <entry value="textfield" />
+    <entry value="textfield-multiline" />
+    <entry value="toolbar" />
+    <entry value="toolbox" />
+    <entry value="-moz-mac-unified-toolbar" />
+    <entry value="-moz-win-borderless-glass" />
+    <entry value="-moz-win-browsertabbar-toolbox" />
+    <entry value="-moz-win-communications-toolbox" />
+    <entry value="-moz-win-glass" />
+    <entry value="-moz-win-media-toolbox" />
+    <entry value="tooltip" />
+    <entry value="treeheadercell" />
+    <entry value="treeheadersortarrow" />
+    <entry value="treeitem" />
+    <entry value="treewisty" />
+    <entry value="treetwistyopen" />
+    <entry value="treeview" />
+    <entry value="window" />
+  </CssProperty>
+
+  <CssProperty name="-moz-background-clip" ref="background-clip" browsers="FF1-3.6">
+    <entry value="padding" />
+  </CssProperty>
+
+  <CssProperty _locID="-moz-background-inline-policy" _locAttrData="description" version="3.0" browsers="FF1" restriction="enum" syntax="div { $(name): bounding-box; }" description="В приложениях на основе Gecko, таких как Firefox, свойство &quot;-moz-background-inline-policy&quot; по спецификации CSS указывает, каким образом определяется фоновое изображение встроенного элемента, если содержимое встроенного элемента разбивается на несколько строк. Существенное влияние на повторение оказывает выбор положения." standard-reference="https://developer.mozilla.org/en/CSS/-moz-background-inline-policy">
+
+    <entry value="bounding-box" />
+    <entry value="continuous" />
+    <entry value="each-box" />
+  </CssProperty>
+
+  <CssProperty name="-moz-background-origin" ref="background-origin" browsers="FF1" />
+
+  <CssProperty name="-moz-box-sizing" ref="box-sizing" browsers="FF1" />
+
+  <CssProperty _locID="-moz-border-left-colors" _locAttrData="description" type="color" restriction="color" version="3.0" browsers="FF1" syntax="td { $(name):  #00ff33 #33ff66 #66ff99; }" description="В приложениях Mozilla, таких как Firefox, свойство &quot;-moz-border-bottom-colors&quot; задает список цветов для нижней рамки." standard-reference="https://developer.mozilla.org/en/CSS/-moz-border-left-colors" />
+
+  <CssProperty name="-moz-border-top-colors" browsers="FF1" ref="-moz-border-left-colors" />
+  <CssProperty name="-moz-border-right-colors" browsers="FF1" ref="-moz-border-left-colors" />
+  <CssProperty name="-moz-border-bottom-colors" browsers="FF1" ref="-moz-border-left-colors" />
+
+  <CssProperty name="-moz-border-image" ref="border-image" browsers="FF3.6" />
+
+  <CssProperty name="-moz-columns" ref="columns" browsers="FF9" />
+
+  <CssProperty name="-moz-column-width" ref="column-width" browsers="FF3.5" />
+
+  <CssProperty name="-moz-column-count" ref="column-count" browsers="FF3.5" />
+
+  <CssProperty name="-moz-column-gap" ref="column-gap" browsers="FF3.5" />
+
+  <CssProperty name="-moz-column-rule" ref="column-rule" browsers="FF3.5" />
+
+  <CssProperty name="-moz-column-rule-color" ref="column-rule-color" browsers="FF3.5" />
+
+  <CssProperty name="-moz-column-rule-style" ref="column-rule-style" browsers="FF3.5" />
+
+  <CssProperty name="-moz-column-rule-width" ref="column-rule-width" browsers="FF3.5" />
+
+  <CssProperty _locID="-moz-user-select" ref="user-select" browsers="FF1.5" standard-reference="https://developer.mozilla.org/en/CSS/-moz-user-select">
+
+    <entry value="-moz-none" />
+    <entry value="-moz-all" />
+  </CssProperty>
+
+  <CssProperty _locID="-moz-user-focus" _locAttrData="description" browsers="FF1.5" type="enum" syntax="div { $(name): ignore; }" description="Используется, чтобы указать, возможно ли применение фокуса к элементу." standard-reference="https://developer.mozilla.org/en-US/docs/CSS/-moz-user-focus">
+
+    <entry value="ignore" />
+    <entry value="normal" />
+  </CssProperty>
+
+  <CssProperty name="-moz-transform" ref="transform" browsers="FF3.5" />
+
+  <CssProperty name="-moz-transform-origin" ref="transform-origin" browsers="FF3.5" />
+
+  <CssProperty name="-moz-transition-property" ref="transition-property" browsers="FF4" />
+
+  <CssProperty name="-moz-transition-duration" ref="transition-duration" browsers="FF4" />
+
+  <CssProperty name="-moz-transition-timing-function" ref="transition-timing-function" browsers="FF4" />
+
+  <CssProperty name="-moz-transition-delay" ref="transition-delay" browsers="FF4" />
+
+  <CssProperty name="-moz-transition" ref="transition" browsers="FF4" />
+
+  <CssProperty _locID="-moz-box-orient" _locAttrData="description" version="3.0" browsers="FF1" restriction="enum" syntax="div { $(name): vertical; }" description="В приложениях Mozilla свойство &quot;-moz-box-orient&quot; определяет, располагает бокс свое содержимое по горизонтали или по вертикали." standard-reference="https://developer.mozilla.org/en/CSS/-moz-box-orient">
+
+    <entry _locID="-moz-box-orient_horizontal" _locAttrData="description" value="horizontal" description="Бокс отображает свои дочерние элементы слева направо в горизонтальной строке." />
+    <entry _locID="-moz-box-orient_vertical" _locAttrData="description" value="vertical" description="В данном поле дочерние элементы отображаются сверху вниз вертикально." />
+    <entry _locID="-moz-box-orient_block-axis" _locAttrData="description" value="block-axis" description="Элементы ориентированы относительно оси поля." />
+    <entry _locID="-moz-box-orient_inline-axis" _locAttrData="description" value="inline-axis" description="Элементы ориентированы вертикально." />
+  </CssProperty>
+
+  <CssProperty _locID="-moz-box-direction" _locAttrData="description" version="3.0" browsers="FF1" restriction="enum" syntax="div { $(name): reverse; }" description="В приложениях Mozilla свойство &quot;-moz-box-direction&quot; определяет, располагает бокс свое содержимое в обычном направлении (от верхнего или левого края) или в обратном направлении (от нижнего или правого края)." standard-reference="https://developer.mozilla.org/en/CSS/-moz-box-direction">
+
+    <entry _locID="-moz-box-direction_normal" _locAttrData="description" value="normal" description="Бокс с вычисляемым значением &quot;horizontal&quot; для &quot;box-orient&quot; отображает свои дочерние элементы слева направо. Бокс с вычисляемым значением &quot;vertical&quot; отображает свои дочерние элементы сверху вниз." />
+    <entry _locID="-moz-box-direction_reverse" _locAttrData="description" value="reverse" description="Бокс с вычисляемым значением &quot;horizontal&quot; для &quot;box-orient&quot; отображает свои дочерние элементы справа налево. Бокс с вычисляемым значением &quot;vertical&quot; отображает свои дочерние элементы снизу вверх." />
+  </CssProperty>
+
+  <CssProperty _locID="-moz-box-ordinal-group" _locAttrData="description" version="3.0" browsers="FF1" restriction="integer" syntax="div { $(name): 5; }" description="Определяет группу порядковых номеров, к которой принадлежит элемент. Элементы с более низкой группой порядковых номеров отображаются перед элементами с более высокой группой порядковых номеров." standard-reference="https://developer.mozilla.org/en/CSS/-moz-box-ordinal-group" />
+
+  <CssProperty _locID="-moz-box-align" _locAttrData="description" version="3.0" browsers="FF1" restriction="enum" syntax="div { $(name): end; }" description="В приложениях Mozilla свойство &quot;-moz-box-align&quot; определяет, каким образом бокс XUL выравнивает свое содержимое поперек направления макета (перпендикулярно к нему). Эффект этого становится видимым, только если в боксе имеется дополнительное пространство." standard-reference="https://developer.mozilla.org/en/CSS/-moz-box-align">
+
+    <entry _locID="-moz-box-align_start" _locAttrData="description" value="start" description="Что касается боксов с обычным направлением, то верхний край каждого дочернего элемента размещается вдоль верхней части бокса. Дополнительное пространство располагается под элементом. Что касается боксов с обратным направлением, то нижний край каждого дочернего элемента размещается вдоль нижней части бокса. Дополнительное пространство располагается над элементом." />
+    <entry _locID="-moz-box-align_end" _locAttrData="description" value="end" description="Что касается боксов с обычным направлением, то нижний край каждого дочернего элемента размещается вдоль нижней части бокса. Дополнительное пространство располагается над элементом. Что касается боксов с обратным направлением, то верхний край каждого дочернего элемента размещается вдоль верхней части бокса. Дополнительное пространство располагается под элементом." />
+    <entry _locID="-moz-box-align_center" _locAttrData="description" value="center" description="Все лишнее пространство делится поровну, так что одна половина размещается над дочерним элементом, а другая половина - под дочерним элементом." />
+    <entry _locID="-moz-box-align_baseline" _locAttrData="description" value="baseline" description="Если эта ориентация бокса определяется значением &quot;inline-axis&quot; или &quot;horizontal&quot;, то все дочерние элементы располагаются с выравниванием их базовых планов, а дополнительное пространство размещается до или после по необходимости. Что касается перемещений блока, то используется базовый план первого непустого бокса строки, расположенного внутри элемента. Что касается таблиц, то используется базовый план первой ячейки." />
+    <entry _locID="-moz-box-align_stretch" _locAttrData="description" value="stretch" description="Высота каждого дочернего элемента корректируется с учетом высоты содержащего его блока." />
+  </CssProperty>
+
+  <CssProperty _locID="-moz-box-pack" _locAttrData="description" version="3.0" browsers="FF1" restriction="enum" syntax="div { $(name): end; }" description="В приложениях Mozilla свойство &quot;-moz-box-pack&quot; определяет, как бокс упаковывает свое содержимое в направлении своего макета. Эффект этого становится видимым, только если в боксе имеется дополнительное пространство." standard-reference="https://developer.mozilla.org/en/CSS/-moz-box-pack">
+
+    <entry _locID="-moz-box-pack_start" _locAttrData="description" value="start" description="Что касается боксов с обычным направлением, то левый край первого дочернего элемента размещается с левой стороны, а все дополнительное пространство размещается после последнего дочернего элемента. Что касается боксов с обратным направлением, то правый край последнего дочернего элемента размещается с правой стороны, а все дополнительное пространство размещается перед первым дочерним элементом." />
+    <entry _locID="-moz-box-pack_end" _locAttrData="description" value="end" description="Что касается боксов с обычным направлением, то правый край последнего дочернего элемента размещается с правой стороны, а все дополнительное пространство размещается перед первым дочерним элементом. Что касается боксов с обратным направлением, то левый край первого дочернего элемента размещается с левой стороны, а все дополнительное пространство размещается после последнего дочернего элемента." />
+    <entry _locID="-moz-box-pack_center" _locAttrData="description" value="center" description="Все дополнительное пространство делится поровну, так что одна половина размещается перед первым дочерним элементом, а другая половина - после последнего дочернего элемента." />
+    <entry _locID="-moz-box-pack_justify" _locAttrData="description" value="justify" description="Пространство разделяется равномерно между всеми дочерними элементами, и никакая часть дополнительного пространства не размещается перед первым дочерним элементом или после последнего дочернего элемента. Если имеется только один дочерний элемент, это значение &quot;pack&quot; рассматривается, как если бы оно было равно &quot;start&quot;." />
+  </CssProperty>
+
+  <CssProperty _locID="-moz-box-flex" _locAttrData="description" version="3.0" browsers="FF1" restriction="number" syntax="div { $(name): 1; }" description="В приложениях Mozilla свойство &quot;-moz-box-flex&quot; определяет, как происходит рост бокса для заполнения содержащего его бокса в направлении макета содержащего бокса." standard-reference="https://developer.mozilla.org/en/CSS/-moz-box-flex" />
+
+  <CssProperty _locID="-moz-box-flexgroup" _locAttrData="description" version="3.0" browsers="FF1" restriction="integer" syntax="div { $(name): 3; }" description="Гибкие элементы могут быть назначены гибким группам с использованием свойства &quot;box-flex-group&quot;." standard-reference="https://developer.mozilla.org/en/CSS/-moz-box-flexgroup" />
+
+  <!-- Animation -->
+
+  <CssProperty name="-moz-animation-name" ref="animation-name" browsers="FF9" />
+
+  <CssProperty name="-moz-animation-duration" ref="animation-duration" browsers="FF9" />
+
+  <CssProperty name="-moz-animation-fill-mode" ref="animation-fill-mode" browsers="FF5" />
+
+  <CssProperty name="-moz-animation-timing-function" ref="animation-timing-function" browsers="FF9" />
+
+  <CssProperty name="-moz-animation-iteration-count" ref="animation-iteration-count" browsers="FF9" />
+
+  <CssProperty name="-moz-animation-direction" ref="animation-direction" browsers="FF9" />
+
+  <CssProperty name="-moz-animation-play-state" ref="animation-play-state" browsers="FF9" />
+
+  <CssProperty name="-moz-animation-delay" ref="animation-delay" browsers="FF9" />
+
+  <CssProperty name="-moz-animation" ref="animation" browsers="FF9" />
+
+  <CssProperty name="-moz-backface-visibility" ref="backface-visibility" browsers="FF10" />
+
+  <CssProperty name="-moz-font-feature-settings" ref="font-feature-settings" browsers="FF4" />
+
+  <CssProperty name="-moz-hyphens" ref="hyphens" browsers="FF9" />
+
+  <CssProperty name="-moz-perspective" ref="perspective" browsers="FF10" />
+
+  <CssProperty name="-moz-perspective-origin" ref="perspective-origin" browsers="FF10" />
+
+  <CssProperty name="-moz-text-align-last" ref="text-align-last" browsers="FF12" />
+
+  <CssProperty name="-moz-text-decoration-color" ref="text-decoration-color" browsers="FF6" />
+
+  <CssProperty name="-moz-text-decoration-style" ref="text-decoration-style" browsers="FF6" />
+
+  <CssProperty name="-moz-text-decoration-line" ref="text-decoration-line" browsers="FF6" />
+
+  <CssProperty name="-moz-text-size-adjust" ref="text-size-adjust" browsers="FF" />
+
+  <CssProperty name="-moz-filter" ref="filter" browsers="FF" syntax="div { $(name): blur(.5rem); }" />
+
+  <CssProperty name="background-image">
+    <entry value="-moz-linear-gradient()" version="3.0" browsers="FF3.6" />
+    <entry value="-moz-radial-gradient()" version="3.0" browsers="FF3.6" />
+    <entry value="-moz-repeating-linear-gradient()" version="3.0" browsers="FF10" />
+    <entry value="-moz-repeating-radial-gradient()" version="3.0" browsers="FF10" />
+    <entry value="-moz-image-rect()" version="3.0" browsers="FF3.6" />
+  </CssProperty>
+
+  <CssProperty name="background">
+    <entry value="-moz-linear-gradient()" version="3.0" browsers="FF3.6" />
+    <entry value="-moz-radial-gradient()" version="3.0" browsers="FF3.6" />
+    <entry value="-moz-repeating-linear-gradient()" version="3.0" browsers="FF10" />
+    <entry value="-moz-repeating-radial-gradient()" version="3.0" browsers="FF10" />
+    <entry value="-moz-element(#id)" version="3.0" browsers="FF3.6" />
+  </CssProperty>
+
+  <CssProperty name="cursor">
+    <entry value="-moz-grab" version="3.0" browsers="FF" />
+    <entry value="-moz-grabbing" version="3.0" browsers="FF" />
+    <entry value="-moz-zoom-in" version="3.0" browsers="FF" />
+    <entry value="-moz-zoom-out" version="3.0" browsers="FF" />
+  </CssProperty>
+
+  <CssProperty name="display">
+    <entry value="-moz-box" browsers="FF" />
+    <entry value="-moz-inline-box" browsers="FF" />
+    <entry value="-moz-inline-grid" browsers="FF" />
+    <entry value="-moz-inline-stack" browsers="FF" />
+    <entry value="-moz-grid" browsers="FF" />
+    <entry value="-moz-grid-group" browsers="FF" />
+    <entry value="-moz-grid-line" browsers="FF" />
+    <entry value="-moz-groupbox" browsers="FF" />
+    <entry value="-moz-deck" browsers="FF" />
+    <entry value="-moz-popup" browsers="FF" />
+    <entry value="-moz-stack" browsers="FF" />
+    <entry value="-moz-marker" browsers="FF" />
+  </CssProperty>
+
+  <CssProperty name="empty-cells">
+    <entry value="-moz-show-background" version="3.0" browsers="FF" />
+  </CssProperty>
+
+  <CssProperty name="overflow">
+    <entry value="-moz-hidden-unscrollable" version="3.0" browsers="FF" />
+  </CssProperty>
+
+  <CssProperty name="image-rendering">
+    <entry value="-moz-crisp-edges" browsers="FF" />
+  </CssProperty>
+
+  <CssProperty name="height">
+    <entry value="-moz-fit-content" browsers="FF" />
+  </CssProperty>
+
+  <CssProperty name="width">
+    <entry value="-moz-fit-content" browsers="FF" />
+  </CssProperty>
+
+  <CssProperty name="-moz-border-radius" ref="border-radius" browsers="FF" obsolete="Use &quot;border-radius&quot; instead" />
+
+  <CssProperty name="-moz-border-radius-bottomleft" ref="border-bottom-left-radius" browsers="FF" obsolete="Use &quot;border-bottom-left-radius&quot; instead" />
+
+  <CssProperty name="-moz-border-radius-bottomright" ref="border-bottom-right-radius" browsers="FF" obsolete="Use &quot;border-bottom-right-radius&quot; instead" />
+
+  <CssProperty name="-moz-border-radius-topleft" ref="border-top-left-radius" browsers="FF" obsolete="Use &quot;border-top-left-radius&quot; instead" />
+
+  <CssProperty name="-moz-border-radius-topright" ref="border-top-right-radius" browsers="FF" obsolete="Use &quot;border-top-right-radius&quot; instead" />
+
+  <CssProperty name="-moz-box-shadow" ref="box-shadow" browsers="FF" obsolete="Use &quot;box-shadow&quot; instead" />
+
+    <CssProperty name="-moz-osx-font-smoothing" version="3.0" browsers="FF25" restriction="enum" syntax="div { $(name): grayscale; }">
+
+        <entry value="grayscale" />
+    </CssProperty>
+<Signature xmlns="http://www.w3.org/2000/09/xmldsig#"><SignedInfo><CanonicalizationMethod Algorithm="http://www.w3.org/TR/2001/REC-xml-c14n-20010315" /><SignatureMethod Algorithm="http://www.w3.org/2001/04/xmldsig-more#rsa-sha256" /><Reference URI=""><Transforms><Transform Algorithm="http://www.w3.org/2000/09/xmldsig#enveloped-signature" /><Transform Algorithm="http://www.w3.org/TR/2001/REC-xml-c14n-20010315" /></Transforms><DigestMethod Algorithm="http://www.w3.org/2001/04/xmlenc#sha256" /><DigestValue>ROHdqOYEpb2QQv/cZQY+XHu4ipVQ7Rp86bnFSFsHCVI=</DigestValue></Reference></SignedInfo><SignatureValue>dUaxXPPh1REL+ZseThvBWSAyPvWqy+oUW/17yK+l0jQndGaLzKlv/9iUt0aYdkKoTVUtrBki+Y215zyVD0XCSPYPK5To5E7gna9Ashul38wUcSvG1LZxdkIDRRM41kQThorb0QCuVp37YvJTdlomQcd8sKKsZ8TMTbPrC2cP3HjnLwIS9R3cxARklLKjBsYvgD4ANPXtaeafO8UVecCb21N8PLyXlVfgNwE+8ruJh5yFi+90sAmtCEqet4DXZRvu8LCi6wqVv8MKA4LaCUbly3K8dAOnn1eE4ahjZ3CTAGYiz0i4gbqWHkABtQwO20eYtMZndLhPk1R2IYxXX9yMNw==</SignatureValue><KeyInfo><KeyValue><RSAKeyValue><Modulus>wEpIdXKb7lKn26sXpXuywkhxGplTQXxROLmNRZBrAHVBf7546RNXZwA/bzDqsuWTuPSC4T+I4j/z9j5/WqPuUw7SpnEPqWXc2xu7eN8kVyQt5170xkK6KHT4vVEkIvayPtIMLl0SgSCOy/pN5DJCi5ha7FlI84F1Qi2GumR+wQgCwHCVmU8Fj6Ik+B6akISXGCwe6X3rQFQngRFWQ/IrSkOkAOfy0EfvV+nZUo+FcbWuCZ6cb4Eq5I1ws/rZSeuwAWeedZcNt0VlNbsn4AnxBYQX4sj0dlko7JD5fWqeqq3/HzUNbBmLp9qeCXV8XlACn9YVWv900F47z04kVwpyTw==</Modulus><Exponent>AQAB</Exponent></RSAKeyValue></KeyValue><X509Data><X509Certificate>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</X509Certificate><X509Certificate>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</X509Certificate><X509Certificate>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</X509Certificate></X509Data></KeyInfo><Object Id="ts-countersig"><X509Data><X509Certificate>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</X509Certificate><X509Certificate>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</X509Certificate></X509Data><CounterSignature ts-format="cms-timestamp-message" xmlns="http://schemas.microsoft.com/xmldsig/timestamp/2003">MIAGCSqGSIb3DQEHAqCAMIIXbAIBAzEPMA0GCWCGSAFlAwQCAQUAMIIBUgYLKoZIhvcNAQkQAQSgggFBBIIBPTCCATkCAQEGCisGAQQBhFkKAwEwMTANBglghkgBZQMEAgEFAAQgwsd4o8Xj25rp4Pq7dQA5rSVwThz+pITQ6xD004HFK68CBmkWJE4D4RgTMjAyNTExMjIwODI4NTMuODY3WjAEgAIB9KCB0aSBzjCByzELMAkGA1UEBhMCVVMxEzARBgNVBAgTCldhc2hpbmd0b24xEDAOBgNVBAcTB1JlZG1vbmQxHjAcBgNVBAoTFU1pY3Jvc29mdCBDb3Jwb3JhdGlvbjElMCMGA1UECxMcTWljcm9zb2Z0IEFtZXJpY2EgT3BlcmF0aW9uczEnMCUGA1UECxMeblNoaWVsZCBUU1MgRVNOOkRDMDAtMDVFMC1EOTQ3MSUwIwYDVQQDExxNaWNyb3NvZnQgVGltZS1TdGFtcCBTZXJ2aWNloIIR7TCCByAwggUIoAMCAQICEzMAAAIDux5cADhsdMoAAQAAAgMwDQYJKoZIhvcNAQELBQAwfDELMAkGA1UEBhMCVVMxEzARBgNVBAgTCldhc2hpbmd0b24xEDAOBgNVBAcTB1JlZG1vbmQxHjAcBgNVBAoTFU1pY3Jvc29mdCBDb3Jwb3JhdGlvbjEmMCQGA1UEAxMdTWljcm9zb2Z0IFRpbWUtU3RhbXAgUENBIDIwMTAwHhcNMjUwMTMwMTk0MjQ2WhcNMjYwNDIyMTk0MjQ2WjCByzELMAkGA1UEBhMCVVMxEzARBgNVBAgTCldhc2hpbmd0b24xEDAOBgNVBAcTB1JlZG1vbmQxHjAcBgNVBAoTFU1pY3Jvc29mdCBDb3Jwb3JhdGlvbjElMCMGA1UECxMcTWljcm9zb2Z0IEFtZXJpY2EgT3BlcmF0aW9uczEnMCUGA1UECxMeblNoaWVsZCBUU1MgRVNOOkRDMDAtMDVFMC1EOTQ3MSUwIwYDVQQDExxNaWNyb3NvZnQgVGltZS1TdGFtcCBTZXJ2aWNlMIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEAoZdDB+cAJzsfFIfEbYnRdCdMmhQxyWB06T70Udel9SsRg2H0/D63BowiwomjrtytQ5lCFOEXOaJZ3Y2qaTbjoM8FKI+N1W2yceTxU2P2tWfNLaalT9DqCiZVJHwz0gSxYF1o+lYGskQiDbS7FGrMtMOYMrA+yCz2bokI2nHuSsQEoyn9jFV9anxM2AW0xjRIo0kAisMMnNHmr6+BaN1//rArrgLZE1orLFOuJPKyutI7BkQKYhEnX7h69MlgJnO40zjzXhgMeigi9pLaZxnoCw3dSJROgbugUsACBR6+8zsCJRaskLgntEkACwmyYbE/cvYsutUSQF7FNLtEwuWGJk0mxCO4NdHWMfFI/r4fSJy6CmAuQ6Sm99dW2FXdG8rW85X00bJUUyYKLZ3wgCBjC6hKpPf9lURrvZJSYtY/Z1X6smB2KzDzgV3K0GFtI5ijYzi+OwmhAKzc4QwYmtcF3SQDSqjLyfKUHtpvP3Im8gzPtQVWarjQKL/TeLSReAArY19I41zQ1DLUmaFRUB/hZFnXz1sdbgSJHPe0fsUS7j41MqR2eQNwAC0pHuE2kQb270wWMlth3pzk+52CykzuI8OUKunMN2fc0ykj0Og+ZcomKXrOUUdjHTLyUuHwnDyRXmlTr7lhUkPxBrVQUoYZiwfuXsMxc3aX9VLiZrjkE08CAwEAAaOCAUkwggFFMB0GA1UdDgQWBBSyKVlAfhHnkNvbFntFXc8VkBiSfTAfBgNVHSMEGDAWgBSfpxVdAF5iXYP05dJlpxtTNRnpcjBfBgNVHR8EWDBWMFSgUqBQhk5odHRwOi8vd3d3Lm1pY3Jvc29mdC5jb20vcGtpb3BzL2NybC9NaWNyb3NvZnQlMjBUaW1lLVN0YW1wJTIwUENBJTIwMjAxMCgxKS5jcmwwbAYIKwYBBQUHAQEEYDBeMFwGCCsGAQUFBzAChlBodHRwOi8vd3d3Lm1pY3Jvc29mdC5jb20vcGtpb3BzL2NlcnRzL01pY3Jvc29mdCUyMFRpbWUtU3RhbXAlMjBQQ0ElMjAyMDEwKDEpLmNydDAMBgNVHRMBAf8EAjAAMBYGA1UdJQEB/wQMMAoGCCsGAQUFBwMIMA4GA1UdDwEB/wQEAwIHgDANBgkqhkiG9w0BAQsFAAOCAgEAkBDG3rA+kwtPEdKGAnUguOdgEKxn/zvPRkOeArYBLG8c8Bg1VHJo1xXJ2iUkzXnQSlV5AYGsEaJz9S4MR+G881Y9nljZsxiMDtRZYZXQDzhwMywRB0aEmeKXXRbWkMaGm1Pzdb1siAojetCLfOYJxeSQ+DDF8neqUvHgAyIuk7Y34Cj6LplmtARUP2hM41K3zzda+3KyvqpJi87cPxDUu83pn8seJBkYMGNVgXxapv5xZSQz0AYnKnlN3TqfYY+1qg9EXPv+FWesEI3rCMgpL+boVDcti4TQ4tpXmLQIiBaZo3zZOBp4C7wtk4/SKzjL9tEq8puSfxYe8lgIj3hrN8gN0GqY2U7X6+zX86QSCUOMU/4nOFhlqoRpUZVQSObujo8N2cUmQi4N70QuCmMqZIfBXSFqCoq44nRBpV7DTqPlD/2BuSoXm4rnUwcRnnHyQrrlLKSHUYUrRwELI7/3QKlgS5YaK6tjgmj/sBYRN1j4J58eaX5b5bo6HD4LDduPvnXR65dztRRWm1vJtFJAx0igofEE8E5GDsLvfYhMQVVpW2GUc9qjiAYy/6MxIbQgdGrioX0yy3rjRgVGgc/qGWfl/VABAqDIZBE42+mHzWiNU+71QGoroQaFfyQjkE/kWGa4MpMj6c6ZsDDRQQ9b3Vv9vavZ5E1qBIXBDjtC/TcwggdxMIIFWaADAgECAhMzAAAAFcXna54Cm0mZAAAAAAAVMA0GCSqGSIb3DQEBCwUAMIGIMQswCQYDVQQGEwJVUzETMBEGA1UECBMKV2FzaGluZ3RvbjEQMA4GA1UEBxMHUmVkbW9uZDEeMBwGA1UEChMVTWljcm9zb2Z0IENvcnBvcmF0aW9uMTIwMAYDVQQDEylNaWNyb3NvZnQgUm9vdCBDZXJ0aWZpY2F0ZSBBdXRob3JpdHkgMjAxMDAeFw0yMTA5MzAxODIyMjVaFw0zMDA5MzAxODMyMjVaMHwxCzAJBgNVBAYTAlVTMRMwEQYDVQQIEwpXYXNoaW5ndG9uMRAwDgYDVQQHEwdSZWRtb25kMR4wHAYDVQQKExVNaWNyb3NvZnQgQ29ycG9yYXRpb24xJjAkBgNVBAMTHU1pY3Jvc29mdCBUaW1lLVN0YW1wIFBDQSAyMDEwMIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEA5OGmTOe0ciELeaLL1yR5vQ7VgtP97pwHB9KpbE51yMo1V/YBf2xK4OK9uT4XYDP/XE/HZveVU3Fa4n5KWv64NmeFRiMMtY0Tz3cywBAY6GB9alKDRLemjkZrBxTzxXb1hlDcwUTIcVxRMTegCjhuje3XD9gmU3w5YQJ6xKr9cmmvHaus9ja+NSZk2pg7uhp7M62AW36MEBydUv626GIl3GoPz130/o5Tz9bshVZN7928jaTjkY+yOSxRnOlwaQ3KNi1wjjHINSi947SHJMPgyY9+tVSP3PoFVZhtaDuaRr3tpK56KTesy+uDRedGbsoy1cCGMFxPLOJiss254o2I5JasAUq7vnGpF1tnYN74kpEeHT39IM9zfUGaRnXNxF803RKJ1v2lIH1+/NmeRd+2ci/bfV+AutuqfjbsNkz2K26oElHovwUDo9Fzpk03dJQcNIIP8BDyt0cY7afomXw/TNuvXsLz1dhzPUNOwTM5TI4CvEJoLhDqhFFG4tG9ahhaYQFzymeiXtcodgLiMxhy16cg8ML6EgrXY28MyTZki1ugpoMhXV8wdJGUlNi5UPkLiWHzNgY1GIRH29wb0f2y1BzFa/ZcUlFdEtsluq9QBXpsxREdcu+N+VLEhReTwDwV2xo3xwgVGD94q0W29R6HXtqPnhZyacaue7e3PmriLq0CAwEAAaOCAd0wggHZMBIGCSsGAQQBgjcVAQQFAgMBAAEwIwYJKwYBBAGCNxUCBBYEFCqnUv5kxJq+gpE8RjUpzxD/LwTuMB0GA1UdDgQWBBSfpxVdAF5iXYP05dJlpxtTNRnpcjBcBgNVHSAEVTBTMFEGDCsGAQQBgjdMg30BATBBMD8GCCsGAQUFBwIBFjNodHRwOi8vd3d3Lm1pY3Jvc29mdC5jb20vcGtpb3BzL0RvY3MvUmVwb3NpdG9yeS5odG0wEwYDVR0lBAwwCgYIKwYBBQUHAwgwGQYJKwYBBAGCNxQCBAweCgBTAHUAYgBDAEEwCwYDVR0PBAQDAgGGMA8GA1UdEwEB/wQFMAMBAf8wHwYDVR0jBBgwFoAU1fZWy4/oolxiaNE9lJBb186aGMQwVgYDVR0fBE8wTTBLoEmgR4ZFaHR0cDovL2NybC5taWNyb3NvZnQuY29tL3BraS9jcmwvcHJvZHVjdHMvTWljUm9vQ2VyQXV0XzIwMTAtMDYtMjMuY3JsMFoGCCsGAQUFBwEBBE4wTDBKBggrBgEFBQcwAoY+aHR0cDovL3d3dy5taWNyb3NvZnQuY29tL3BraS9jZXJ0cy9NaWNSb29DZXJBdXRfMjAxMC0wNi0yMy5jcnQwDQYJKoZIhvcNAQELBQADggIBAJ1VffwqreEsH2cBMSRb4Z5yS/ypb+pcFLY+TkdkeLEGk5c9MTO1OdfCcTY/2mRsfNB1OW27DzHkwo/7bNGhlBgi7ulmZzpTTd2YurYeeNg2LpypglYAA7AFvonoaeC6Ce5732pvvinLbtg/SHUB2RjebYIM9W0jVOR4U3UkV7ndn/OOPcbzaN9l9qRWqveVtihVJ9AkvUCgvxm2EhIRXT0n4ECWOKz3+SmJw7wXsFSFQrP8DJ6LGYnn8AtqgcKBGUIZUnWKNsIdw2FzLixre24/LAl4FOmRsqlb30mjdAy87JGA0j3mSj5mO0+7hvoyGtmW9I/2kQH2zsZ0/fZMcm8Qq3UwxTSwethQ/gpY3UA8x1RtnWN0SCyxTkctwRQEcb9k+SS+c23Kjgm9swFXSVRk2XPXfx5bRAGOWhmRaw2fpCjcZxkoJLo4S5pu+yFUa2pFEUep8beuyOiJXk+d0tBMdrVXVAmxaQFEfnyhYWxz/gq77EFmPWn9y8FBSX5+k77L+DvktxW/tM4+pTFRhLy/AsGConsXHRWJjXD+57XQKBqJC4822rpM+Zv/Cuk0+CQ1ZyvgDbjmjJnW4SLq8CdCPSWU5nR0W2rRnj7tfqAxM328y+l7vzhwRNGQ8cirOoo6CGJ/2XBjU02N7oJtpQUQwXEGahC0HVUzWLOhcGbyoYIDUDCCAjgCAQEwgfmhgdGkgc4wgcsxCzAJBgNVBAYTAlVTMRMwEQYDVQQIEwpXYXNoaW5ndG9uMRAwDgYDVQQHEwdSZWRtb25kMR4wHAYDVQQKExVNaWNyb3NvZnQgQ29ycG9yYXRpb24xJTAjBgNVBAsTHE1pY3Jvc29mdCBBbWVyaWNhIE9wZXJhdGlvbnMxJzAlBgNVBAsTHm5TaGllbGQgVFNTIEVTTjpEQzAwLTA1RTAtRDk0NzElMCMGA1UEAxMcTWljcm9zb2Z0IFRpbWUtU3RhbXAgU2VydmljZaIjCgEBMAcGBSsOAwIaAxUAza8UV/4s+rLNZQQlxvD9SxcQ9HuggYMwgYCkfjB8MQswCQYDVQQGEwJVUzETMBEGA1UECBMKV2FzaGluZ3RvbjEQMA4GA1UEBxMHUmVkbW9uZDEeMBwGA1UEChMVTWljcm9zb2Z0IENvcnBvcmF0aW9uMSYwJAYDVQQDEx1NaWNyb3NvZnQgVGltZS1TdGFtcCBQQ0EgMjAxMDANBgkqhkiG9w0BAQsFAAIFAOzL1lQwIhgPMjAyNTExMjIwNjI3MzJaGA8yMDI1MTEyMzA2MjczMlowdzA9BgorBgEEAYRZCgQBMS8wLTAKAgUA7MvWVAIBADAKAgEAAgIbQwIB/zAHAgEAAgISXTAKAgUA7M0n1AIBADA2BgorBgEEAYRZCgQCMSgwJjAMBgorBgEEAYRZCgMCoAowCAIBAAIDB6EgoQowCAIBAAIDAYagMA0GCSqGSIb3DQEBCwUAA4IBAQAtJ7Uw+vUbLMYeb0Q+VdKaBfNjpfgjm2bRapVsmNf0sx8IjiLfYXTdyjIkwKlLwaAsO/OdT6MMafrBUgUOWRfCy8opfi/9pu346vftefiznJrNC4aCrXqMnVnvrPkmz+iDL/KVtiGQlp2lzgSCE4b99EZxicWQxXGWSWpoXprSW+zz4KFG5sA57yLqzpJn/H5QaIpCRiiujwjnidE8pN6KSAuin8HtD9mXfd6/95SmO9NDHqch8WYdXow1pIibmNA9XL+4VUSjYgcQaXRePo/nn/ZvS9vwmxvNITahCsBLdv0Ze5pa39TLAt//4qmyZWfu+n1vk9hBnSm1iwJAkabeMYIEDTCCBAkCAQEwgZMwfDELMAkGA1UEBhMCVVMxEzARBgNVBAgTCldhc2hpbmd0b24xEDAOBgNVBAcTB1JlZG1vbmQxHjAcBgNVBAoTFU1pY3Jvc29mdCBDb3Jwb3JhdGlvbjEmMCQGA1UEAxMdTWljcm9zb2Z0IFRpbWUtU3RhbXAgUENBIDIwMTACEzMAAAIDux5cADhsdMoAAQAAAgMwDQYJYIZIAWUDBAIBBQCgggFKMBoGCSqGSIb3DQEJAzENBgsqhkiG9w0BCRABBDAvBgkqhkiG9w0BCQQxIgQgiHiiB1WofPG/MHJdbC0fsHTFYwYkPgy12UyDAMPZgFYwgfoGCyqGSIb3DQEJEAIvMYHqMIHnMIHkMIG9BCBLA90bcZb2k8RTmWZ6UMNA5LD5lXbqOUsivYfcPvoTLTCBmDCBgKR+MHwxCzAJBgNVBAYTAlVTMRMwEQYDVQQIEwpXYXNoaW5ndG9uMRAwDgYDVQQHEwdSZWRtb25kMR4wHAYDVQQKExVNaWNyb3NvZnQgQ29ycG9yYXRpb24xJjAkBgNVBAMTHU1pY3Jvc29mdCBUaW1lLVN0YW1wIFBDQSAyMDEwAhMzAAACA7seXAA4bHTKAAEAAAIDMCIEIDFwwX4NrVtmSoczPHSsFcLVoSpPCa4gyw8HAbTu2BJ/MA0GCSqGSIb3DQEBCwUABIICAEquYBnT1h7li8D8vxSjNZJ84Oy+M9NsbsUtyXLfmp9EL4rQ8Btq9CunEWYazJPbzwO1gEzIOdbYQFE4GHQi/9FJ4eZs2tXsfOMX2H2rYm6ZXuN07jprnP+WEgy1HMuNmdrz9pI1E+Dn3rGaJdKi2fQ/YOyhPcgyRKtTBo606bxrfLc13AJcGXKZbxRJHJkJ252bcJEfeE7igHx41+TCV1BoJAdEWXJcfkvW3QRFBtyraPyT76t7XjtE8QVv6P717+a5xFErJXxlld8S5ot2rsLAyEMWfo0vLvT+VeUiokFD4RKegbflEA6+3TrQOtx6qxj9bFrP2/VGu+13ZyTdCIPIC2QXJYWibXGOQdl7qYN81KOnoX2s0BIIvBX61uydT1H3iDTdK0XL+vy3vDRMdP0hpW1Jd1alg8rFum22LSoZZ+23FeXLC/HP9iFhJiNSPjEd2UHX3gWfEwc6jsFttSPvVO1fHVRkN1w00i5Dktr36H56X6sHhtxM8wh87K4dNUnRiRdqbRgwjfKJ+JY+wpoz3PzUkdl6/l5fNbuTs55foe6i9vABU1h71NXMB/RXoj1CSu7kruZ6Z7iOJjwt6wmoIZQL4eQUEmFDIKewfWRk+FM2UspZI8IEbrc5aWhLk/0Iy8uwOyRd3zROqEtx44lTl3+KEdO0WinpD0S6gfDJAAAAAA==</CounterSignature></Object></Signature></CssModule>

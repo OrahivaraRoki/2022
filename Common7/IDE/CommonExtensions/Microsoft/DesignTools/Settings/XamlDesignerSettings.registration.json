@@ -1,0 +1,260 @@
+/***
+ * Unified Settings Registration for XAML designer settings.
+ */
+{
+  "properties": {
+    "xamlDesigner.general.enableXamlDesigner": {
+      "type": "boolean",
+      "title": "@XamlDesigner_General_EnableXamlDesigner;{512be089-83ec-4cc6-8483-cf16565ae209}",
+      "default": true,
+      "requiresRestart": true,
+      "migration": {
+        "pass": {
+          "input": {
+            "store": "VsUserSettingsRegistry",
+            "path": "Microsoft\\VisualStudio\\XamlDesigner\\General\\EnableXamlDesigner"
+          }
+        }
+      }
+    },
+    "xamlDesigner.general.defaultDocumentView": {
+      "type": "string",
+      "title": "@XamlDesigner_General_DefaultDocumentView;{512be089-83ec-4cc6-8483-cf16565ae209}",
+      "default": "splitView",
+      "enum": [
+        "sourceView",
+        "designView",
+        "splitView"
+      ],
+      "enumItemLabels": [
+        "@XamlDesigner_General_DefaultDocumentView_SourceView;{512be089-83ec-4cc6-8483-cf16565ae209}",
+        "@XamlDesigner_General_DefaultDocumentView_DesignView;{512be089-83ec-4cc6-8483-cf16565ae209}",
+        "@XamlDesigner_General_DefaultDocumentView_SplitView;{512be089-83ec-4cc6-8483-cf16565ae209}"
+      ],
+      "enableWhen": "${config:xamlDesigner.general.enableXamlDesigner}==\u0027true\u0027",
+      "migration": {
+        "enumIntegerToString": {
+          "input": {
+            "store": "VsUserSettingsRegistry",
+            "path": "Microsoft\\VisualStudio\\XamlDesigner\\General\\InitialDisplayMode"
+          },
+          "map": [
+            {
+              "result": "sourceView",
+              "match": 0
+            },
+            {
+              "result": "designView",
+              "match": 1
+            },
+            {
+              "result": "splitView",
+              "match": 2
+            }
+          ]
+        }
+      }
+    },
+    "xamlDesigner.general.splitOrientation": {
+      "type": "string",
+      "title": "@XamlDesigner_General_SplitOrientation;{512be089-83ec-4cc6-8483-cf16565ae209}",
+      "default": "default",
+      "enum": [
+        "vertical",
+        "horizontal",
+        "default"
+      ],
+      "enumItemLabels": [
+        "@XamlDesigner_General_SplitOrientation_Vertical;{512be089-83ec-4cc6-8483-cf16565ae209}",
+        "@XamlDesigner_General_SplitOrientation_Horizontal;{512be089-83ec-4cc6-8483-cf16565ae209}",
+        "@XamlDesigner_General_SplitOrientation_Default;{512be089-83ec-4cc6-8483-cf16565ae209}"
+      ],
+      "enableWhen": "${config:xamlDesigner.general.enableXamlDesigner}==\u0027true\u0027",
+      "migration": {
+        "enumIntegerToString": {
+          "input": {
+            "store": "VsUserSettingsRegistry",
+            "path": "Microsoft\\VisualStudio\\XamlDesigner\\General\\InitialDisplayOrientation"
+          },
+          "map": [
+            {
+              "result": "vertical",
+              "match": 0
+            },
+            {
+              "result": "horizontal",
+              "match": 1
+            },
+            {
+              "result": "default",
+              "match": 2
+            }
+          ]
+        }
+      }
+    },
+    "xamlDesigner.general.zoomByUsing": {
+      "type": "string",
+      "title": "@XamlDesigner_General_ZoomByUsing;{512be089-83ec-4cc6-8483-cf16565ae209}",
+      "default": "controlMouseWheel",
+      "enum": [
+        "mouseWheel",
+        "controlMouseWheel",
+        "altMouseWheel"
+      ],
+      "enumItemLabels": [
+        "@XamlDesigner_General_ZoomByUsing_MouseWheel;{512be089-83ec-4cc6-8483-cf16565ae209}",
+        "@XamlDesigner_General_ZoomByUsing_ControlAndMouseWheel;{512be089-83ec-4cc6-8483-cf16565ae209}",
+        "@XamlDesigner_General_ZoomByUsing_AltAndMouseWheel;{512be089-83ec-4cc6-8483-cf16565ae209}"
+      ],
+      "enableWhen": "${config:xamlDesigner.general.enableXamlDesigner}==\u0027true\u0027",
+      "migration": {
+        "enumIntegerToString": {
+          "input": {
+            "store": "VsUserSettingsRegistry",
+            "path": "Microsoft\\VisualStudio\\XamlDesigner\\General\\ZoomControlMode"
+          },
+          "map": [
+            {
+              "result": "mouseWheel",
+              "match": 0
+            },
+            {
+              "result": "controlMouseWheel",
+              "match": 1
+            },
+            {
+              "result": "altMouseWheel",
+              "match": 2
+            }
+          ]
+        }
+      }
+    },
+    "xamlDesigner.general.defaultZoomSetting": {
+      "type": "string",
+      "title": "@XamlDesigner_General_DefaultZoomSetting;{512be089-83ec-4cc6-8483-cf16565ae209}",
+      "default": "fitAll",
+      "enum": [
+        "lastUsed",
+        "fitAll"
+      ],
+      "enumItemLabels": [
+        "@XamlDesigner_General_DefaultZoomSetting_LastUsed;{512be089-83ec-4cc6-8483-cf16565ae209}",
+        "@XamlDesigner_General_DefaultZoomSetting_FitAll;{512be089-83ec-4cc6-8483-cf16565ae209}"
+      ],
+      "enableWhen": "${config:xamlDesigner.general.enableXamlDesigner}==\u0027true\u0027",
+      "migration": {
+        "enumIntegerToString": {
+          "input": {
+            "store": "VsUserSettingsRegistry",
+            "path": "Microsoft\\VisualStudio\\XamlDesigner\\General\\DefaultZoomSetting"
+          },
+          "map": [
+            {
+              "result": "lastUsed",
+              "match": 0
+            },
+            {
+              "result": "fitAll",
+              "match": 1
+            }
+          ]
+        }
+      }
+    },
+    "xamlDesigner.general.autoNameInteractiveElements": {
+      "type": "boolean",
+      "title": "@XamlDesigner_General_AutoNameInteractiveElements;{512be089-83ec-4cc6-8483-cf16565ae209}",
+      "default": false,
+      "enableWhen": "${config:xamlDesigner.general.enableXamlDesigner}==\u0027true\u0027",
+      "migration": {
+        "pass": {
+          "input": {
+            "store": "VsUserSettingsRegistry",
+            "path": "Microsoft\\VisualStudio\\XamlDesigner\\General\\AutoNameElements"
+          }
+        }
+      }
+    },
+    "xamlDesigner.general.autoInsertLayoutProperties": {
+      "type": "boolean",
+      "title": "@XamlDesigner_General_AutoInsertLayoutProperties;{512be089-83ec-4cc6-8483-cf16565ae209}",
+      "default": true,
+      "enableWhen": "${config:xamlDesigner.general.enableXamlDesigner}==\u0027true\u0027",
+      "migration": {
+        "pass": {
+          "input": {
+            "store": "VsUserSettingsRegistry",
+            "path": "Microsoft\\VisualStudio\\XamlDesigner\\General\\AutoInsertLayout"
+          }
+        }
+      }
+    },
+    "xamlDesigner.general.useQuadrantBasedLayout": {
+      "type": "boolean",
+      "title": "@XamlDesigner_General_UseQuadrantBasedLayout;{512be089-83ec-4cc6-8483-cf16565ae209}",
+      "default": false,
+      "enableWhen": "${config:xamlDesigner.general.enableXamlDesigner}==\u0027true\u0027",
+      "migration": {
+        "pass": {
+          "input": {
+            "store": "VsUserSettingsRegistry",
+            "path": "Microsoft\\VisualStudio\\XamlDesigner\\General\\UseQuadrantLayout"
+          }
+        }
+      }
+    },
+    "xamlDesigner.general.autoPopulateToolboxItems": {
+      "type": "boolean",
+      "title": "@XamlDesigner_General_AutoPopulateToolboxItems;{512be089-83ec-4cc6-8483-cf16565ae209}",
+      "default": true,
+      "enableWhen": "${config:xamlDesigner.general.enableXamlDesigner}==\u0027true\u0027",
+      "migration": {
+        "pass": {
+          "input": {
+            "store": "VsUserSettingsRegistry",
+            "path": "Microsoft\\VisualStudio\\XamlDesigner\\General\\AutoToolboxPopulate"
+          }
+        }
+      }
+    },
+    "xamlDesigner.general.autoAddSampleData": {
+      "type": "boolean",
+      "title": "@XamlDesigner_General_AutoAddSampleData;{512be089-83ec-4cc6-8483-cf16565ae209}",
+      "default": true,
+      "enableWhen": "${config:xamlDesigner.general.enableXamlDesigner}==\u0027true\u0027",
+      "migration": {
+        "pass": {
+          "input": {
+            "store": "VsUserSettingsRegistry",
+            "path": "Microsoft\\VisualStudio\\XamlDesigner\\General\\AutoAddSampleData"
+          }
+        }
+      }
+    },
+    "xamlDesigner.general.enableDesignerQuickActions": {
+      "type": "boolean",
+      "title": "@XamlDesigner_General_EnableDesignerQuickActions;{512be089-83ec-4cc6-8483-cf16565ae209}",
+      "default": true,
+      "enableWhen": "${config:xamlDesigner.general.enableXamlDesigner}==\u0027true\u0027",
+      "migration": {
+        "pass": {
+          "input": {
+            "store": "VsUserSettingsRegistry",
+            "path": "Microsoft\\VisualStudio\\XamlDesigner\\General\\DesignerQuickActionsEnabled"
+          }
+        }
+      }
+    }
+  },
+  "categories": {
+    "xamlDesigner": {
+      "title": "@XamlDesigner_Category;{512be089-83ec-4cc6-8483-cf16565ae209}"
+    },
+    "xamlDesigner.general": {
+      "title": "@XamlDesigner_General_Category;{512be089-83ec-4cc6-8483-cf16565ae209}",
+      "legacyOptionPageId": "6C8354C1-FAC8-41B7-86DD-D4015488BD81"
+    }
+  }
+}

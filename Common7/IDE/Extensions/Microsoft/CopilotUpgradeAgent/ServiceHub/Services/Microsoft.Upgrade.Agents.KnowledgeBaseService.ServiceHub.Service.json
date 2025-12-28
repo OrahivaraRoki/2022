@@ -1,0 +1,9 @@
+{
+  "host": "dotnet",
+  "hostId": "UpgradeAssistant",
+  "entryPoint": {
+    "assemblyPath": "Microsoft.UpgradeAssistant.Agents.VS.Services.dll",
+    "fullClassName": "Microsoft.UpgradeAssistant.Agents.VS.Services.KnowledgeBaseServiceFactory",
+    "assemblySearchPathsConfig": "AssemblySearchPaths.json"
+  }
+}

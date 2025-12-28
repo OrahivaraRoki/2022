@@ -1,0 +1,23 @@
+﻿[$RootKey$\Packages\{49d12072-378b-4ffa-a09e-40e0b5d097cc}]
+@="HostPackage"
+"InprocServer32"="$WinDir$\SYSTEM32\MSCOREE.DLL"
+"Class"="Microsoft.VisualStudio.ComponentModelHost.HostPackage"
+"Assembly"="Microsoft.VisualStudio.ComponentModelHost.Implementation, Version=18.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a"
+"AllowsBackgroundLoad"=dword:00000001
+
+[$RootKey$\Services\{debf6a60-a2cb-4059-8677-0067f046c4bc}]
+@="{49d12072-378b-4ffa-a09e-40e0b5d097cc}"
+"Name"="Visual Studio Component Model Host Service"
+"IsAsyncQueryable"=dword:00000001
+"IsFreeThreaded"=dword:00000000
+"IsCacheable"=dword:00000000
+
+[$RootKey$\Services\{fd57c398-fde3-42c2-a358-660f269cbe43}]
+@="{49d12072-378b-4ffa-a09e-40e0b5d097cc}"
+"Name"="Visual Studio Component Model Service"
+"IsAsyncQueryable"=dword:00000001
+"IsFreeThreaded"=dword:00000000
+"IsCacheable"=dword:00000000
+
+[$RootKey$\ScenarioPreloads\InteractiveStartup\{49d12072-378b-4ffa-a09e-40e0b5d097cc}]
+"PreloadServices"="{fd57c398-fde3-42c2-a358-660f269cbe43}"

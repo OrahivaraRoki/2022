@@ -1,0 +1,268 @@
+﻿/* Grid Container */
+.treeGridContainer {
+    position: relative;
+    /* TODO for Dev15 - This should be extended to everything on the DOM once we have the new grid in both scenarios */
+    box-sizing: content-box;
+}
+
+/* Grid */
+.treeGridContainer table {
+    table-layout: fixed;
+    overflow: hidden;
+   /*
+    * This is a workaround as IE does not always correctly render the bottom border of a
+    * table when border-collapse is specified. Our solution is to manually specify the correct
+    * borders and set the spacing of cells to be 0.
+    */
+    border-collapse: separate;
+    border-spacing: 0px;
+}
+
+.treeGridContainer thead tr:first-child th {
+    border-top: 1px solid transparent;
+    border-bottom: 1px solid transparent;
+}
+
+.treeGridContainer td:first-child, .treeGridContainer th:first-child {
+    border-left: var(--Thin, 1px) solid var(--Fluent-Shell-Stroke-Control-Default, rgba(0, 0, 0, 0.06));
+}
+
+.treeGridContainer td, .treeGridContainer th {
+    border-right: var(--Thin, 1px) solid var(--Fluent-Shell-Stroke-Control-Default, rgba(0, 0, 0, 0.06));
+    border-bottom: var(--Thin, 1px) solid var(--Fluent-Shell-Stroke-Control-Default, rgba(0, 0, 0, 0.06));
+    padding: 0px 8px;
+}
+
+.treeGridContainer tr {
+    /* We need a fixed row height since we calculate the virtualization with the row height */
+    height: 1.8em;
+}
+
+/* Grid Header */
+    .treeGridContainer .treeGridHeader {
+        position: absolute;
+        z-index: 1;
+        overflow: hidden;
+        border: var(--Thin, 1px) solid var(--Fluent-Shell-Stroke-Control-Default, rgba(0, 0, 0, 0.06));
+        /* Header is transparent in fluent design, but in our scenario this creats issue as then it won't cover content underneath it, the content is tree grid content when scrolling */
+        background-color: var(--Header-Default-Background, chartreuse);
+        padding-left: 0px;
+        padding-right: 0px;
+        top: 0px;
+        left: 0px;
+        /* Adjust for scrollbar width */
+        width: calc(100% - var(--scrollbar-width));
+    }
+
+.treeGridContainer .treeGridBody {
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0px;
+    overflow-y: scroll;
+}
+
+.treeGridContainer thead th {
+    position: relative;
+    min-width: 40px;
+    width: 150px;
+    padding: 4px;
+    text-align: right;
+    vertical-align: middle;
+    font-weight: normal;
+    background-color: var(--Header-Default-Background, chartreuse);
+    overflow: hidden;
+    white-space: nowrap;
+    cursor: default;
+    text-overflow: ellipsis;
+    color: var(--Fluent-Shell-Fill-Text-Secondary, rgba(0, 0, 0, 0.62));
+}
+
+.treeGridContainer thead tr:first-child th:hover, .treeGridContainer thead tr:first-child th:focus {
+    background-color: var(--Fluent-Shell-Fill-Subtle-Tertiary, rgba(0, 0, 0, 0.04));
+}
+
+/* Grid Rows */
+.treeGridContainer tbody td {
+    text-align: right;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.treeGridContainer .treeGridRow-expander {
+    cursor: pointer;
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    overflow: hidden;
+    vertical-align: middle;
+    background-position-x: center;
+    background-position-y: center;
+    background-size: 70%;
+}
+
+    .treeGridContainer .treeGridRow-expander.expanded {
+        background-position-x: center;
+        background-position-y: center;
+        background-size: 60%;
+    }
+
+.treeGridContainer tbody tr:hover {
+    border: var(--Thin, 1px) solid var(--Fluent-Shell-Stroke-Control-Transparent, rgba(255, 255, 255, 0.00));
+    background-color: var(--Fluent-Shell-Fill-Subtle-Tertiary, rgba(0, 0, 0, 0.04));
+}
+
+.treeGridContainer tbody tr.selected {
+    border: var(--Thin, 1px) solid var(--Fluent-Shell-Stroke-Control-Transparent, rgba(255, 255, 255, 0.00));
+    background: var(--Fluent-Shell-Fill-Subtle-Secondary, rgba(0, 0, 0, 0.06));
+}
+
+/* selector pill */
+.treeGridContainer tbody tr.selected td:first-child {
+  position: relative;
+}
+
+.treeGridContainer tbody tr.selected td:first-child::before {
+  content: "";
+  position: absolute;
+  left: 0px;
+  top: 0px;
+  bottom: 0px;
+  display: inline-block;
+  width: 3px;
+  height: 100%;
+  background-color: var(--Fluent-Shell-Fill-Accent-Default, #5649B0);
+  margin-right: 6px;
+  border-radius: 3px;
+  vertical-align: middle;
+}
+
+.treeGridContainer .treeGridRow .treeGridCell-label {
+    color: var(--TreeGridCellLabelText, var(--CpuUsageTool-TreeGridCellLabelText, chartreuse));
+}
+
+    .treeGridContainer tr.selected .treeGridCell-label, .treeGridContainer tr:hover .treeGridCell-label {
+        color: inherit;
+    }
+
+/* Focus:
+ * IE does not always correctly show focus rings with collapsed borders. To fix this
+ * we explicitly remove the outline focus ring and edit the borders on the rows to mimic
+ * the same look when the body or table header row has focus.
+ */
+.treeGridContainer tbody:focus {
+    outline: none;
+}
+
+.treeGridContainer tbody:focus > tr > td {
+   border-bottom: 1px dotted var(--Fluent-Shell-Stroke-Focus-Outer, black);
+   border-right: 1px dotted var(--Fluent-Shell-Stroke-Focus-Outer, black);
+}
+
+.treeGridContainer tbody:focus > tr > td:first-child {
+   border-left: 1px dotted var(--Fluent-Shell-Stroke-Focus-Outer, black);
+}
+
+.treeGridContainer thead > tr:focus > th {
+   border-bottom: 1px dotted var(--Fluent-Shell-Stroke-Focus-Outer, black);
+   border-top: 1px dotted var(--Fluent-Shell-Stroke-Focus-Outer, black);
+   border-right: 1px dotted var(--Fluent-Shell-Stroke-Focus-Outer, black);
+}
+
+.treeGridContainer thead > tr:focus > th:first-child {
+   border-left: 1px dotted var(--Fluent-Shell-Stroke-Focus-Outer, black);
+}
+
+/* Arrangeable */
+#arrangeColumn {
+    position: absolute;
+    /* We want to be on top of everything as this will only be shown when reordering columns */
+    z-index: 10001;
+    color: var(--Fluent-Shell-Fill-Text-Secondary, rgba(0, 0, 0, 0.62));
+    background-color: var(--Header-Default-Background, chartreuse);
+    border: var(--Thin, 1px) solid var(--Fluent-Shell-Stroke-Control-Default, rgba(0, 0, 0, 0.06));
+    text-align: right;
+    vertical-align: middle;
+    font-weight: normal;
+    overflow: hidden;
+    white-space: nowrap;
+    cursor: default;
+    text-overflow: ellipsis;
+}
+
+#arrangeDropLocation {
+    /* We want to be on top of everything except the arrangeColumn as this will only be shown when reordering columns */
+    z-index: 10000;
+    width: 8px;
+    position: absolute;
+    overflow: hidden;
+}
+
+    #arrangeDropLocation:before {
+        content: "";
+        width: 0;
+        height: 50%;
+        display: block;
+        position: absolute;
+        border-top: 4px solid var(--Fluent-Shell-Fill-Text-Secondary, rgba(0, 0, 0, 0.62));
+        border-bottom: 4px solid var(--Fluent-Shell-Fill-Text-Secondary, rgba(0, 0, 0, 0.62));
+        border-left: 4px solid transparent;
+    }
+
+    #arrangeDropLocation:after {
+        content: "";
+        width: 0;
+        height: 50%;
+        right: 0;
+        display: block;
+        position: absolute;
+        border-top: 4px solid var(--Fluent-Shell-Fill-Text-Secondary, rgba(0, 0, 0, 0.62));
+        border-bottom: 4px solid var(--Fluent-Shell-Fill-Text-Secondary, rgba(0, 0, 0, 0.62));
+        border-right: 4px solid transparent;
+    }
+
+/* Sortable */
+.treeGridContainer [aria-sort="ascending"], .treeGridContainer [aria-sort="descending"] {
+    position: relative;
+    padding-right: 1em;
+}
+
+.treeGridContainer [aria-sort="ascending"]:after, .treeGridContainer [aria-sort="descending"]:after {
+    /* These :after styles are for the up or down Marlett arrows */
+    position: absolute;
+    top: calc(100% - 1em - 4px); /* 100% - height of the text - padding of the outer element */
+    right: 0px;
+    width: 1em;
+    font-family: Marlett;
+}
+
+.treeGridContainer [aria-sort="ascending"]:after {
+    /* With Marlett font this will be an up arrow
+     * Set alternative text as empty string so screenreader will not read this
+     */
+    content: "5" / "";
+}
+
+.treeGridContainer [aria-sort="descending"]:after {
+    /* With Marlett font this will be a down arrow
+    * Set alternative text as empty string so screenreader will not read this
+    */
+    content: "6" / "";
+}
+
+/* Column Resizer */
+.treeGridContainer .columnResizer {
+    position: absolute;
+    display: inline-block;
+    cursor: col-resize;
+    padding: 4px 0px;
+    height: 100%;
+    top: 0px;
+    z-index: 10;
+}
+
+    .treeGridContainer .columnResizer:after {
+        /* This adds a nbsp so that the resizer is rendered */
+        content: "\00a0";
+    }

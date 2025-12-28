@@ -1,0 +1,83 @@
+{
+  "kind": "nuget.generic",
+  "order": 10,
+  "model": {
+    "jobs": {
+      ".NETCoreApp,Version=2.1": [
+        {
+          "Id": "Microsoft.Azure.Cosmos",
+          "Version": "3.55.0-preview.0",
+          "Operation": "Install"
+        },
+        {
+          "Id": "Newtonsoft.Json",
+          "Version": "13.0.3",
+          "Operation": "Install"
+        },
+        {
+          "Id": "Microsoft.EntityFrameworkCore.Cosmos",
+          "Version": "6.0.36",
+          "Operation": "Install"
+        }
+      ],
+      ".NETCoreApp,Version=7.0": [
+        {
+          "Id": "Microsoft.Azure.Cosmos",
+          "Version": "3.55.0-preview.0",
+          "Operation": "Install"
+        },
+        {
+          "Id": "Newtonsoft.Json",
+          "Version": "13.0.3",
+          "Operation": "Install"
+        },
+        {
+          "Id": "Microsoft.EntityFrameworkCore.Cosmos",
+          "Version": "7.0.20",
+          "Operation": "Install"
+        }
+      ],
+      ".NETCoreApp,Version=8.0": [
+        {
+          "Id": "Microsoft.Azure.Cosmos",
+          "Version": "3.55.0-preview.0",
+          "Operation": "Install"
+        },
+        {
+          "Id": "Newtonsoft.Json",
+          "Version": "13.0.3",
+          "Operation": "Install"
+        },
+        {
+          "Id": "Microsoft.EntityFrameworkCore.Cosmos",
+          "Version": "8.0.20",
+          "Operation": "Install"
+        }
+      ],
+      ".NETCoreApp,Version=9.0": [
+        {
+          "Id": "Microsoft.Azure.Cosmos",
+          "Version": "3.55.0-preview.0",
+          "Operation": "Install"
+        },
+        {
+          "Id": "Microsoft.EntityFrameworkCore.Cosmos",
+          "Version": "9.0.9",
+          "Operation": "Install"
+        }
+      ],
+      ".NETCoreApp,Version=10.0": [
+        {
+          "Id": "Microsoft.Azure.Cosmos",
+          "Version": "3.55.0-preview.0",
+          "Operation": "Install"
+        },
+        {
+          "Id": "Microsoft.EntityFrameworkCore.Cosmos",
+          "Version": "10.0.0",
+          "Operation": "Install"
+        }
+      ]
+    }
+  }
+}

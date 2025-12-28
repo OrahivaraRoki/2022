@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--Copyright, Microsoft Corporation, All rights reserved.-->
+<Rule Name="ConfigurationGeneralAdvanced" DisplayName="Дополнительно" PageTemplate="generic" Description="Дополнительные свойства" xmlns="http://schemas.microsoft.com/build/2009/properties">
+  <Rule.Categories>
+    <Category Name="General" DisplayName="Расширенные свойства" Description="Дополнительные свойства"/>
+    <Category Name="CLR" DisplayName="Свойства C++/CLI" Description="Свойства C++/CLI"/>
+  </Rule.Categories>
+  <Rule.DataSource>
+    <DataSource Persistence="ProjectFile" Label="Configuration"/>
+  </Rule.DataSource>
+  
+  <EnumProperty Name="CLRSupport" DisplayName="Поддержка общеязыковой среды выполнения (CLR)" Description="Определяет, поддерживает ли эта конфигурация .NET или среду выполнения .NET Framework. Это несовместимо с некоторыми другими настройками, например с проверками среды выполнения. Полный список конфликтов см. в справке по семейству /clr параметров компилятора C++." Category="CLR" F1Keyword="VC.Project.VCConfiguration.ManagedExtensions">
+    <EnumValue Name="false" DisplayName="Без поддержки CLR-среды"/>
+    <EnumValue Name="NetCore" DisplayName="Поддержка среды выполнения .NET (/clr:netcore)"/>
+    <EnumValue Name="true" DisplayName="Поддержка среды выполнения .NET Framework (/clr)"/>
+    <EnumValue Name="Pure" DisplayName="Поддержка чистой среды выполнения MSIL .NET Framework (/clr:pure)"/>
+    <EnumValue Name="Safe" DisplayName="Поддержка безопасной среды выполнения MSIL .NET Framework (/clr:safe)"/>
+  </EnumProperty>
+  
+  <StringProperty Name="TargetFrameworkVersion" DisplayName="Целевая версия платформы .NET Framework" Description="Целевая версия .NET Framework в проекте. Она применяется, только если задано значение &quot;Поддержка среды выполнения .NET Framework&quot;." Category="CLR" F1Keyword="VC.Project.TargetFrameworkVersion">
+    <StringProperty.DataSource>
+      <DataSource Persistence="ProjectFile" Label="Globals" HasConfigurationCondition="False"/>
+    </StringProperty.DataSource>
+  </StringProperty>
+
+  <StringProperty Name="TargetFramework" Visible="false" DisplayName="Целевая платформа .NET" Description="Целевая версия .NET в проекте. Она применяется, только если для параметра &quot;Поддержка общеязыковой среды выполнения (CLR)&quot; настроено значение &quot;Поддержка среды выполнения .NET&quot;." Category="CLR" F1Keyword="VC.Project.TargetFrameworkVersion">
+    <StringProperty.DataSource>
+      <DataSource Persistence="ProjectFile" Label="Globals" HasConfigurationCondition="False"/>
+    </StringProperty.DataSource>
+  </StringProperty>
+
+  <BoolProperty Name="EnableManagedIncrementalBuild" DisplayName="Разрешить управляемую добавочную сборку" Description="Разрешает сценарии управляемой добавочной сборки с использованием metagen." Category="CLR" F1Keyword="VC.Project.VCConfiguration.EnableManagedIncrementalBuild">
+    <BoolProperty.DataSource>
+      <DataSource Persistence="ProjectFile" Label=""/>
+    </BoolProperty.DataSource>
+  </BoolProperty>
+
+  <BoolProperty Name="ManagedAssembly" DisplayName="Включить поддержку CLR для отдельных файлов" Description="Разрешает сборку в проекте только некоторых файлов в качестве управляемых." Category="CLR" F1Keyword="VC.Project.VCConfiguration.ManagedAssembly">
+    <BoolProperty.DataSource>
+      <DataSource Persistence="ProjectFile" Label=""/>
+    </BoolProperty.DataSource>
+  </BoolProperty>
+
+
+  <StringProperty Name="TargetExt" DisplayName="Расширение целевого файла" Description="Задает расширение файла, которое будет иметь программа. (Например, .exe или .dll)" F1Keyword="VC.Project.VCConfiguration.TargetExt" Category="General">
+    <StringProperty.DataSource>
+      <DataSource Persistence="ProjectFile" Label=""/>
+    </StringProperty.DataSource>
+  </StringProperty>
+
+  <StringListProperty Name="ExtensionsToDeleteOnClean" DisplayName="Расширения для удаления при очистке" Description="Спецификация из подстановочных знаков (разделитель - точка с запятой), определяющая какие файлы в промежуточном каталоге нужно удалять при очистке или перестроении." Category="General" Separator=";" F1Keyword="VC.Project.VCConfiguration.DeleteExtensionsOnClean">
+    <StringListProperty.DataSource>
+      <DataSource Persistence="ProjectFile" Label=""/>
+    </StringListProperty.DataSource>
+  </StringListProperty>
+
+  <StringProperty Name="BuildLogFile" DisplayName="Файл журнала сборки" Description="Определяет файл журнала сборки, в который будет вестись запись, если ведение журнала включено." F1Keyword="VC.Project.VCConfiguration.BuildLogFile" Category="General" Subtype="file">
+    <StringProperty.DataSource>
+      <DataSource Persistence="ProjectFile" ItemType="BuildLog" PersistedName="Path"/>
+    </StringProperty.DataSource>
+  </StringProperty>
+
+  <EnumProperty Name="PreferredToolArchitecture" DisplayName="Архитектура предпочитаемых средств сборки" Description="Определяет, какие средства сборки будут использоваться для компиляции программ (32- или 64-разрядные)." Category="General" F1Keyword="VC.Project.VCConfiguration.PreferredToolArchitecture">
+    <EnumValue Name="" DisplayName="По умолчанию"/>
+    <EnumValue Name="x86" DisplayName="32-разрядная версия (x86)"/>
+    <EnumValue Name="x64" DisplayName="64-разрядная версия (x64)"/>
+  </EnumProperty>
+
+  <BoolProperty Name="UseDebugLibraries" DisplayName="Использовать отладочные библиотеки" Description="Указывает, настроена ли конфигурация для среды разработки или для рабочей среды." Category="General" F1Keyword="VC.Project.VCConfiguration.UseDebugLibraries">
+  </BoolProperty>
+
+  <BoolProperty Name="EnableUnitySupport" DisplayName="Включить сборку Unity (JUMBO)" Description="Включает процесс сборки, где множество исходных файлов C++ перед компиляцией объединяются в один или несколько файлов unity для повышения производительности сборки. Не связан с игровым движком Unity." Category="General" F1Keyword="VC.Project.VCConfiguration.EnableUnitySupport"/>
+
+  <BoolProperty Name="CopyLocalDeploymentContent" DisplayName="Копировать содержимое в выходной каталог" Description="Копирование элементов, помеченных как содержимое, в выходной каталог этого проекта." Category="General" F1Keyword="VC.Project.VCConfiguration.CopyLocalDeploymentContent">
+	<BoolProperty.DataSource>
+      <DataSource Persistence="ProjectFile" Label=""/>
+    </BoolProperty.DataSource>
+  </BoolProperty>
+
+  <BoolProperty Name="CopyLocalProjectReference" DisplayName="Копирование ссылок проекта в выходной каталог" Description="Копирование выходных данных ссылок проекта (dll/exe) в выходной каталог этого проекта. В проектах C++/CLI (/clr) это свойство игнорируется, а копирование выходных данных ссылок определяется свойством &quot;Локальная копия&quot; ссылки." Category="General" F1Keyword="VC.Project.VCConfiguration.CopyLocalProjectReference">
+	<BoolProperty.DataSource>
+      <DataSource Persistence="ProjectFile" Label=""/>
+    </BoolProperty.DataSource>
+  </BoolProperty>
+
+  <BoolProperty Name="CopyLocalDebugSymbols" DisplayName="Копировать символы ссылок проекта в выходной каталог" Description="Копирование символов для ссылок проекта (PDB) в выходной каталог этого проекта вместе с выходными данными для ссылок проекта (DLL или EXE). Всегда включено для проектов CLR." Category="General" F1Keyword="VC.Project.VCConfiguration.CopyLocalDebugSymbols">
+	<BoolProperty.DataSource>
+      <DataSource Persistence="ProjectFile" Label=""/>
+    </BoolProperty.DataSource>
+  </BoolProperty>
+
+  <BoolProperty Name="CopyCppRuntimeToOutputDir" DisplayName="Копирование среды выполнения С++ в выходной каталог" Description="Копирование DLL-библиотек среды выполнения C++ в выходной каталог этого проекта. " Category="General" F1Keyword="VC.Project.VCConfiguration.CopyCppRuntimeToOutputDir">
+    <BoolProperty.DataSource>
+      <DataSource Persistence="ProjectFile" Label=""/>
+    </BoolProperty.DataSource>
+  </BoolProperty>
+
+  <EnumProperty Name="UseOfMfc" DisplayName="Использование MFC" Description="Определяет, как в конфигурации используется MFC." Category="General" F1Keyword="VC.Project.VCConfiguration.useOfMfc">
+    <EnumValue Name="false" DisplayName="Использовать стандартные библиотеки Windows" Description="Использовать стандартные библиотеки Windows"/>
+    <EnumValue Name="Static" DisplayName="Использовать MFC в статической библиотеке" Description="Использовать MFC в статической библиотеке"/>
+    <EnumValue Name="Dynamic" DisplayName="Использовать MFC в общей DLL" Description="Использовать MFC в общей DLL"/>
+  </EnumProperty>
+
+  <EnumProperty Name="CharacterSet" DisplayName="Набор символов" Description="Указывает, какую кодировку следует использовать компилятору; актуально при локализации." Category="General" F1Keyword="VC.Project.VCConfiguration.CharacterSet">
+    <EnumValue Name="NotSet" DisplayName="Не задано" Description="Не задано"/>
+    <EnumValue Name="Unicode" DisplayName="Использовать набор символов Юникода" Description="Использовать набор символов Юникода"/>
+    <EnumValue Name="MultiByte" DisplayName="Использовать многобайтовую кодировку" Description="Использовать многобайтовую кодировку"/>
+  </EnumProperty>
+
+  <EnumProperty Name="WholeProgramOptimization" DisplayName="Оптимизация всей программы" Description="Указывает, что программа будет оптимизирована через границы obj-файлов; работает наиболее эффективно при включенных оптимизациях C/C++." Category="General" F1Keyword="VC.Project.VCConfiguration.WholeProgramOptimization">
+    <EnumValue Name="false" DisplayName="Без оптимизации всей программы" Description="Без оптимизации всей программы"/>
+    <EnumValue Name="true" DisplayName="Использовать создание кода во время компоновки" Description="Использовать создание кода во время компоновки"/>
+    <EnumValue Name="PGInstrument" DisplayName="Управляемая профилем оптимизация - инструмент" Description="Управляемая профилем оптимизация - инструмент"/>
+    <EnumValue Name="PGOptimize" DisplayName="Ведомая профилем оптимизация - оптимизация" Description="Ведомая профилем оптимизация - оптимизация"/>
+    <EnumValue Name="PGUpdate" DisplayName="Ведомая профилем оптимизация - обновление" Description="Ведомая профилем оптимизация - обновление"/>
+  </EnumProperty>
+  
+  <BoolProperty Name="UseDynamicDebugging" DisplayName="Использовать динамическую отладку C++" Description="(Предварительная версия) Разместите деоптимизированные точки останова и вступайте в любом месте с деоптимизацией функций по запросу. Используйте этот режим для отладки оптимизированного кода. Отключает оптимизацию всей программы." Category="General" F1Keyword="/dynamicdeopt">
+  </BoolProperty>
+
+  <BoolProperty Name="UseStructuredOutput" DisplayName="Включить структурированные выходные данные MSVC" Description="Позволяет сборке использовать структурированные выходные данные компилятора (SARIF) для лучшей диагностики." Category="General" F1Keyword="VC.Project.VCConfiguration.UseStructuredOutput">
+    <BoolProperty.DataSource>
+      <DataSource Persistence="ProjectFile" Label=""/>
+    </BoolProperty.DataSource>
+  </BoolProperty>
+
+  <BoolProperty Name="EnableManagedPackageReferenceSupport" Visible="false" ReadOnly="true"/>
+
+</Rule>

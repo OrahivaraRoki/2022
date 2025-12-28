@@ -1,0 +1,282 @@
+// Comments are allowed in this file, both // style and /* */ style
+{
+  "properties": {
+    "windowsFormsDesigner.general.netCore.designToolsServerConnectionTimeout": {
+      "type": "integer",
+      "title": "#ToolsOptionsPage_DesignToolsServerConnectionTimeoutDisplayName;{7B5D447B-0B12-41ea-A84E-C822034422D4}",
+      "default": 120,
+      "description": "#ToolsOptionsPage_DesignToolsServerConnectionTimeoutDesc;{7B5D447B-0B12-41ea-A84E-C822034422D4}",
+      "minimum": 120,
+      "maximum": 65535, // This is the maximum value for a 16-bit unsigned integer.
+      "migration": {
+        "pass": {
+          "mode": "oneTimeFromLegacy",
+          "input": {
+            "store": "SettingsManager",
+            "path": "Windows.Forms.WindowsFormsDesignerOptions.DesignToolsServerConnectionTimeout"
+          }
+        }
+      }
+    },
+    "windowsFormsDesigner.general.netCore.loggingLevel": {
+      "type": "string",
+      "title": "#ToolsOptionsPage_LoggingLevelDisplayName;{7B5D447B-0B12-41ea-A84E-C822034422D4}",
+      "enum": [ "none", "informational", "warnings", "errors", "verbose" ], // These are invariants in kebab case. Do not localize.
+      "enumItemLabels": [
+        "#DesignerOptions_LoggingLevel_None;{7B5D447B-0B12-41ea-A84E-C822034422D4}",
+        "#DesignerOptions_LoggingLevel_Informational;{7B5D447B-0B12-41ea-A84E-C822034422D4}",
+        "#DesignerOptions_LoggingLevel_Warnings;{7B5D447B-0B12-41ea-A84E-C822034422D4}",
+        "#DesignerOptions_LoggingLevel_Errors;{7B5D447B-0B12-41ea-A84E-C822034422D4}",
+        "#DesignerOptions_LoggingLevel_Verbose;{7B5D447B-0B12-41ea-A84E-C822034422D4}"
+      ],
+      "default": "warnings", // This is invariant. Do not localize.
+      "description": "#ToolsOptionsPage_LoggingLevelDesc;{7B5D447B-0B12-41ea-A84E-C822034422D4}",
+      "migration": {
+        "enumIntegerToString": {
+          "mode": "oneTimeFromLegacy",
+          "input": {
+            "store": "SettingsManager",
+            "path": "Windows.Forms.WindowsFormsDesignerOptions.LoggingLevel2"
+          },
+          "map": [
+            {
+              "result": "none",
+              "match": 0
+            },
+            {
+              "result": "informational",
+              "match": 1
+            },
+            {
+              "result": "warnings",
+              "match": 2
+            },
+            {
+              "result": "errors",
+              "match": 3
+            },
+            {
+              "result": "verbose",
+              "match": 4
+            }
+          ]
+        }
+      }
+    },
+    "windowsFormsDesigner.general.codegen.capitalizeEventHandlerMethodNames": {
+      "type": "boolean",
+      "title": "#ToolsOptionsPage_CapitalizeEventHandlerMethodNamesDisplayName;{7B5D447B-0B12-41ea-A84E-C822034422D4}",
+      "default": false,
+      "description": "#ToolsOptionsPage_CapitalizeEventHandlerMethodNamesDesc;{7B5D447B-0B12-41ea-A84E-C822034422D4}",
+      "migration": {
+        "pass": {
+          "mode": "oneTimeFromLegacy",
+          "input": {
+            "store": "SettingsManager",
+            "path": "Windows.Forms.WindowsFormsDesignerOptions.CapitalizeEventHandlerMethodNames"
+          }
+        }
+      }
+    },
+    "windowsFormsDesigner.general.codegen.useOptimizedCodeGeneration": {
+      "type": "boolean",
+      "title": "#DesignerOptions_CodeGenDisplay;{7B5D447B-0B12-41ea-A84E-C822034422D4}",
+      "default": true,
+      "description": "#DesignerOptions_OptimizedCodeGen;{7B5D447B-0B12-41ea-A84E-C822034422D4}",
+      "requiresRestart": true,
+      "migration": {
+        "pass": {
+          "mode": "oneTimeFromLegacy",
+          "input": {
+            "store": "SettingsManager",
+            "path": "Windows.Forms.WindowsFormsDesignerOptions.UseOptimizedCodeGeneration"
+          }
+        }
+      }
+    },
+    "windowsFormsDesigner.general.hdpi.showInfoBarForHighDpiDesignerMode": {
+      "type": "boolean",
+      "title": "#ToolsOptionsPage_ShowInfoBarForHighDpiDesignerModeDisplayName;{7B5D447B-0B12-41ea-A84E-C822034422D4}",
+      "default": true,
+      "description": "#ToolsOptionsPage_ShowInfoBarForHighDpiDesignerModeDesc;{7B5D447B-0B12-41ea-A84E-C822034422D4}",
+      "migration": {
+        "pass": {
+          "mode": "oneTimeFromLegacy",
+          "input": {
+            "store": "SettingsManager",
+            "path": "Windows.Forms.WindowsFormsDesignerOptions.ShowInfoBarForHighDpiDesignerMode"
+          }
+        }
+      }
+    },
+    "windowsFormsDesigner.general.layout.gridSize": {
+      "type": "string",
+      "title": "#DesignerOptions_GridSizeDisplayName;{7B5D447B-0B12-41ea-A84E-C822034422D4}",
+      "format": "integerPair",
+      "default": "8, 8",
+      "order": 0,
+      "description": "#DesignerOptions_GridSizeDesc;{7B5D447B-0B12-41ea-A84E-C822034422D4}",
+      "messages": [
+        {
+          // Grid Size is in format "width, height", e.g. "8, 8" and both numbers must be between 2 and 200 (both inclusive).
+          // This message checks for the first number (width).
+          "text": "#Designer_Options_GridSizeLimitError;{7B5D447B-0B12-41ea-A84E-C822034422D4}",
+          "visibleWhen": "${config:windowsFormsDesigner.general.layout.gridSize} ~= '^\\\\s*(?:0+|0*1|0*20[1-9]|0*2[1-9][0-9]|0*[3-9][0-9]{2,}|0*[1-9][0-9]{3,})\\\\s*,\\\\s*0*[0-9]+\\\\s*$'",
+          "severity": "error"
+        },
+        {
+          // This message checks for the second number (height).
+          "text": "#Designer_Options_GridSizeLimitError;{7B5D447B-0B12-41ea-A84E-C822034422D4}",
+          "visibleWhen": "${config:windowsFormsDesigner.general.layout.gridSize} ~= '^\\\\s*0*[0-9]+\\\\s*,\\\\s*(?:0+|0*1|0*20[1-9]|0*2[1-9][0-9]|0*[3-9][0-9]{2,}|0*[1-9][0-9]{3,})\\\\s*$'",
+          "severity": "error"
+        }
+      ]
+    },
+    "windowsFormsDesigner.general.layout.layoutMode": {
+      "type": "string",
+      "title": "#ToolsOptionsPage_LayoutModeDisplayName;{7B5D447B-0B12-41ea-A84E-C822034422D4}",
+      "enum": [ "snap-lines", "snap-to-grid" ], // These are invariant in kebab case. Do not localize.
+      "enumItemLabels": [
+        "#DesignerOptions_SnapLinesDisplayName;{7B5D447B-0B12-41ea-A84E-C822034422D4}",
+        "#DesignerOptions_SnapToGridDisplayName;{7B5D447B-0B12-41ea-A84E-C822034422D4}"
+      ],
+      "default": "snap-lines", // This is invariant. Do not localize.
+      "description": "#ToolsOptionsPage_LayoutModeEnabledDesc;{7B5D447B-0B12-41ea-A84E-C822034422D4}",
+      "order": 1,
+      "migration": {
+        "enumIntegerToString": {
+          "mode": "oneTimeFromLegacy",
+          "input": {
+            "store": "SettingsManager",
+            "path": "Windows.Forms.WindowsFormsDesignerOptions.LayoutMode"
+          },
+          "map": [
+            {
+              "result": "snap-lines",
+              "match": 0
+            },
+            {
+              "result": "snap-to-grid",
+              "match": 1
+            }
+          ]
+        }
+      }
+    },
+    "windowsFormsDesigner.general.layout.showGrid": {
+      "type": "boolean",
+      "title": "#DesignerOptions_ShowGridDisplayName;{7B5D447B-0B12-41ea-A84E-C822034422D4}",
+      "default": true,
+      "description": "#DesignerOptions_ShowGridDesc;{7B5D447B-0B12-41ea-A84E-C822034422D4}",
+      "order": 2,
+      "migration": {
+        "pass": {
+          "mode": "oneTimeFromLegacy",
+          "input": {
+            "store": "SettingsManager",
+            "path": "Windows.Forms.WindowsFormsDesignerOptions.ShowGrid"
+          }
+        }
+      }
+    },
+    "windowsFormsDesigner.general.layout.snapToGrid": {
+      "type": "boolean",
+      "title": "#DesignerOptions_SnapToGridDisplayName;{7B5D447B-0B12-41ea-A84E-C822034422D4}",
+      "default": true,
+      "description": "#DesignerOptions_SnapToGridDesc;{7B5D447B-0B12-41ea-A84E-C822034422D4}",
+      "order": 3,
+      "migration": {
+        "pass": {
+          "mode": "oneTimeFromLegacy",
+          "input": {
+            "store": "SettingsManager",
+            "path": "Windows.Forms.WindowsFormsDesignerOptions.SnapToGrid"
+          }
+        }
+      }
+    },
+    "windowsFormsDesigner.general.smartTag.objectBoundSmartTagAutoShow": {
+      "type": "boolean",
+      "title": "#DesignerOptions_ObjectBoundSmartTagAutoShowDisplayName;{7B5D447B-0B12-41ea-A84E-C822034422D4}",
+      "default": true,
+      "description": "#DesignerOptions_ObjectBoundSmartTagAutoShow;{7B5D447B-0B12-41ea-A84E-C822034422D4}",
+      "migration": {
+        "pass": {
+          "mode": "oneTimeFromLegacy",
+          "input": {
+            "store": "SettingsManager",
+            "path": "Windows.Forms.WindowsFormsDesignerOptions.ObjectBoundSmartTagAutoShow"
+          }
+        }
+      }
+    },
+    "windowsFormsDesigner.general.refactoring.enableRefactoringOnRename": {
+      "type": "boolean",
+      "title": "#ToolsOptionsPage_EnableRefactoringOnRenameDisplayName;{7B5D447B-0B12-41ea-A84E-C822034422D4}",
+      "default": false,
+      "description": "#ToolsOptionsPage_EnableRefactoringOnRenameDesc;{7B5D447B-0B12-41ea-A84E-C822034422D4}",
+      "migration": {
+        "pass": {
+          "mode": "oneTimeFromLegacy",
+          "input": {
+            "store": "SettingsManager",
+            "path": "Windows.Forms.WindowsFormsDesignerOptions.EnableRefactoringOnRename"
+          }
+        }
+      }
+    },
+    "windowsFormsDesigner.general.toolbox.autoToolboxPopulate": {
+      "type": "boolean",
+      "title": "#ToolsOptionsPage_AutoToolboxPopulateDisplayName;{7B5D447B-0B12-41ea-A84E-C822034422D4}",
+      "default": true,
+      "description": "#ToolsOptionsPage_AutoToolboxPopulateDesc;{7B5D447B-0B12-41ea-A84E-C822034422D4}",
+      "migration": {
+        "pass": {
+          "mode": "oneTimeFromLegacy",
+          "input": {
+            "store": "SettingsManager",
+            "path": "Windows.Forms.WindowsFormsDesignerOptions.AutoToolboxPopulate"
+          }
+        }
+      }
+    }
+  },
+  "categories": {
+    "windowsFormsDesigner": {
+      "title": "#DesignerOptions_WindowsFormsDesigner;{7B5D447B-0B12-41ea-A84E-C822034422D4}"
+    },
+    "windowsFormsDesigner.general": {
+      "title": "#DesignerOptions_General;{7B5D447B-0B12-41ea-A84E-C822034422D4}",
+      "order": 0,
+      "legacyOptionPageId": "DE03177C-918D-40af-8C17-C9D63670C175"
+    },
+    "windowsFormsDesigner.general.netCore": {
+      "title": "#ToolsOptionsPage_DotNetCore;{7B5D447B-0B12-41ea-A84E-C822034422D4}",
+      "order": 0
+    },
+    "windowsFormsDesigner.general.codeGen": {
+      "title": "#ToolsOptionsPage_CapitalizeEventHandlerMethodNames;{7B5D447B-0B12-41ea-A84E-C822034422D4}",
+      "order": 1
+    },
+    "windowsFormsDesigner.general.hdpi": {
+      "title": "#ToolsOptionsPage_HighDpiSupport;{7B5D447B-0B12-41ea-A84E-C822034422D4}",
+      "order": 2
+    },
+    "windowsFormsDesigner.general.layout": {
+      "title": "#ToolsOptionsPage_LayoutSettings;{7B5D447B-0B12-41ea-A84E-C822034422D4}",
+      "order": 3
+    },
+    "windowsFormsDesigner.general.smartTag": {
+      "title": "#DesignerOptions_ObjectBoundSmartTagSettings;{7B5D447B-0B12-41ea-A84E-C822034422D4}",
+      "order": 4
+    },
+    "windowsFormsDesigner.general.refactoring": {
+      "title": "#ToolsOptionsPage_EnableRefactoringOnRenameCat;{7B5D447B-0B12-41ea-A84E-C822034422D4}",
+      "order": 5
+    },
+    "windowsFormsDesigner.general.toolbox": {
+      "title": "#ToolsOptionsPage_Toolbox;{7B5D447B-0B12-41ea-A84E-C822034422D4}",
+      "order": 6
+    }
+  }
+}

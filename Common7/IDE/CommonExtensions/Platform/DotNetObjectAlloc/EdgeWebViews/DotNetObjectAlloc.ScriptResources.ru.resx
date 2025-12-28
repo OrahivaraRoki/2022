@@ -1,0 +1,643 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AllocationTreeAriaLabel" xml:space="preserve">
+    <value>Выделения в целевом процессе</value>
+  </data>
+  <data name="AllocationTreeHeaderName" xml:space="preserve">
+    <value>Тип</value>
+  </data>
+  <data name="AllocationTreeHeaderNameToolTip" xml:space="preserve">
+    <value>Выделенный тип.</value>
+  </data>
+  <data name="HeaderTotalAllocSize" xml:space="preserve">
+    <value>байт</value>
+  </data>
+  <data name="HeaderTotalAllocSizeToolTipType" xml:space="preserve">
+    <value>Общее количество выделенных байт этого типа.</value>
+  </data>
+  <data name="HeaderTotalAllocSizeToolTipFunction" xml:space="preserve">
+    <value>Количество байт, выделенных в этой функции.</value>
+  </data>
+  <data name="HeaderTotalAllocCount" xml:space="preserve">
+    <value>Выделение</value>
+  </data>
+  <data name="HeaderTotalAllocCountToolTipType" xml:space="preserve">
+    <value>Количество выделений объектов этого типа.</value>
+  </data>
+  <data name="HeaderTotalAllocCountToolTipFunction" xml:space="preserve">
+    <value>Количество выделений объектов этой функцией и ее потомками.</value>
+  </data>
+  <data name="AsyncMethodLabel" xml:space="preserve">
+    <value>[Асинхронный]</value>
+  </data>
+  <data name="UnwalkableStackLabel" xml:space="preserve">
+    <value>[Невозможно выполнить обход стека]</value>
+  </data>
+  <data name="CallTree_ExpandHotPathAriaLabel" xml:space="preserve">
+    <value>Развернуть критический путь</value>
+  </data>
+  <data name="CallTree_ShowHotPathAriaLabel" xml:space="preserve">
+    <value>Показывать критический путь.</value>
+  </data>
+  <data name="CallTree_ExpandHotPathButtonText" xml:space="preserve">
+    <value>Развернуть критический путь</value>
+  </data>
+  <data name="CallTree_ShowPathButtonText" xml:space="preserve">
+    <value>Показывать критический путь.</value>
+  </data>
+  <data name="FoldedNativeLabel" xml:space="preserve">
+    <value>[Собственный]</value>
+  </data>
+  <data name="AllocationsLabel" xml:space="preserve">
+    <value>[Выделения]</value>
+  </data>
+  <data name="TypesLabel" xml:space="preserve">
+    <value>[Тип]</value>
+  </data>
+  <data name="CollectedTypesTitle" xml:space="preserve">
+    <value>Основные собранные типы</value>
+  </data>
+  <data name="ExternalCallLabel" xml:space="preserve">
+    <value>[Внешний вызов]</value>
+  </data>
+  <data name="ExternalCodeLabel" xml:space="preserve">
+    <value>[Внешний код]</value>
+  </data>
+  <data name="FilterAriaLabel" xml:space="preserve">
+    <value>Типы выделений фильтров</value>
+  </data>
+  <data name="FilterWatermark" xml:space="preserve">
+    <value>Типы фильтров</value>
+  </data>
+  <data name="GcListAriaLabel" xml:space="preserve">
+    <value>Сборки мусора в целевом процессе</value>
+  </data>
+  <data name="PieChartItemAriaLabel" xml:space="preserve">
+    <value>{0} — {1}</value>
+    <comment>{0} will be the value displayed in a pie chart, and {1} will be the corresponding legend text</comment>
+  </data>
+  <data name="LoadingRowText" xml:space="preserve">
+    <value>Идет загрузка</value>
+  </data>
+  <data name="ShowJmc" xml:space="preserve">
+    <value>Показать только мой код</value>
+  </data>
+  <data name="ShowNative" xml:space="preserve">
+    <value>Показать машинный код</value>
+  </data>
+  <data name="SurvivedTypesTitle" xml:space="preserve">
+    <value>Основные оставшиеся типы</value>
+  </data>
+  <data name="SystemCallLabel" xml:space="preserve">
+    <value>[Системный вызов]</value>
+  </data>
+  <data name="SystemCodeLabel" xml:space="preserve">
+    <value>[Системный код]</value>
+  </data>
+  <data name="LoadingDataMessage" xml:space="preserve">
+    <value>Идет загрузка данных...</value>
+  </data>
+  <data name="CallTreeAriaLabel" xml:space="preserve">
+    <value>Дерево вызовов целевого процесса</value>
+  </data>
+  <data name="CallTreeHeaderSelfAllocCount" xml:space="preserve">
+    <value>Самостоятельно (выделения)</value>
+  </data>
+  <data name="CallTreeHeaderSelfAllocCountToolTip" xml:space="preserve">
+    <value>Количество выделений объектов только этой функцией.</value>
+  </data>
+  <data name="CallTreeHeaderSizeInBytes" xml:space="preserve">
+    <value>Размер (байт)</value>
+  </data>
+  <data name="CallTreeHeaderTotalAllocCount" xml:space="preserve">
+    <value>Всего (выделения)</value>
+  </data>
+  <data name="CallTreeHeaderTotalAllocSize" xml:space="preserve">
+    <value>Общий размер (байт)</value>
+  </data>
+  <data name="CallTreeHeaderTotalAllocSizeToolTip" xml:space="preserve">
+    <value>Количество байт, выделенное этой функцией и ее потомками.</value>
+  </data>
+  <data name="CallTreeHeaderSelfAllocSize" xml:space="preserve">
+    <value>Собственный размер (байт)</value>
+  </data>
+  <data name="CallTreeHeaderSelfAllocSizeToolTip" xml:space="preserve">
+    <value>Количество байт, выделенных только этой функцией.</value>
+  </data>
+  <data name="FunctionListAriaLabel" xml:space="preserve">
+    <value>Список функций целевого процесса</value>
+  </data>
+  <data name="FunctionListHeaderName" xml:space="preserve">
+    <value>Имя</value>
+  </data>
+  <data name="FunctionListHeaderNameToolTip" xml:space="preserve">
+    <value>Имя и сигнатура типа функции</value>
+  </data>
+  <data name="FunctionListHeaderSelf" xml:space="preserve">
+    <value>Самостоятельно (выделения)</value>
+  </data>
+  <data name="FunctionListHeaderSelfToolTip" xml:space="preserve">
+    <value>Количество выделений объектов только этой функцией.</value>
+  </data>
+  <data name="FunctionListHeaderTotal" xml:space="preserve">
+    <value>Всего (выделения)</value>
+  </data>
+  <data name="FunctionListHeaderTotalToolTip" xml:space="preserve">
+    <value>Количество выделений объектов этой функцией и ее потомками.</value>
+  </data>
+  <data name="FunctionListHeaderSelfAllocSize" xml:space="preserve">
+    <value>Собственный размер (байт)</value>
+  </data>
+  <data name="FunctionListHeaderSelfAllocSizeToolTip" xml:space="preserve">
+    <value>Количество байт, выделенных только этой функцией.</value>
+  </data>
+  <data name="FunctionListHeaderTotalAllocSize" xml:space="preserve">
+    <value>Общий размер (байт)</value>
+  </data>
+  <data name="FunctionListHeaderTotalAllocSizeToolTip" xml:space="preserve">
+    <value>Количество байт, выделенное этой функцией и ее потомками.</value>
+  </data>
+  <data name="MultipleModuleLabel" xml:space="preserve">
+    <value>Несколько модулей</value>
+  </data>
+  <data name="UnknownModuleLabel" xml:space="preserve">
+    <value>[Внешний код]</value>
+  </data>
+  <data name="UnknownFunctionLabel" xml:space="preserve">
+    <value>Неизвестная функция</value>
+  </data>
+  <data name="ProcessIdFormat" xml:space="preserve">
+    <value>ИД процесса: {0}</value>
+    <comment>{0} will be the ID of the process</comment>
+  </data>
+  <data name="ProcessNameFormat" xml:space="preserve">
+    <value>{0} (идентификатор процесса: {1})</value>
+    <comment>{0} will be the name of the process and {1} will be the ID of the process</comment>
+  </data>
+  <data name="OtherTypes" xml:space="preserve">
+    <value>Другие типы</value>
+  </data>
+  <data name="ShowOtherTypes" xml:space="preserve">
+    <value>Показать другие типы</value>
+  </data>
+  <data name="UnknownTypeLabel" xml:space="preserve">
+    <value>Токен неизвестного типа:</value>
+  </data>
+  <data name="NoAllocationDataMessage" xml:space="preserve">
+    <value>За выбранный интервал времени выделение не происходило</value>
+  </data>
+  <data name="NoGcDataMessage" xml:space="preserve">
+    <value>За выбранный интервал времени сборка мусора не происходила</value>
+  </data>
+  <data name="ContextMenu_Copy" xml:space="preserve">
+    <value>Копировать</value>
+  </data>
+  <data name="ContextMenu_ShowInCallTree" xml:space="preserve">
+    <value>Просмотреть в дереве вызовов</value>
+  </data>
+  <data name="ContextMenu_ShowInFunctions" xml:space="preserve">
+    <value>Показать в функциях</value>
+  </data>
+  <data name="DotNetAllocSearchControlAriaLabel" xml:space="preserve">
+    <value>Поиск</value>
+  </data>
+  <data name="SearchCaseSensitive" xml:space="preserve">
+    <value>С учетом регистра</value>
+  </data>
+  <data name="SearchIconAriaLabel" xml:space="preserve">
+    <value>Выполнить поиск</value>
+  </data>
+  <data name="SearchOptionsTitle" xml:space="preserve">
+    <value>Параметры поиска</value>
+  </data>
+  <data name="SearchRegularExpression" xml:space="preserve">
+    <value>Использовать регулярные выражения</value>
+  </data>
+  <data name="SearchWatermark" xml:space="preserve">
+    <value>Найти</value>
+  </data>
+  <data name="Message_SearchNoMatches" xml:space="preserve">
+    <value>Не удалось найти совпадения.</value>
+  </data>
+  <data name="Message_SearchStartFromTop" xml:space="preserve">
+    <value>Достигнут конец документа. Вы хотите перезапустить поиск с начала?</value>
+  </data>
+  <data name="ContextMenu_GoToSourceFile" xml:space="preserve">
+    <value>Перейти к исходному файлу</value>
+  </data>
+  <data name="ContextMenu_ExpandHotPath" xml:space="preserve">
+    <value>Развернуть критический путь</value>
+  </data>
+  <data name="NoAllocations" xml:space="preserve">
+    <value>Нет выделений</value>
+  </data>
+  <data name="ContextMenu_ShowInAllocations" xml:space="preserve">
+    <value>Просмотр в выделениях</value>
+  </data>
+  <data name="SelectTypeMessage" xml:space="preserve">
+    <value>Дважды щелкните тип, чтобы просмотреть обратную трассировку.</value>
+  </data>
+  <data name="BacktraceAriaLabel" xml:space="preserve">
+    <value>Обратная трассировка выбранного типа.</value>
+  </data>
+  <data name="HeaderModuleName" xml:space="preserve">
+    <value>Имя модуля</value>
+  </data>
+  <data name="HeaderModuleNameToolTip" xml:space="preserve">
+    <value>Имя модуля, содержащего эту функцию.</value>
+  </data>
+  <data name="HeaderName" xml:space="preserve">
+    <value>Имя функции</value>
+  </data>
+  <data name="HeaderNameToolTip" xml:space="preserve">
+    <value>Имя и сигнатура типа функции.</value>
+  </data>
+  <data name="BacktraceTypeDisplay" xml:space="preserve">
+    <value>Обратная трассировка: {0}</value>
+    <comment>The title for the backtrace tree. The parameter is the type name for the tree.</comment>
+  </data>
+  <data name="HeaderAverageSize" xml:space="preserve">
+    <value>Средний размер (байт)</value>
+  </data>
+  <data name="HeaderAverageSizeToolTipType" xml:space="preserve">
+    <value>Количество байт, содержащихся в среднем выделении для этого типа.</value>
+  </data>
+  <data name="HeaderAverageSizeToolTipFunction" xml:space="preserve">
+    <value>Количество байт, содержащихся в среднем выделении для этой функции.</value>
+  </data>
+  <data name="VerticalSplitterAriaLabel" xml:space="preserve">
+    <value>Разделитель</value>
+  </data>
+  <data name="ContextMenu_CopyAsMarkdown" xml:space="preserve">
+    <value>Копировать в формате Markdown</value>
+    <comment>Context menu item for copying the selected text to the clipboard as Markdown</comment>
+  </data>
+  <data name="NoRowMessage" xml:space="preserve">
+    <value>Представление не содержит функции (подсказка: отключите "Показать только мой код").</value>
+    <comment>When user selects "View In Functions/CallTree" from the context menu in backtrace view, sometimes the row cannot be found. This message will pop up and tell the user to turn off Just My Code.</comment>
+  </data>
+  <data name="GcListHeaderCollected" xml:space="preserve">
+    <value>Собрано</value>
+  </data>
+  <data name="GcListHeaderGcNumber" xml:space="preserve">
+    <value>Сборка мусора</value>
+  </data>
+  <data name="GcListHeaderSurvived" xml:space="preserve">
+    <value>Осталось</value>
+  </data>
+  <data name="GcListHeaderStart" xml:space="preserve">
+    <value>Приостановка запуска</value>
+  </data>
+  <data name="GcListHeaderStop" xml:space="preserve">
+    <value>Приостановка остановки</value>
+  </data>
+  <data name="GcListHeaderDuration" xml:space="preserve">
+    <value>Длительность паузы</value>
+  </data>
+  <data name="GcListHeaderPercentInGc" xml:space="preserve">
+    <value>Время ЦП (%) на сборку мусора</value>
+  </data>
+  <data name="GcListHeaderGen0" xml:space="preserve">
+    <value>Размер Gen0</value>
+  </data>
+  <data name="GcListHeaderGen1" xml:space="preserve">
+    <value>Размер Gen1</value>
+  </data>
+  <data name="GcListHeaderGen2" xml:space="preserve">
+    <value>Размер Gen2</value>
+  </data>
+  <data name="GcListHeaderGen3" xml:space="preserve">
+    <value>Размер кучи больших объектов</value>
+    <comment>Large Object Heap Size for allocating large objects</comment>
+  </data>
+  <data name="GcListHeaderGen5" xml:space="preserve">
+    <value>Размер кучи закрепленных объектов</value>
+    <comment>Pinned Object Heap Size</comment>
+  </data>
+  <data name="GcListHeaderGeneration" xml:space="preserve">
+    <value>Поколение</value>
+  </data>
+  <data name="GcListHeaderFinalizableSurvMb" xml:space="preserve">
+    <value>Пережившие финализируемые объекты (МБ)</value>
+  </data>
+  <data name="GcListHeaderPinnedObjs" xml:space="preserve">
+    <value>Закрепленные объекты</value>
+  </data>
+  <data name="GcListHeaderReason" xml:space="preserve">
+    <value>Причина сборки мусора</value>
+  </data>
+  <data name="GcListHeaderType" xml:space="preserve">
+    <value>Тип сборки мусора</value>
+  </data>
+  <data name="GcListHeaderCollectedToolTip" xml:space="preserve">
+    <value>Количество объектов, собранных в этой сборке мусора.</value>
+  </data>
+  <data name="GcListHeaderGcNumberToolTip" xml:space="preserve">
+    <value>ИД этой сборки мусора в жизненном цикле исполняемого файла.</value>
+  </data>
+  <data name="GcListHeaderSurvivedToolTip" xml:space="preserve">
+    <value>количество объектов, переживших эту сборку мусора.</value>
+  </data>
+  <data name="GcListHeaderStartToolTip" xml:space="preserve">
+    <value>время начала этой сборки мусора.</value>
+  </data>
+  <data name="GcListHeaderStopToolTip" xml:space="preserve">
+    <value>время окончания этой сборки мусора.</value>
+  </data>
+  <data name="GcListHeaderDurationToolTip" xml:space="preserve">
+    <value>Время, когда в управляемом коде заблокировано выполнение, так как сборке мусора требуется эксклюзивное использование кучи. Для фоновых сборок мусора это небольшое значение.</value>
+  </data>
+  <data name="GcListHeaderPercentInGcToolTip" xml:space="preserve">
+    <value>Время ЦП в сборке мусора, разделенное на общее время ЦП процесса с момента последней сборки мусора.</value>
+  </data>
+  <data name="GcListHeaderGen0ToolTip" xml:space="preserve">
+    <value>Размер 0-го поколения в конце этой сборки мусора.</value>
+  </data>
+  <data name="GcListHeaderGen1ToolTip" xml:space="preserve">
+    <value>Размер 1-го поколения в конце этой сборки мусора.</value>
+  </data>
+  <data name="GcListHeaderGen2ToolTip" xml:space="preserve">
+    <value>Размер 1-го поколения в конце этой сборки мусора.</value>
+  </data>
+  <data name="GcListHeaderGen3ToolTip" xml:space="preserve">
+    <value>Размер кучи больших объектов в конце этой сборки мусора.</value>
+  </data>
+  <data name="GcListHeaderGen5ToolTip" xml:space="preserve">
+    <value>Размер кучи закрепленных объектов в конце этой сборки мусора.</value>
+  </data>
+  <data name="GcListHeaderFinalizableSurvMbToolTip" xml:space="preserve">
+    <value>Количество объектов (в мегабайтах), содержащих методы завершения (деструкторы), пережившие сборку мусора.</value>
+  </data>
+  <data name="GcListHeaderPinnedObjsToolTip" xml:space="preserve">
+    <value>Количество закрепленных объектов, повышенных этой сборкой мусора.</value>
+  </data>
+  <data name="GcListHeaderReasonToolTip" xml:space="preserve">
+    <value>Причина события сборки мусора.</value>
+    <comment>How this GC was triggered.</comment>
+  </data>
+  <data name="GcListHeaderTypeToolTip" xml:space="preserve">
+    <value>Тип этой сборки мусора.</value>
+  </data>
+  <data name="GcListHeaderGenerationToolTip" xml:space="preserve">
+    <value>Создание сборки мусора.</value>
+  </data>
+  <data name="GcReason_AllocSmall" xml:space="preserve">
+    <value>AllocSmall</value>
+  </data>
+  <data name="GcReason_Induced" xml:space="preserve">
+    <value>Induced</value>
+  </data>
+  <data name="GcReason_LowMemory" xml:space="preserve">
+    <value>LowMemory</value>
+  </data>
+  <data name="GcReason_Empty" xml:space="preserve">
+    <value>Empty</value>
+  </data>
+  <data name="GcReason_AllocLarge" xml:space="preserve">
+    <value>AllocLarge</value>
+  </data>
+  <data name="GcReason_OutOfSpaceSOH" xml:space="preserve">
+    <value>OutOfSpaceSOH</value>
+  </data>
+  <data name="GcReason_OutOfSpaceLOH" xml:space="preserve">
+    <value>OutOfSpaceLOH</value>
+  </data>
+  <data name="GcReason_InducedNotForced" xml:space="preserve">
+    <value>InducedNotForced</value>
+  </data>
+  <data name="GcReason_Internal" xml:space="preserve">
+    <value>Internal</value>
+  </data>
+  <data name="GcReason_InducedLowMemory" xml:space="preserve">
+    <value>InducedLowMemory</value>
+  </data>
+  <data name="GcReason_InducedCompacting" xml:space="preserve">
+    <value>InducedCompacting</value>
+  </data>
+  <data name="GcReason_LowMemoryHost" xml:space="preserve">
+    <value>LowMemoryHost</value>
+  </data>
+  <data name="GcReason_PMFullGC" xml:space="preserve">
+    <value>PMFullGC</value>
+  </data>
+  <data name="GcReason_LowMemoryHostBlocking" xml:space="preserve">
+    <value>LowMemoryHostBlocking</value>
+  </data>
+  <data name="GcType_NonConcurrentGC" xml:space="preserve">
+    <value>NonConcurrent</value>
+  </data>
+  <data name="GcType_BackgroundGC" xml:space="preserve">
+    <value>Background</value>
+  </data>
+  <data name="GcType_ForegroundGC" xml:space="preserve">
+    <value>Foreground</value>
+  </data>
+  <data name="AutoCompleteLists" xml:space="preserve">
+    <value>Списки автозавершения</value>
+  </data>
+  <data name="NoSource" xml:space="preserve">
+    <value>Не удалось определить расположение источника.</value>
+  </data>
+  <data name="ButtonAriaLabel_DotNetAllocProfiling" xml:space="preserve">
+    <value>Включить профилирование выделения объектов .NET</value>
+  </data>
+  <data name="ButtonTooltip_DotNetAllocProfilingNotToggled" xml:space="preserve">
+    <value>Включить профилирование выделения объектов .NET</value>
+  </data>
+  <data name="ButtonTooltip_DotNetAllocProfilingToggled" xml:space="preserve">
+    <value>Выключить профилирование выделения объектов .NET</value>
+  </data>
+  <data name="Button_DotNetAllocProfiling" xml:space="preserve">
+    <value>Записать профилирование выделения объектов .NET</value>
+  </data>
+  <data name="Overlay_CollectingData" xml:space="preserve">
+    <value>Набор данных о выделении объектов .NET...</value>
+  </data>
+  <data name="Overlay_CollectionPaused" xml:space="preserve">
+    <value>Профилирование выделения объектов .NET приостановлено.</value>
+  </data>
+  <data name="Overlay_EnableProfiling" xml:space="preserve">
+    <value>Включить профилирование выделения объектов .NET</value>
+  </data>
+  <data name="Overlay_ProfilingDisabled" xml:space="preserve">
+    <value>Профилирование выделения объектов .NET отключено.</value>
+  </data>
+  <data name="Overlay_StopCollection" xml:space="preserve">
+    <value>Остановить набор данных, чтобы просмотреть данные о выделении объектов .NET.</value>
+  </data>
+  <data name="Overlay_ProgressIndeterminateAriaLabel" xml:space="preserve">
+    <value>Загрузка данных…</value>
+    <comment>Aria label for indeterminate progress bar in DotNetObjectAlloc tool after data collection</comment>
+  </data>
+  <data name="LearnMore" xml:space="preserve">
+    <value>Дополнительные сведения</value>
+    <comment>Link to view documentations on Top Insights issue</comment>
+  </data>
+  <data name="TopInsightsAriaLabel" xml:space="preserve">
+    <value>Обнаружена ключевая аналитика</value>
+  </data>
+  <data name="TopInsightsDescriptionHeader" xml:space="preserve">
+    <value>Описание</value>
+    <comment>Collection view "Top Insights" section description</comment>
+  </data>
+  <data name="TopInsightsTitleHeader" xml:space="preserve">
+    <value>Заголовок</value>
+    <comment>Collection view "Top Insights" section title</comment>
+  </data>
+  <data name="GCSummaryHeader" xml:space="preserve">
+    <value>Сводка сборки мусора</value>
+    <comment>Header for GC summary table in Collections tab</comment>
+  </data>
+  <data name="TopInsightsHeader" xml:space="preserve">
+    <value>Ключевая аналитика</value>
+    <comment>GC Insights" here refers to the most important GC issues found when running analysis.</comment>
+  </data>
+  <data name="InvestigateInsightsIssue" xml:space="preserve">
+    <value>Исследовать</value>
+    <comment>Title for link of Investigating a top insights issue</comment>
+  </data>
+  <data name="HeapType_LOH" xml:space="preserve">
+    <value>Куча больших объектов</value>
+  </data>
+  <data name="HeapType_POH" xml:space="preserve">
+    <value>Куча закрепленных объектов</value>
+  </data>
+  <data name="HeapType_SOH" xml:space="preserve">
+    <value>Куче наименьших объектов</value>
+  </data>
+  <data name="HeapType_ALL" xml:space="preserve">
+    <value>Все типы кучи</value>
+  </data>
+  <data name="Top_NoInsights" xml:space="preserve">
+    <value>Аналитика не найдена.</value>
+    <comment>Message displayed when no GC insights were found.</comment>
+  </data>
+  <data name="UnableShowDataMessage" xml:space="preserve">
+    <value>Не удалось отобразить данные</value>
+  </data>
+  <data name="InsightsView_OptimizeText" xml:space="preserve">
+    <value>Optimize</value>
+    <comment>The text shown on the Optimize link in the insights</comment>
+  </data>
+  <data name="InsightsView_TopInsightTooltip" xml:space="preserve">
+    <value>Лучшие рекомендуемые аналитические сведения</value>
+    <comment>The tooltip shown to the user when they hover over the information icon next to a top insight</comment>
+  </data>
+</root>

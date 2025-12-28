@@ -1,0 +1,18 @@
+<PackageManifest Version="2.0.0" xmlns="http://schemas.microsoft.com/developer/vsx-schema/2011">
+  <Metadata>
+    <Identity Id="Xamarin.VisualStudio.Forms.Editor" Version="18.0.1.33" Language="en-US" Publisher="Microsoft" />
+    <DisplayName>.NET MAUI XAML UI tools for Visual Studio</DisplayName>
+    <Description xml:space="preserve">Visual Studio extension to enable .NET MAUI XAML UI tools like toolbox, IntelliSense, and property editor.</Description>
+  </Metadata>
+  <Installation AllUsers="true" SystemComponent="true" Experimental="false">
+    <InstallationTarget Id="Microsoft.VisualStudio.Community" Version="[16.0,)" />
+  </Installation>
+  <Prerequisites>
+    <Prerequisite Id="Microsoft.VisualStudio.Component.CoreEditor" Version="[16.0,)" DisplayName="Visual Studio core editor" />
+  </Prerequisites>
+  <Assets>
+    <Asset Type="Microsoft.VisualStudio.VsPackage" Path="Xamarin.VisualStudio.Forms.Previewer.pkgdef" />
+    <Asset Type="Microsoft.VisualStudio.MefComponent" Path="Xamarin.VisualStudio.Forms.Previewer.dll" />
+    <Asset Type="Microsoft.VisualStudio.MefComponent" Path="Xamarin.Designer.Forms.dll" />
+  </Assets>
+</PackageManifest>

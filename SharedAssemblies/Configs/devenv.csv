@@ -1,0 +1,8 @@
+name,publickeytoken,culture,oldVersion,newVersion,version,href
+Microsoft.VisualStudio.RemoteControl,b03f5f7f11d50a3a,neutral,0.0.0.0,14.0.0.0,14.0.0.0,..\Microsoft.VisualStudio.RemoteControl\14.0.0.0\16.3.52\netfx\Microsoft.VisualStudio.RemoteControl.dll
+Microsoft.VisualStudio.Utilities.Internal,b03f5f7f11d50a3a,neutral,0.0.0.0,14.0.0.0,14.0.0.0,..\Microsoft.VisualStudio.Utilities.Internal\14.0.0.0\16.3.90\netfx\Microsoft.VisualStudio.Utilities.Internal.dll
+System.Buffers,cc7b13ffcd2ddd51,neutral,0.0.0.0,4.0.4.0,4.0.4.0,..\System.Buffers\4.0.4.0\4.6.0\netfx\System.Buffers.dll
+System.Memory,cc7b13ffcd2ddd51,neutral,0.0.0.0,4.0.2.0,4.0.2.0,..\System.Memory\4.0.2.0\4.6.0\netfx\System.Memory.dll
+System.Numerics.Vectors,b03f5f7f11d50a3a,neutral,0.0.0.0,4.1.5.0,4.1.5.0,..\System.Numerics.Vectors\4.1.5.0\4.6.0\netfx\System.Numerics.Vectors.dll
+System.Runtime.CompilerServices.Unsafe,b03f5f7f11d50a3a,neutral,0.0.0.0,6.0.1.0,6.0.1.0,..\System.Runtime.CompilerServices.Unsafe\6.0.1.0\6.1.0\netfx\System.Runtime.CompilerServices.Unsafe.dll
+Newtonsoft.Json,30ad4fe6b2a6aeed,neutral,0.0.0.0,13.0.3.0,13.0.3.0,..\Newtonsoft.Json\13.0.3.0\13.0.3\netfx\Newtonsoft.Json.dll

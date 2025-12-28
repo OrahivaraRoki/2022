@@ -1,0 +1,30 @@
+﻿{
+  "analyzers": [
+    {
+      "ruleId": "Dockerfile.0101",
+      "id": "Dockerfile.0101.Exist",
+      "kind": "filemissing",
+      "properties": {
+        "paths": [
+          "**/*Dockerfile*",
+          "**/Dockerfile"
+        ]
+      }
+    }
+  ],
+  "rules": [
+    {
+      "id": "Dockerfile.0101",
+      "description": "Ensure Dockerfile exists in the repository",
+      "label": "Dockerfile Missing",
+      "links": [
+        {
+          "title": "docker",
+          "url": "https://docker.com"
+        }
+      ],
+      "severity": "optional",
+      "effort": 5
+    }
+  ]
+}

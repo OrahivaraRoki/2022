@@ -1,0 +1,976 @@
+{
+  "$schema": "./SolutionMappingSchema.json",
+  "solutions": [
+    {
+      "solutionId": "s3-to-azure-blob-storage",
+      "name": "Migrate from AWS S3 Storage to Azure Blob Storage",
+      "type": "Task",
+      "effort": "HIGH",
+      "tooltip": "Migrate from AWS S3 to Azure Blob Storage for scalable and secure object storage in Azure.",
+      "sourceTechnique": "AWS S3 Storage",
+      "targetTechnique": "Azure Blob Storage"
+    },
+    {
+      "solutionId": "google-cloud-storage-to-azure-blob-storage",
+      "name": "Migrate from Google Cloud Storage to Azure Blob Storage",
+      "type": "Task",
+      "effort": "HIGH",
+      "tooltip": "Migrate from Google Cloud Storage to Azure Blob Storage for scalable and secure object storage in Azure.",
+      "sourceTechnique": "Google Cloud Storage",
+      "targetTechnique": "Azure Blob Storage"
+    },
+    {
+      "solutionId": "windows-ad-to-azure-ad",
+      "name": "Migrate from Windows AD to Microsoft Entra ID",
+      "type": "Task",
+      "effort": "LOW",
+      "tooltip": "Migrate from Windows AD to Microsoft Entra ID to do authentication and authorization.",
+      "sourceTechnique": "Windows AD",
+      "targetTechnique": "Microsoft Entra ID"
+    },
+    {
+      "solutionId": "aws-secrets-manager-to-azure-key-vault",
+      "name": "Migrate from AWS Secrets Manager to Azure Key Vault",
+      "type": "Task",
+      "effort": "LOW",
+      "tooltip": "Migrate from AWS Secrets Manager to Azure Key Vault for secure secret management.",
+      "sourceTechnique": "AWS Secrets Manager",
+      "targetTechnique": "Secure Credentials"
+    },
+    {
+      "solutionId": "certificate-to-azure-key-vault",
+      "name": "Migrate Certificate to Azure Key Vault",
+      "type": "Task",
+      "effort": "LOW",
+      "tooltip": "Migrate Certificate to Azure Key Vault for secure cetificate management.",
+      "sourceTechnique": "Certificate Management",
+      "targetTechnique": "Certificate Management with Azure Key Vault"
+    },
+    {
+      "solutionId": "minio-to-azure-blob-storage",
+      "name": "Migrate from Minio to Azure Blob Storage",
+      "type": "Task",
+      "effort": "HIGH",
+      "tooltip": "Migrate from Minio storage to Azure Blob Storage for scalable and secure object storage in Azure.",
+      "sourceTechnique": "MinIo Storage",
+      "targetTechnique": "Azure Blob Storage"
+    },
+    {
+      "solutionId": "managed-identity-azure-sdk-public-cloud/mi-azuresql-azure-sdk-public-cloud",
+      "name": "Migrate from SQL Server to Managed Identity Based Azure SQL",
+      "type": "Task",
+      "effort": "MEDIUM",
+      "tooltip": "Migrate from SQL Server to Azure SQL Database with Azure SDK and managed identity for secure, credential-free authentication.",
+      "variants": [
+        "local-sql-server-to-azure-sql-db",
+        "local-sql-server-to-azure-sql-mi"
+      ],
+      "sourceTechnique": "Local SQL Server",
+      "targetTechnique": "N/A"
+    },
+    {
+      "solutionId": "local-sql-server-to-azure-sql-db",
+      "name": "Migrate from SQL Server to Managed Identity Based Azure SQL Database",
+      "type": "Task",
+      "effort": "MEDIUM",
+      "tooltip": "Migrate from SQL Server to Azure SQL Database with Azure SDK and managed identity for secure, credential-free authentication.",
+      "sourceTechnique": "Local SQL Server",
+      "targetTechnique": "Azure SQL Database"
+    },
+    {
+      "solutionId": "local-sql-server-to-azure-sql-mi",
+      "name": "Migrate from SQL Server to Managed Identity Based Azure SQL Managed Instance",
+      "type": "Task",
+      "effort": "MEDIUM",
+      "tooltip": "Migrate from SQL Server to Azure SQL Managed Instance with Azure SDK and managed identity for secure, credential-free authentication.",
+      "sourceTechnique": "Local SQL Server",
+      "targetTechnique": "Azure SQL Managed Instance"
+    },
+    {
+      "solutionId": "oracle-to-postgresql",
+      "name": "Migrate from Oracle to Azure Database for PostgreSQL",
+      "type": "Task",
+      "effort": "HIGH",
+      "tooltip": "Migrate from Oracle databases to Azure Database for PostgreSQL, a modern open-source relational database.",
+      "sourceTechnique": "Oracle",
+      "targetTechnique": "Azure PostgreSQL"
+    },
+    {
+      "solutionId": "db2-to-postgresql",
+      "name": "Migrate from DB2 to Azure Database for PostgreSQL",
+      "type": "Task",
+      "effort": "HIGH",
+      "tooltip": "Migrate from DB2 databases to Azure Database for PostgreSQL, a modern open-source relational database.",
+      "sourceTechnique": "DB2",
+      "targetTechnique": "Azure PostgreSQL"
+    },
+    {
+      "solutionId": "plaintext-credential-to-azure-keyvault",
+      "name": "Migrate from Plaintext Credentials to Secured Credentials protected by Managed Identity and Azure KeyVault",
+      "type": "Task",
+      "effort": "LOW",
+      "tooltip": "Migrate from plaintext credentials in the code to Azure Key Vault for storage and access to sensitive information.",
+      "sourceTechnique": "Plaintext Credential",
+      "targetTechnique": "Secure Credentials"
+    },
+    {
+      "solutionId": "local-file-to-azure",
+      "name": "Migrate from local file system to Azure",
+      "type": "Task",
+      "effort": "LOW",
+      "variants": [
+        "local-file-to-azure-blob-storage",
+        "local-file-to-azure-file-storage"
+      ],
+      "tooltip": "Migrate from local file system to Azure.",
+      "sourceTechnique": "File IO in Local File System",
+      "targetTechnique": "N/A"
+    },
+    {
+      "solutionId": "local-file-to-azure-blob-storage",
+      "name": "Migrate from local file system to Azure Blob Storage",
+      "type": "Task",
+      "effort": "LOW",
+      "tooltip": "Migrate from local file system to Azure Blob Storage for scalable and secure object storage in Azure.",
+      "sourceTechnique": "File IO in Local File System",
+      "targetTechnique": "Azure Blob Storage"
+    },
+    {
+      "solutionId": "local-file-to-azure-file-storage",
+      "name": "Migrate from local file system to Azure File Storage",
+      "type": "Task",
+      "effort": "LOW",
+      "tooltip": "Migrate from local file system to Azure File Storage for managed file shares in the cloud.",
+      "sourceTechnique": "File IO in Local File System",
+      "targetTechnique": "Azure File Storage"
+    },
+    {
+      "solutionId": "rabbitmq-to-azure-servicebus",
+      "name": "Migrate from RabbitMQ(AMQP) to Azure Service Bus",
+      "type": "Task",
+      "effort": "HIGH",
+      "tooltip": "Migrate from RabbitMQ with AMQP to Azure Service Bus for messaging.",
+      "sourceTechnique": "RabbitMQ",
+      "targetTechnique": "Azure Service Bus"
+    },
+    {
+      "solutionId": "msmq-to-azure-servicebus",
+      "name": "Migrate from MSMQ to Azure Service Bus",
+      "type": "Task",
+      "effort": "HIGH",
+      "tooltip": "Migrate from Microsoft Message Queuing (MSMQ) to Azure Service Bus for messaging.",
+      "sourceTechnique": "Microsoft Message Queuing",
+      "targetTechnique": "Azure Service Bus"
+    },
+    {
+      "solutionId": "amazon-sqs-to-azure-servicebus",
+      "name": "Migrate from AWS Simple Queue Service (SQS) to Azure Service Bus",
+      "type": "Task",
+      "effort": "HIGH",
+      "tooltip": "Migrate from AWS Simple Queue Service (SQS) to Azure Service Bus for messaging.",
+      "sourceTechnique": "Amazon Simple Queue Service",
+      "targetTechnique": "Azure Service Bus"
+    },
+    {
+      "solutionId": "local-kafka-to-azure",
+      "name": "Migrate from local Kafka to Azure",
+      "type": "Task",
+      "effort": "HIGH",
+      "variants": [
+        "local-kafka-to-azure-kafka",
+        "local-kafka-to-azure-event-hub-for-apache-kafka"
+      ],
+      "tooltip": "Migrate from local Kafka to Kafka on Confluent Cloud/Azure Event Hub for Apache Kafka.",
+      "sourceTechnique": "Local Kafka",
+      "targetTechnique": "N/A"
+    },
+    {
+      "solutionId": "local-kafka-to-azure-kafka",
+      "name": "Migrate from local Kafka to Confluent Cloud for Apache Kafka",
+      "type": "Task",
+      "effort": "HIGH",
+      "tooltip": "Migrate from local Kafka to Kafka on Confluent Cloud.",
+      "sourceTechnique": "Local Kafka",
+      "targetTechnique": "Azure Kafka"
+    },
+    {
+      "solutionId": "local-kafka-to-azure-event-hub-for-apache-kafka",
+      "name": "Migrate from local Kafka to Azure Event Hub for Apache Kafka",
+      "type": "Task",
+      "effort": "HIGH",
+      "tooltip": "Migrate from local Kafka to Azure Event Hub for Apache Kafka.",
+      "sourceTechnique": "Local Kafka",
+      "targetTechnique": "Azure Event Hub for Apache Kafka"
+    },
+    {
+      "solutionId": "smtp-to-acs-email",
+      "name": "Migrate from SMTP to Azure Communication Services Email",
+      "type": "Task",
+      "effort": "LOW",
+      "tooltip": "Migrate from traditional SMTP email sending to Azure Communication Services Email for scalable and secure email delivery.",
+      "sourceTechnique": "SMTP",
+      "targetTechnique": "Azure Communication Services Email"
+    },
+    {
+      "solutionId": "sqlclient-system-to-microsoft",
+      "name": "Migrate from System.Data.SqlClient to Microsoft.Data.SqlClient",
+      "type": "Task",
+      "effort": "LOW",
+      "tooltip": "Migrate your SQL client library to Microsoft.Data.SqlClient for better Azure support and active development.",
+      "sourceTechnique": "System.Data.SQLClient",
+      "targetTechnique": "Microsoft.Data.SQLClient"
+    },
+    {
+      "solutionId": "windows-eventlog-to-opentelemetry",
+      "name": "Migrate from Windows Event Log to OpenTelemetry on Application Insight",
+      "type": "Task",
+      "effort": "MEDIUM",
+      "tooltip": "Migrate from Windows Event Log to OpenTelemetry for modern, cloud-native logging and observability with better portability and Azure Monitor integration.",
+      "sourceTechnique": "Windows Event Log for logging",
+      "targetTechnique": "OpenTelemetry"
+    },
+    {
+      "solutionId": "serilog-to-opentelemetry",
+      "name": "Migrate from Serilog to OpenTelemetry on Application Insight",
+      "type": "Task",
+      "effort": "MEDIUM",
+      "tooltip": "Migrate from Serilog logging framework to OpenTelemetry for standardized observability, unified telemetry, and better Azure Monitor integration.",
+      "sourceTechnique": "Serilog",
+      "targetTechnique": "OpenTelemetry"
+    },
+    {
+      "solutionId": "log4net-to-opentelemetry",
+      "name": "Migrate from Log4Net to OpenTelemetry on Application Insight",
+      "type": "Task",
+      "effort": "HIGH",
+      "tooltip": "Migrate from Log4Net logging framework to OpenTelemetry for modern observability, better performance, and seamless Azure Monitor integration.",
+      "sourceTechnique": "Log4Net",
+      "targetTechnique": "OpenTelemetry"
+    },
+    {
+      "solutionId": "create-dockerfile",
+      "name": "Create Dockerfile for Containerization",
+      "type": "Task",
+      "effort": "HIGH",
+      "tooltip": "Create dockerfile for solution containerization.",
+      "sourceTechnique": "Traditional Hosting",
+      "targetTechnique": "Azure Kubernetes Service"
+    },
+    {
+      "solutionId": "local-cache-to-azure-redis-cache",
+      "name": "Migrate from Local Cache to Azure Cache for Redis",
+      "type": "Task",
+      "effort": "MEDIUM",
+      "tooltip": "Migrate from local cache to Azure Cache for Redis with managed identity authentication for better scalability, security, and cloud-native features.",
+      "sourceTechnique": "Local Cache",
+      "targetTechnique": "Azure Cache for Redis"
+    },
+    {
+      "solutionId": "local-file-log-to-opentelemetry",
+      "name": "Migrate from local file log to OpenTelemetry on Application Insight",
+      "type": "Task",
+      "effort": "MEDIUM",
+      "tooltip": "Migrate from local file logging to OpenTelemetry for standardized observability, unified telemetry, and better Azure Monitor integration.",
+      "sourceTechnique": "Local File Logging",
+      "targetTechnique": "OpenTelemetry"
+    },
+    {
+      "solutionId": "iis-modules-extensions-prompt",
+      "name": "IIS Modules and Extensions Migration",
+      "type": "Chat",
+      "effort": "MEDIUM",
+      "tooltip": "IIS modules and extensions need to be reviewed for Azure compatibility.",
+      "prompt": "The analysis shows the application has IIS modules and extensions that require configuration changes for Azure migration, including the following issues:\n\n{RUNTIME_APPENDED_RULES}\n\nTo make this application Azure-ready, provide step-by-step guidance on the following aspects when applicable:\n\n1. Azure compatibility status for each detected module and extension\n2. Configuration requirements for Azure App Service versus container-based deployments\n3. Azure-native alternatives for unsupported modules\n4. Include configuration examples and deployment commands where applicable."
+    },
+    {
+      "solutionId": "iis-config-management-prompt",
+      "name": "IIS Configuration Management",
+      "type": "Chat",
+      "effort": "LOW",
+      "tooltip": "IIS configuration settings need to be adapted for Azure.",
+      "prompt": "The analysis shows the application has IIS configuration settings that are unsupported or require different handling in Azure, including the following issues:\n\n{RUNTIME_APPENDED_RULES}\n\nTo make this application Azure-ready, provide step-by-step guidance on the following aspects when applicable:\n\n1. Azure-native alternatives for unsupported IIS configuration settings\n2. Migration path for custom configuration to Azure App Service or containers\n3. Azure Monitor and diagnostics configuration for logging and monitoring\n4. Include web.config examples and Azure Portal configuration steps where applicable."
+    },
+    {
+      "solutionId": "iis-network-protocol-prompt",
+      "name": "Network and Protocol Configuration",
+      "type": "Chat",
+      "effort": "LOW",
+      "tooltip": "Network bindings, protocols, and ports need to be reviewed for Azure compatibility.",
+      "prompt": "The analysis shows the application has network configurations that need attention for Azure deployment, including the following issues:\n\n{RUNTIME_APPENDED_RULES}\n\nTo make this application Azure-ready, provide step-by-step guidance on the following aspects when applicable:\n\n1. Azure App Service port and protocol limitations and required changes\n2. SSL/TLS certificate management and binding procedures in Azure\n3. Alternative Azure hosting options for custom protocols or ports\n4. Include certificate upload steps and network configuration examples where applicable."
+    },
+    {
+      "solutionId": "iis-app-pool-prompt",
+      "name": "Application Pool Configuration",
+      "type": "Chat",
+      "effort": "MEDIUM",
+      "tooltip": "Application pool settings need to be reviewed for Azure compatibility.",
+      "prompt": "The analysis shows the application has application pool configurations that are incompatible with Azure App Service, including the following issues:\n\n{RUNTIME_APPENDED_RULES}\n\nTo make this application Azure-ready, provide step-by-step guidance on the following aspects when applicable:\n\n1. Azure App Service application pool limitations and constraints\n2. Architectural changes needed for multiple application pools\n3. Identity configuration migration from LocalSystem or SpecificUser to ApplicationPoolIdentity\n4. Include refactoring recommendations and configuration examples where applicable."
+    },
+    {
+      "solutionId": "iis-storage-filesystem-prompt",
+      "name": "Storage and File System Migration",
+      "type": "Chat",
+      "effort": "HIGH",
+      "tooltip": "File system and storage patterns need to be modernized for cloud.",
+      "prompt": "The analysis shows the application has storage and file system patterns that are problematic for Azure deployment, including the following issues:\n\n{RUNTIME_APPENDED_RULES}\n\nTo make this application Azure-ready, provide step-by-step guidance on the following aspects when applicable:\n\n1. Azure storage services for replacing UNC shares and local file systems\n2. Content distribution strategies for large files exceeding Azure App Service limits\n3. Code migration patterns from file system APIs to Azure Storage SDKs\n4. Include code examples for Azure Blob Storage and Azure Files integration where applicable."
+    },
+    {
+      "solutionId": "iis-runtime-framework-prompt",
+      "name": "Runtime and Framework Compatibility",
+      "type": "Chat",
+      "effort": "HIGH",
+      "tooltip": "Application runtime and framework versions need to be reviewed and potentially upgraded.",
+      "prompt": "The analysis shows the application has runtime and framework compatibility issues for Azure deployment, including the following issues:\n\n{RUNTIME_APPENDED_RULES}\n\nTo make this application Azure-ready, provide step-by-step guidance on the following aspects when applicable:\n\n1. .NET Framework upgrade paths and modernization strategies\n2. Multi-framework dependency resolution for Azure environments\n3. Tools and approaches for automated migration analysis\n4. Include .NET Upgrade Assistant usage and compatibility testing steps where applicable."
+    },
+    {
+      "solutionId": "iis-config-error-prompt",
+      "name": "IIS Configuration Error Resolution",
+      "type": "Chat",
+      "effort": "LOW",
+      "tooltip": "IIS configuration errors need to be resolved before migration.",
+      "prompt": "The analysis shows configuration errors were encountered while analyzing the IIS setup, including the following issues:\n\n{RUNTIME_APPENDED_RULES}\n\nTo resolve these issues and proceed with migration assessment, provide step-by-step guidance on the following aspects when applicable:\n\n1. Common causes of IIS configuration errors and their diagnostics\n2. Steps to validate and repair IIS installation and configuration files\n3. Permission and access requirements for successful analysis\n4. Include troubleshooting commands and validation procedures where applicable."
+    },
+    {
+      "solutionId": "local-system-dependencies-prompt",
+      "name": "Local System Dependencies Migration",
+      "type": "Chat",
+      "effort": "HIGH",
+      "tooltip": "Local system dependencies need to be migrated to cloud-native alternatives.",
+      "prompt": "The analysis shows the application has dependencies on local system resources that are problematic in cloud environments, including the following issues:\n\n{RUNTIME_APPENDED_RULES}\n\nTo make this application Azure-ready, provide step-by-step guidance on the following aspects when applicable:\n\n1. Cloud-native alternatives for Windows-specific features and system resources\n2. Azure services for configuration management, logging, and monitoring\n3. Architectural patterns for replacing Windows services and native dependencies\n4. Include code examples for Azure Key Vault, App Configuration, and Azure Functions where applicable."
+    },
+    {
+      "solutionId": "file-system-management-prompt",
+      "name": "File System Management Migration",
+      "type": "Chat",
+      "effort": "HIGH",
+      "tooltip": "File system operations need to be migrated to cloud storage solutions.",
+      "prompt": "The analysis shows the application has file system operations that need cloud-appropriate handling, including the following issues:\n\n{RUNTIME_APPENDED_RULES}\n\nTo make this application Azure-ready, provide step-by-step guidance on the following aspects when applicable:\n\n1. Cloud storage services for replacing local file I/O operations\n2. Event-driven alternatives for file change monitoring in Azure\n3. Migration patterns from System.IO APIs to Azure Storage SDKs\n4. Include code examples for Azure Blob Storage and Azure Event Grid integration where applicable."
+    },
+    {
+      "solutionId": "logging-prompt",
+      "name": "Logging Modernization",
+      "type": "Chat",
+      "effort": "MEDIUM",
+      "tooltip": "Logging mechanisms need to be updated for cloud-native observability.",
+      "prompt": "The analysis shows the application has logging patterns that need modernization for cloud-native observability, including the following issues:\n\n{RUNTIME_APPENDED_RULES}\n\nTo make this application Azure-ready, provide step-by-step guidance on the following aspects when applicable:\n\n1. Azure Monitor and Application Insights for structured logging and telemetry\n2. Migration from traditional logging to cloud-native logging frameworks\n3. Centralized log aggregation and querying capabilities in Azure\n4. Include code examples for configuring Application Insights and ILogger providers where applicable."
+    },
+    {
+      "solutionId": "configuration-management-prompt",
+      "name": "Configuration Management Modernization",
+      "type": "Chat",
+      "effort": "MEDIUM",
+      "tooltip": "Configuration management needs to be updated for cloud-native approaches.",
+      "prompt": "The analysis shows the application has configuration patterns that need cloud-native management, including the following issues:\n\n{RUNTIME_APPENDED_RULES}\n\nTo make this application Azure-ready, provide step-by-step guidance on the following aspects when applicable:\n\n1. Azure services for centralized configuration and secrets management\n2. Migration from custom configuration files to Azure App Configuration and Key Vault\n3. Environment-based configuration strategies for containers and PaaS\n4. Include code examples for Azure configuration providers and 12-factor app methodology where applicable."
+    },
+    {
+      "solutionId": "scheduling-jobs-prompt",
+      "name": "Task Scheduling Migration",
+      "type": "Chat",
+      "effort": "MEDIUM",
+      "tooltip": "Task scheduling needs to be migrated to cloud-native scheduling services.",
+      "prompt": "The analysis shows the application has task scheduling that needs migration to cloud-native scheduling services, including the following issues:\n\n{RUNTIME_APPENDED_RULES}\n\nTo make this application Azure-ready, provide step-by-step guidance on the following aspects when applicable:\n\n1. Azure scheduling services for different workload patterns\n2. Migration from Windows Task Scheduler to Azure Functions or Logic Apps\n3. In-application scheduling alternatives using Hangfire or Quartz.NET\n4. Include code examples for timer-triggered Azure Functions with CRON expressions where applicable."
+    },
+    {
+      "solutionId": "third-party-dependencies-prompt",
+      "name": "Third-Party Dependencies Assessment",
+      "type": "Chat",
+      "effort": "MEDIUM",
+      "tooltip": "Third-party dependencies need to be reviewed for cloud compatibility.",
+      "prompt": "The analysis shows the application has third-party dependencies that may have cloud compatibility or licensing issues, including the following issues:\n\n{RUNTIME_APPENDED_RULES}\n\nTo make this application Azure-ready, provide step-by-step guidance on the following aspects when applicable:\n\n1. Assessment criteria for cloud and container compatibility\n2. Licensing considerations for cloud deployment scenarios\n3. Azure-native alternatives and modern replacement options\n4. Include testing strategies and compatibility validation procedures where applicable."
+    },
+    {
+      "solutionId": "assembly-deployment-prompt",
+      "name": "Assembly Deployment Modernization",
+      "type": "Chat",
+      "effort": "LOW",
+      "tooltip": "Assembly deployment approach needs to be updated for cloud.",
+      "prompt": "The analysis shows the application has assembly deployment patterns that are problematic for cloud environments, including the following issues:\n\n{RUNTIME_APPENDED_RULES}\n\nTo make this application Azure-ready, provide step-by-step guidance on the following aspects when applicable:\n\n1. Migration from GAC to application-local assembly deployment\n2. NuGet package management for shared libraries\n3. Self-contained deployment strategies for modern .NET\n4. Include project configuration changes and deployment packaging steps where applicable."
+    },
+    {
+      "solutionId": "authentication-prompt",
+      "name": "Authentication Modernization",
+      "type": "Chat",
+      "effort": "HIGH",
+      "tooltip": "Authentication mechanisms need to be modernized for cloud.",
+      "prompt": "The analysis shows the application has authentication mechanisms that need modernization for cloud deployment, including the following issues:\n\n{RUNTIME_APPENDED_RULES}\n\nTo make this application Azure-ready, provide step-by-step guidance on the following aspects when applicable:\n\n1. Azure Active Directory (Microsoft Entra ID) for cloud-based authentication\n2. OAuth 2.0/OpenID Connect implementation with modern libraries\n3. Managed identities for service-to-service authentication\n4. Include code examples for Azure AD integration and authentication flow configuration where applicable."
+    },
+    {
+      "solutionId": "inter-process-communication-prompt",
+      "name": "Inter-Process Communication Modernization",
+      "type": "Chat",
+      "effort": "HIGH",
+      "tooltip": "Inter-process communication needs to be refactored for cloud architecture.",
+      "prompt": "The analysis shows the application has inter-process communication mechanisms that don't work in cloud environments, including the following issues:\n\n{RUNTIME_APPENDED_RULES}\n\nTo make this application Azure-ready, provide step-by-step guidance on the following aspects when applicable:\n\n1. Cloud-appropriate messaging services for inter-service communication\n2. Event-driven architecture patterns using Azure Event Grid\n3. Synchronous communication alternatives using HTTP/REST or gRPC\n4. Include code examples for Azure Service Bus implementation and messaging patterns where applicable."
+    },
+    {
+      "solutionId": "dynamic-code-loading-prompt",
+      "name": "Dynamic Code Loading Modernization",
+      "type": "Chat",
+      "effort": "MEDIUM",
+      "tooltip": "Dynamic code loading mechanisms need to be reviewed for cloud compatibility.",
+      "prompt": "The analysis shows the application has dynamic code loading patterns that may have issues in cloud environments, including the following issues:\n\n{RUNTIME_APPENDED_RULES}\n\nTo make this application Azure-ready, provide step-by-step guidance on the following aspects when applicable:\n\n1. Dependency injection alternatives to dynamic assembly loading\n2. Plugin packaging strategies for cloud deployment\n3. Azure Blob Storage integration for external assembly loading\n4. Include code examples for modern plugin patterns and AssemblyLoadContext usage where applicable."
+    },
+    {
+      "solutionId": "com-interop-prompt",
+      "name": "COM Interop Migration",
+      "type": "Chat",
+      "effort": "HIGH",
+      "tooltip": "COM components and interop need to be addressed for cloud compatibility.",
+      "prompt": "The analysis shows the application has COM interop usage that cannot work in Azure App Service or containers, including the following issues:\n\n{RUNTIME_APPENDED_RULES}\n\nTo make this application Azure-ready, provide step-by-step guidance on the following aspects when applicable:\n\n1. Managed .NET alternatives to replace COM components\n2. Modern libraries for Office automation and database access\n3. Windows container options for unavoidable COM dependencies\n4. Include code examples for Open XML SDK, Microsoft Graph API, and modern data access patterns where applicable."
+    },
+    {
+      "solutionId": "connection-string-prompt",
+      "name": "Connection String and Database Connection Modernization",
+      "type": "Chat",
+      "effort": "MEDIUM",
+      "tooltip": "Connection strings and database connections need to be secured and modernized for cloud.",
+      "prompt": "The analysis shows the application has connection string and database connection issues that create security risks, including the following issues:\n\n{RUNTIME_APPENDED_RULES}\n\nTo make this application Azure-ready, provide step-by-step guidance on the following aspects when applicable:\n\n1. Azure Key Vault for secure connection string and secrets storage\n2. Managed Identity for password-less authentication to Azure services\n3. Environment variable configuration for App Service and containers\n4. Include code examples for Azure.Identity library and DefaultAzureCredential usage where applicable."
+    },
+    {
+      "solutionId": "database-migration-prompt",
+      "name": "Database Access Modernization",
+      "type": "Chat",
+      "effort": "HIGH",
+      "tooltip": "Database and data access patterns need to be modernized for cloud deployment.",
+      "prompt": "The analysis shows the application has database access patterns that are problematic for Azure SQL Database, including the following issues:\n\n{RUNTIME_APPENDED_RULES}\n\nTo make this application Azure-ready, provide step-by-step guidance on the following aspects when applicable:\n\n1. Azure SQL Database services and compatibility considerations\n2. Modern data access patterns with async/await and Entity Framework Core\n3. Managed Identity authentication for password-less database access\n4. Include code examples for Azure Database Migration Service, retry logic, and Saga patterns where applicable."
+    },
+    {
+      "solutionId": "cross-cloud-dependencies-prompt",
+      "name": "Cross-Cloud Dependencies and Multi-Cloud Architecture",
+      "type": "Chat",
+      "effort": "HIGH",
+      "tooltip": "Cross-cloud dependencies and multi-cloud integration patterns need to be addressed.",
+      "prompt": "The analysis shows the application has dependencies on other cloud providers that create integration challenges, including the following issues:\n\n{RUNTIME_APPENDED_RULES}\n\nTo make this application Azure-ready, provide step-by-step guidance on the following aspects when applicable:\n\n1. Azure service equivalents for AWS and GCP services\n2. Cloud-agnostic protocols and authentication patterns for multi-cloud scenarios\n3. Azure Data Factory for cross-cloud data integration\n4. Include code examples for migrating from AWS/GCP SDKs to Azure SDKs and abstraction patterns where applicable."
+    },
+    {
+      "solutionId": "http-communication-prompt",
+      "name": "HTTP Communication Modernization",
+      "type": "Chat",
+      "effort": "MEDIUM",
+      "tooltip": "HTTP communication patterns need to be modernized for cloud reliability and performance.",
+      "prompt": "The analysis shows the application uses HTTP or non-HTTP communication patterns that face protocol, port, and accessibility constraints in Azure, including the following issues:\n\n{RUNTIME_APPENDED_RULES}\n\nTo make this application Azure-ready, provide step-by-step guidance on the following aspects when applicable:\n\n1. Verifying external resource accessibility from Azure environments and migrating dependencies\n2. Protocol and port requirements for Azure App Service (HTTP/HTTPS on ports 80/443 only)\n3. Alternative hosting options (containers, VMs) for non-HTTP protocols or custom ports\n4. Include configuration examples for VNet integration, Hybrid Connections, and protocol migration strategies where applicable."
+    },
+    {
+      "solutionId": "identity-management-prompt",
+      "name": "Identity and Authentication Management Modernization",
+      "type": "Chat",
+      "effort": "HIGH",
+      "tooltip": "Identity management and authentication patterns need to be modernized for cloud.",
+      "prompt": "The analysis shows the application has legacy authentication patterns that lack modern security features, including the following issues:\n\n{RUNTIME_APPENDED_RULES}\n\nTo make this application Azure-ready, provide step-by-step guidance on the following aspects when applicable:\n\n1. Azure Active Directory (Microsoft Entra ID) implementation for enterprise and consumer scenarios\n2. OAuth 2.0/OpenID Connect protocols with Microsoft.Identity.Web\n3. Managed identities and multi-factor authentication configuration\n4. Include code examples for Azure AD integration and security feature enablement where applicable."
+    },
+    {
+      "solutionId": "performance-optimization-prompt",
+      "name": "Performance Optimization for Cloud",
+      "type": "Chat",
+      "effort": "MEDIUM",
+      "tooltip": "Performance patterns need to be optimized for cloud deployment.",
+      "prompt": "The analysis shows the application has performance patterns that increase costs and reduce scalability in cloud, including the following issues:\n\n{RUNTIME_APPENDED_RULES}\n\nTo make this application Azure-ready, provide step-by-step guidance on the following aspects when applicable:\n\n1. Async/await patterns for I/O-bound operations\n2. Distributed caching with Azure Cache for Redis\n3. Content delivery and compression strategies\n4. Include code examples for async programming, Redis caching, and Application Insights monitoring where applicable."
+    },
+    {
+      "solutionId": "messaging-service-prompt",
+      "name": "Messaging Service Migration",
+      "type": "Chat",
+      "effort": "MEDIUM",
+      "tooltip": "Message queue systems need to be migrated to Azure messaging services.",
+      "prompt": "The analysis shows the application has message queue dependencies that need migration to Azure managed services, including the following issues:\n\n{RUNTIME_APPENDED_RULES}\n\nTo make this application Azure-ready, provide step-by-step guidance on the following aspects when applicable:\n\n1. Azure messaging services selection based on workload requirements\n2. Migration patterns from on-premises queues to Azure Service Bus\n3. Reliability patterns including dead-letter queues and retry policies\n4. Include code examples for Azure Service Bus implementation and managed identity authentication where applicable."
+    },
+    {
+      "solutionId": "runtime-compatibility-prompt",
+      "name": "Runtime and Framework Compatibility",
+      "type": "Chat",
+      "effort": "MEDIUM",
+      "tooltip": "Runtime environment and framework compatibility need to be verified for cloud deployment.",
+      "prompt": "The analysis shows the application has runtime compatibility issues for Azure deployment, including the following issues:\n\n{RUNTIME_APPENDED_RULES}\n\nTo make this application Azure-ready, provide step-by-step guidance on the following aspects when applicable:\n\n1. .NET Framework upgrade paths and modern .NET migration strategies\n2. Cross-platform API alternatives for Windows-specific dependencies\n3. Containerization options for runtime flexibility\n4. Include .NET Upgrade Assistant usage and Azure DevTest environment testing steps where applicable."
+    },
+    {
+      "solutionId": "session-state-prompt",
+      "name": "Session State Management Modernization",
+      "type": "Chat",
+      "effort": "MEDIUM",
+      "tooltip": "Session state management needs to be modernized for cloud scalability.",
+      "prompt": "The analysis shows the application has session state patterns that prevent horizontal scaling, including the following issues:\n\n{RUNTIME_APPENDED_RULES}\n\nTo make this application Azure-ready, provide step-by-step guidance on the following aspects when applicable:\n\n1. Distributed session state providers for cloud scalability\n2. Stateless authentication alternatives using JWT tokens\n3. Configuration approaches for ASP.NET Framework and ASP.NET Core\n4. Include code examples for Azure Cache for Redis and managed identity integration where applicable."
+    },
+    {
+      "solutionId": "data-protection-prompt",
+      "name": "Data Protection and Encryption Modernization",
+      "type": "Chat",
+      "effort": "MEDIUM",
+      "tooltip": "Data protection and encryption mechanisms need to be modernized for cloud deployment.",
+      "prompt": "The analysis shows the application has data protection mechanisms that fail across load-balanced instances, including the following issues:\n\n{RUNTIME_APPENDED_RULES}\n\nTo make this application Azure-ready, provide step-by-step guidance on the following aspects when applicable:\n\n1. ASP.NET Core Data Protection API for key management\n2. Azure Key Vault integration for secure key storage\n3. Key persistence strategies for multi-instance deployments\n4. Include code examples for Data Protection configuration and MachineKey migration where applicable."
+    },
+    {
+      "solutionId": "real-time-communication-prompt",
+      "name": "Real-Time Communication Modernization",
+      "type": "Chat",
+      "effort": "MEDIUM",
+      "tooltip": "Real-time communication patterns need to be reviewed for cloud scalability.",
+      "prompt": "The analysis shows the application has real-time communication patterns that break when scaling out, including the following issues:\n\n{RUNTIME_APPENDED_RULES}\n\nTo make this application Azure-ready, provide step-by-step guidance on the following aspects when applicable:\n\n1. Azure SignalR Service for managed real-time communication backplane\n2. Azure Web PubSub for custom WebSocket implementations\n3. Configuration and deployment patterns for multi-instance scenarios\n4. Include code examples for Azure SignalR integration and managed identity authentication where applicable."
+    },
+    {
+      "solutionId": "cryptographic-security-prompt",
+      "name": "Cryptographic Algorithm Security Modernization",
+      "type": "Chat",
+      "effort": "LOW",
+      "tooltip": "Weak cryptographic algorithms need to be replaced with secure alternatives.",
+      "prompt": "The analysis shows the application has weak cryptographic algorithms that are prohibited by security standards, including the following issues:\n\n{RUNTIME_APPENDED_RULES}\n\nTo make this application Azure-ready, provide step-by-step guidance on the following aspects when applicable:\n\n1. Secure hash algorithm replacements for MD5 and SHA1\n2. Modern password hashing techniques with proper salting\n3. Legacy data migration strategies for stored hashes\n4. Include code examples for SHA256, HMACSHA256, and password hashing libraries where applicable."
+    }
+  ],
+  "rules": [
+    {
+      "ruleId": "Database.0002",
+      "domain": "cloud-readiness",
+      "category": "database-migration",
+      "solution": "managed-identity-azure-sdk-public-cloud/mi-azuresql-azure-sdk-public-cloud"
+    },
+    {
+      "ruleId": "Database.0101",
+      "domain": "cloud-readiness",
+      "category": "storage-migration",
+      "solution": "s3-to-azure-blob-storage"
+    },
+    {
+      "ruleId": "Database.0102",
+      "domain": "cloud-readiness",
+      "category": "database-migration",
+      "solution": "oracle-to-postgresql"
+    },
+    {
+      "ruleId": "Database.0103",
+      "domain": "cloud-readiness",
+      "category": "database-migration",
+      "solution": "db2-to-postgresql"
+    },
+    {
+      "ruleId": "Database.0104",
+      "domain": "cloud-readiness",
+      "category": "storage-migration",
+      "solution": "minio-to-azure-blob-storage"
+    },
+    {
+      "ruleId": "Database.0003",
+      "domain": "cloud-readiness",
+      "category": "database-migration",
+      "solution": "sqlclient-system-to-microsoft"
+    },
+    {
+      "ruleId": "Database.0106",
+      "domain": "cloud-readiness",
+      "category": "storage-migration",
+      "solution": "google-cloud-storage-to-azure-blob-storage"
+    },
+    {
+      "ruleId": "Connection.0001",
+      "domain": "cloud-readiness",
+      "category": "local-credential",
+      "solution": "plaintext-credential-to-azure-keyvault"
+    },
+    {
+      "ruleId": "Local.0002",
+      "domain": "cloud-readiness",
+      "category": "file-system-management",
+      "solution": "local-file-to-azure"
+    },
+    {
+      "ruleId": "Local.0004",
+      "domain": "cloud-readiness",
+      "category": "logging",
+      "solution": "local-file-log-to-opentelemetry"
+    },
+    {
+      "ruleId": "Queue.0001",
+      "domain": "cloud-readiness",
+      "category": "messaging-service-migration",
+      "solution": "rabbitmq-to-azure-servicebus"
+    },
+    {
+      "ruleId": "Queue.0003",
+      "domain": "cloud-readiness",
+      "category": "messaging-service-migration",
+      "solution": "msmq-to-azure-servicebus"
+    },
+    {
+      "ruleId": "Queue.0101",
+      "domain": "cloud-readiness",
+      "category": "messaging-service-migration",
+      "solution": "local-kafka-to-azure"
+    },
+    {
+      "ruleId": "Queue.0102",
+      "domain": "cloud-readiness",
+      "category": "messaging-service-migration",
+      "solution": "amazon-sqs-to-azure-servicebus"
+    },
+    {
+      "ruleId": "Scale.0001",
+      "domain": "cloud-readiness",
+      "category": "file-system-management",
+      "solution": "local-file-to-azure"
+    },
+    {
+      "ruleId": "Identity.0002",
+      "domain": "cloud-readiness",
+      "category": "authentication",
+      "solution": "windows-ad-to-azure-ad"
+    },
+    {
+      "ruleId": "Security.0102",
+      "domain": "cloud-readiness",
+      "category": "configuration-management",
+      "solution": "aws-secrets-manager-to-azure-key-vault"
+    },
+    {
+      "ruleId": "Security.0002",
+      "domain": "cloud-readiness",
+      "category": "local-credential",
+      "solution": "plaintext-credential-to-azure-keyvault"
+    },
+    {
+      "ruleId": "Security.0003",
+      "domain": "cloud-readiness",
+      "category": "local-credential",
+      "solution": "plaintext-credential-to-azure-keyvault"
+    },
+    {
+      "ruleId": "Security.0004",
+      "domain": "cloud-readiness",
+      "category": "local-credential",
+      "solution": "plaintext-credential-to-azure-keyvault"
+    },
+    {
+      "ruleId": "SMTP.0001",
+      "domain": "cloud-readiness",
+      "category": "smtp-migration",
+      "solution": "smtp-to-acs-email"
+    },
+    {
+      "ruleId": "Local.0014",
+      "domain": "cloud-readiness",
+      "category": "logging",
+      "solution": "windows-eventlog-to-opentelemetry"
+    },
+    {
+      "ruleId": "Logging.0102",
+      "domain": "cloud-readiness",
+      "category": "logging",
+      "solution": "serilog-to-opentelemetry"
+    },
+    {
+      "ruleId": "Logging.0103",
+      "domain": "cloud-readiness",
+      "category": "logging",
+      "solution": "log4net-to-opentelemetry"
+    },
+    {
+      "ruleId": "Security.0103",
+      "domain": "cloud-readiness",
+      "category": "certificate-management",
+      "solution": "certificate-to-azure-key-vault"
+    },
+    {
+      "ruleId": "Dockerfile.0101",
+      "domain": "cloud-readiness",
+      "category": "docker-containerization",
+      "solution": "create-dockerfile"
+    },
+    {
+      "ruleId": "Cache.0001",
+      "domain": "cloud-readiness",
+      "category": "local-cache-migration",
+      "solution": "local-cache-to-azure-redis-cache"
+    },
+    {
+      "ruleId": "COM.0001",
+      "domain": "cloud-readiness",
+      "category": "com-interop",
+      "solution": "com-interop-prompt"
+    },
+    {
+      "ruleId": "Connection.0002",
+      "domain": "cloud-readiness",
+      "category": "connection-string-security",
+      "solution": "connection-string-prompt"
+    },
+    {
+      "ruleId": "Database.0001",
+      "domain": "cloud-readiness",
+      "category": "database-access-modernization",
+      "solution": "database-migration-prompt"
+    },
+    {
+      "ruleId": "CrossCloud.0001",
+      "domain": "cloud-readiness",
+      "category": "cross-cloud-dependencies",
+      "solution": "cross-cloud-dependencies-prompt"
+    },
+    {
+      "ruleId": "HTTP.0001",
+      "domain": "cloud-readiness",
+      "category": "http-communication",
+      "solution": "http-communication-prompt"
+    },
+    {
+      "ruleId": "HTTP.0002",
+      "domain": "cloud-readiness",
+      "category": "http-communication",
+      "solution": "http-communication-prompt"
+    },
+    {
+      "ruleId": "Identity.0001",
+      "domain": "cloud-readiness",
+      "category": "identity-authentication",
+      "solution": "identity-management-prompt"
+    },
+    {
+      "ruleId": "IIS.0001",
+      "domain": "cloud-readiness",
+      "category": "iis-modules-extensions",
+      "solution": "iis-modules-extensions-prompt"
+    },
+    {
+      "ruleId": "IIS.0002",
+      "domain": "cloud-readiness",
+      "category": "iis-modules-extensions",
+      "solution": "iis-modules-extensions-prompt"
+    },
+    {
+      "ruleId": "IIS.0003",
+      "domain": "cloud-readiness",
+      "category": "iis-config-management",
+      "solution": "iis-config-management-prompt"
+    },
+    {
+      "ruleId": "IIS.0004",
+      "domain": "cloud-readiness",
+      "category": "iis-network-protocol",
+      "solution": "iis-network-protocol-prompt"
+    },
+    {
+      "ruleId": "IIS.0005",
+      "domain": "cloud-readiness",
+      "category": "iis-network-protocol",
+      "solution": "iis-network-protocol-prompt"
+    },
+    {
+      "ruleId": "IIS.0006",
+      "domain": "cloud-readiness",
+      "category": "iis-network-protocol",
+      "solution": "iis-network-protocol-prompt"
+    },
+    {
+      "ruleId": "IIS.0007",
+      "domain": "cloud-readiness",
+      "category": "iis-app-pool",
+      "solution": "iis-app-pool-prompt"
+    },
+    {
+      "ruleId": "IIS.0008",
+      "domain": "cloud-readiness",
+      "category": "iis-storage-filesystem",
+      "solution": "iis-storage-filesystem-prompt"
+    },
+    {
+      "ruleId": "IIS.0009",
+      "domain": "cloud-readiness",
+      "category": "iis-storage-filesystem",
+      "solution": "iis-storage-filesystem-prompt"
+    },
+    {
+      "ruleId": "IIS.0010",
+      "domain": "cloud-readiness",
+      "category": "iis-config-management",
+      "solution": "iis-config-management-prompt"
+    },
+    {
+      "ruleId": "IIS.0011",
+      "domain": "cloud-readiness",
+      "category": "iis-modules-extensions",
+      "solution": "iis-modules-extensions-prompt"
+    },
+    {
+      "ruleId": "IIS.0012",
+      "domain": "cloud-readiness",
+      "category": "iis-app-pool",
+      "solution": "iis-app-pool-prompt"
+    },
+    {
+      "ruleId": "IIS.0013",
+      "domain": "cloud-readiness",
+      "category": "iis-modules-extensions",
+      "solution": "iis-modules-extensions-prompt"
+    },
+    {
+      "ruleId": "IIS.0014",
+      "domain": "cloud-readiness",
+      "category": "iis-runtime-framework",
+      "solution": "iis-runtime-framework-prompt"
+    },
+    {
+      "ruleId": "IIS.0015",
+      "domain": "cloud-readiness",
+      "category": "iis-runtime-framework",
+      "solution": "iis-runtime-framework-prompt"
+    },
+    {
+      "ruleId": "IIS.0016",
+      "domain": "cloud-readiness",
+      "category": "iis-config-error",
+      "solution": "iis-config-error-prompt"
+    },
+    {
+      "ruleId": "Local.0001",
+      "domain": "cloud-readiness",
+      "category": "local-system-dependencies",
+      "solution": "local-system-dependencies-prompt"
+    },
+    {
+      "ruleId": "Local.0003",
+      "domain": "cloud-readiness",
+      "category": "file-system-management",
+      "solution": "file-system-management-prompt"
+    },
+    {
+      "ruleId": "Local.0005",
+      "domain": "cloud-readiness",
+      "category": "configuration-management",
+      "solution": "configuration-management-prompt"
+    },
+    {
+      "ruleId": "Local.0006",
+      "domain": "cloud-readiness",
+      "category": "configuration-management",
+      "solution": "configuration-management-prompt"
+    },
+    {
+      "ruleId": "Local.0007",
+      "domain": "cloud-readiness",
+      "category": "local-system-dependencies",
+      "solution": "local-system-dependencies-prompt"
+    },
+    {
+      "ruleId": "Local.0008",
+      "domain": "cloud-readiness",
+      "category": "local-system-dependencies",
+      "solution": "local-system-dependencies-prompt"
+    },
+    {
+      "ruleId": "Local.0009",
+      "domain": "cloud-readiness",
+      "category": "local-system-dependencies",
+      "solution": "local-system-dependencies-prompt"
+    },
+    {
+      "ruleId": "Local.0010",
+      "domain": "cloud-readiness",
+      "category": "local-system-dependencies",
+      "solution": "local-system-dependencies-prompt"
+    },
+    {
+      "ruleId": "Local.0011",
+      "domain": "cloud-readiness",
+      "category": "local-system-dependencies",
+      "solution": "local-system-dependencies-prompt"
+    },
+    {
+      "ruleId": "Local.0012",
+      "domain": "cloud-readiness",
+      "category": "local-system-dependencies",
+      "solution": "local-system-dependencies-prompt"
+    },
+    {
+      "ruleId": "Local.0013",
+      "domain": "cloud-readiness",
+      "category": "scheduling-jobs",
+      "solution": "scheduling-jobs-prompt"
+    },
+    {
+      "ruleId": "Local.0015",
+      "domain": "cloud-readiness",
+      "category": "logging",
+      "solution": "logging-prompt"
+    },
+    {
+      "ruleId": "Local.0016",
+      "domain": "cloud-readiness",
+      "category": "third-party-dependencies",
+      "solution": "third-party-dependencies-prompt"
+    },
+    {
+      "ruleId": "Local.0018",
+      "domain": "cloud-readiness",
+      "category": "assembly-deployment",
+      "solution": "assembly-deployment-prompt"
+    },
+    {
+      "ruleId": "Local.0019",
+      "domain": "cloud-readiness",
+      "category": "authentication",
+      "solution": "authentication-prompt"
+    },
+    {
+      "ruleId": "Local.0020",
+      "domain": "cloud-readiness",
+      "category": "inter-process-communication",
+      "solution": "inter-process-communication-prompt"
+    },
+    {
+      "ruleId": "Local.0021",
+      "domain": "cloud-readiness",
+      "category": "dynamic-code-loading",
+      "solution": "dynamic-code-loading-prompt"
+    },
+    {
+      "ruleId": "Perf.0001",
+      "domain": "cloud-readiness",
+      "category": "performance-optimization",
+      "solution": "performance-optimization-prompt"
+    },
+    {
+      "ruleId": "Queue.0002",
+      "domain": "cloud-readiness",
+      "category": "messaging-service-migration",
+      "solution": "messaging-service-prompt"
+    },
+    {
+      "ruleId": "Runtime.0001",
+      "domain": "cloud-readiness",
+      "category": "runtime-compatibility",
+      "solution": "runtime-compatibility-prompt"
+    },
+    {
+      "ruleId": "Runtime.0002",
+      "domain": "cloud-readiness",
+      "category": "runtime-compatibility",
+      "solution": "runtime-compatibility-prompt"
+    },
+    {
+      "ruleId": "Runtime.0003",
+      "domain": "cloud-readiness",
+      "category": "runtime-compatibility",
+      "solution": "runtime-compatibility-prompt"
+    },
+    {
+      "ruleId": "Scale.0002",
+      "domain": "cloud-readiness",
+      "category": "session-state-management",
+      "solution": "session-state-prompt"
+    },
+    {
+      "ruleId": "Scale.0003",
+      "domain": "cloud-readiness",
+      "category": "data-protection",
+      "solution": "data-protection-prompt"
+    },
+    {
+      "ruleId": "Scale.0004",
+      "domain": "cloud-readiness",
+      "category": "real-time-communication",
+      "solution": "real-time-communication-prompt"
+    },
+    {
+      "ruleId": "Security.0001",
+      "domain": "cloud-readiness",
+      "category": "cryptographic-security",
+      "solution": "cryptographic-security-prompt"
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+[$RootKey$]
+
+[$RootKey$\Debugger]
+"msvsmon-root"="$BaseInstallDir$\Common7\IDE\Remote Debugger"
+

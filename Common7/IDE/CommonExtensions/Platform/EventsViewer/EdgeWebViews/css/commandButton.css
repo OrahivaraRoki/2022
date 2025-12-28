@@ -1,0 +1,98 @@
+/* Figma for command button
+   https://www.figma.com/design/QpHlZj3bX7yVSCpuO4yC0e/Fluent-Visual-Studio-UI-Kit--Dev18-?node-id=11163-94064&t=IRZsLMqKoUgmvdtd-0
+*/
+.commandButton {
+    display: flex;
+    align-items: center;
+    padding: var(--PrimitiveXXS, 2px) var(--PrimitiveXS, 4px) var(--PrimitiveXXS, 2px) var(--PrimitiveXXS, 2px);
+    gap: var(--PrimitiveXXS, 2px);
+    min-width: var(--ControlMinWidth, 24px);
+    min-height: var(--ControlMinHeight, 24px);
+    width: fit-content;
+    max-width: 100%;    /* don't overflow the container since we want the text to be ellipsed */
+    overflow: hidden;
+
+    border-radius: var(--M, 4px);
+    border: var(--Thin, 1px) solid transparent;
+    background: transparent;
+}
+
+    .commandButton > .icon {
+        width: 0px;
+        height: 0px;
+        align-items: center;
+        display: inline-block;
+    }
+
+    .commandButton.hasIcon > .icon {
+        width: var(--IconS, 16px);
+        height: var(--IconS, 16px);
+        flex-shrink: 0;
+    }
+
+    .commandButton > .icon > svg {
+        width: 100%;
+        height: 100%;
+    }
+
+    .commandButton > span {
+        flex: auto;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+        overflow: hidden;
+        color: var(--plugin-color, fuchsia);
+    }
+
+    .commandButton.invokable {
+        cursor: pointer;
+    }
+
+    .commandButton.invokable:hover, button.commandButton.invokable:hover {
+        padding: var(--PrimitiveXXS, 2px) var(--PrimitiveXS, 4px) var(--PrimitiveXXS, 2px) var(--PrimitiveXXS, 2px);
+        gap: var(--PrimitiveXXS, 2px);
+        border: var(--Thin, 1px) solid transparent;
+        background: var(--Fluent-Shell-Fill-Subtle-Secondary, rgba(0, 0, 0, 0.06));
+    }
+
+    .commandButton.invokable:active, button.commandButton.invokable:active {
+        padding: var(--PrimitiveXXS, 2px) var(--PrimitiveXS, 4px) var(--PrimitiveXXS, 2px) var(--PrimitiveXXS, 2px);
+        gap: var(--PrimitiveXXS, 2px);
+        color: var(--Fluent-Shell-Fill-Text-Secondary, rgba(0, 0, 0, 0.62));
+        border: var(--Thin, 1px) solid transparent;
+        background: var(--Fluent-Shell-Fill-Subtle-Tertiary, rgba(0, 0, 0, 0.04));
+    }
+
+    .commandButton.invokable:focus, button.commandButton.invokable:focus {
+        padding: var(--PrimitiveXXS, 2px) var(--PrimitiveXS, 4px) var(--PrimitiveXXS, 2px) var(--PrimitiveXXS, 2px);
+        gap: var(--PrimitiveXXS, 2px);
+        color: var(--Fluent-Shell-Fill-Text-Secondary, rgba(0, 0, 0, 0.62));
+        border: var(--Thin, 1px) solid transparent;
+    }
+
+    .commandButton:disabled > span {
+        color: var(--Fluent-Shell-Fill-Text-Disabled, rgba(0, 0, 0, 0.36));
+    }
+
+    .commandButton.hasIcon:disabled > .icon {
+        opacity: 0.25;
+    }
+
+    .commandButton.invokable:disabled, button.commandButton.invokable:disabled {
+        border-color: transparent;
+        background-color: transparent;
+        cursor: default;
+    }
+
+    .commandButton.toggled,
+    .commandButton.invokable.toggled:hover,
+    .commandButton.invokable.toggled:active,
+    .commandButton.invokable.toggled:focus,
+    button.commandButton.invokable.toggled:hover,
+    button.commandButton.invokable.toggled:active,
+    button.commandButton.invokable.toggled:focus {
+        border-color: var(--Fluent-Shell-Fill-Accent-Default, #5649B0);
+    }
+
+    .commandButton:focus-visible {
+        border-radius: var(--L, 6px);
+    }

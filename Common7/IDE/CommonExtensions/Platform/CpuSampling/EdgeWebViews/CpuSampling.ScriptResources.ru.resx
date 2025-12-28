@@ -1,0 +1,956 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="CpuUsageTreeGrid_SelfSamplesHeader" xml:space="preserve">
+    <value>Собственное время ЦП [единицы, %]</value>
+  </data>
+  <data name="CpuUsageTreeGrid_SelfSamplesHeaderTooltip" xml:space="preserve">
+    <value>Время ЦП, затраченное на выполнение кода в этой функции, за исключением времени в функциях, вызываемых этой функцией</value>
+  </data>
+  <data name="CpuUsageTreeGrid_FunctionNameHeader" xml:space="preserve">
+    <value>Имя функции</value>
+  </data>
+  <data name="CpuUsageTreeGrid_FunctionNameTooltip" xml:space="preserve">
+    <value>Имя функции</value>
+  </data>
+  <data name="CpuUsageTreeGrid_TotalSamplesHeader" xml:space="preserve">
+    <value>Общее время ЦП [единицы, %]</value>
+  </data>
+  <data name="CpuUsageTreeGrid_TotalSamplesHeaderTooltip" xml:space="preserve">
+    <value>Время ЦП или число выборок, затраченное на выполнение кода в этой функции и в функциях, вызываемых этой функцией</value>
+  </data>
+  <data name="CpuUsageTreeGrid_ContextMenu_ViewSource" xml:space="preserve">
+    <value>Просмотреть исходный код</value>
+  </data>
+  <data name="Label_Filter" xml:space="preserve">
+    <value>Фильтр:</value>
+  </data>
+  <data name="Label_ThreadsSelection" xml:space="preserve">
+    <value>Поток:</value>
+  </data>
+  <data name="Message_SearchNoMatches" xml:space="preserve">
+    <value>Не удалось найти совпадения.</value>
+  </data>
+  <data name="Message_SearchStartFromTop" xml:space="preserve">
+    <value>Достигнут конец документа. Вы хотите перезапустить поиск с начала?</value>
+  </data>
+  <data name="ThreadsSelection_All" xml:space="preserve">
+    <value>[Выберите]</value>
+  </data>
+  <data name="ThreadsSelection" xml:space="preserve">
+    <value>{0} #{1}: {2}</value>
+    <comment>Startup Thread #6321 : 10.3%</comment>
+  </data>
+  <data name="CategorySelection" xml:space="preserve">
+    <value>{0} : {1}</value>
+    <comment>UI : 10.3%</comment>
+  </data>
+  <data name="ThreadsSelection_Role" xml:space="preserve">
+    <value>Поток № {0}: {1} ({2})</value>
+    <comment>Thread #6321 : 10.3% (UI thread)</comment>
+  </data>
+  <data name="ThreadsSelection_LessThan" xml:space="preserve">
+    <value>{0} #{1}: &lt; {2}</value>
+    <comment>Startup Thread #6321 : &lt; 0.1%</comment>
+  </data>
+  <data name="ThreadsSelection_LessThan_Role" xml:space="preserve">
+    <value>Поток № {0}: &lt; {1} ({2})</value>
+    <comment>Thread #6321 : &lt; 0.1% (UI thread)</comment>
+  </data>
+  <data name="ThreadsSelection_Thread" xml:space="preserve">
+    <value>{0} #{1}</value>
+    <comment>UI thread #6321</comment>
+  </data>
+  <data name="CategoriesSelection_Category" xml:space="preserve">
+    <value>Категория {0}</value>
+    <comment>Category UI</comment>
+  </data>
+  <data name="CPUViewFilterView" xml:space="preserve">
+    <value>Потоки</value>
+  </data>
+  <data name="CPUViewCategoryView" xml:space="preserve">
+    <value>Категории</value>
+  </data>
+  <data name="CPUViewSelectAll" xml:space="preserve">
+    <value>(Выбрать все)</value>
+  </data>
+  <data name="CPUViewSelectAllAriaText" xml:space="preserve">
+    <value>Установить все флажки</value>
+  </data>
+  <data name="CPUViewThreadListboxLabel" xml:space="preserve">
+    <value>Потоки:</value>
+  </data>
+  <data name="CPUViewThreadListboxTooltip" xml:space="preserve">
+    <value>Потоки</value>
+  </data>
+  <data name="Button_OpenDetails" xml:space="preserve">
+    <value>Открыть сведения…</value>
+  </data>
+  <data name="Button_RefreshView" xml:space="preserve">
+    <value>Обновить представление</value>
+  </data>
+  <data name="Button_Cancel" xml:space="preserve">
+    <value>Отмена</value>
+  </data>
+  <data name="Button_CPUProfiling" xml:space="preserve">
+    <value>Начать запись</value>
+    <comment>Text label to indicate the button is to start CPU profile recording</comment>
+  </data>
+  <data name="ButtonTooltip_CPUProfilingToggled" xml:space="preserve">
+    <value>Выберите, чтобы остановить профилирование ЦП</value>
+  </data>
+  <data name="ButtonTooltip_CPUProfilingNotToggled" xml:space="preserve">
+    <value>Выберите, чтобы начать профилирование ЦП</value>
+  </data>
+  <data name="ButtonAriaLabel_CPUProfiling" xml:space="preserve">
+    <value>Выберите, чтобы начать профилирование ЦП</value>
+  </data>
+  <data name="SampleCountLabel" xml:space="preserve">
+    <value>Количество выборок: {0}</value>
+  </data>
+  <data name="UIThreadRole" xml:space="preserve">
+    <value>Поток пользовательского интерфейса</value>
+  </data>
+  <data name="StartupThreadRole" xml:space="preserve">
+    <value>Поток запуска</value>
+  </data>
+  <data name="ThreadName_IncomingRequestThread" xml:space="preserve">
+    <value>Поток входящего запроса</value>
+  </data>
+  <data name="ThreadName_.NETFinalizerThread" xml:space="preserve">
+    <value>Поток метода завершения .NET</value>
+  </data>
+  <data name=".NETBackgroundGCThread" xml:space="preserve">
+    <value>Фоновый поток сборки мусора .NET</value>
+  </data>
+  <data name="ThreadName_.NETThreadPool" xml:space="preserve">
+    <value>Пул потоков .NET</value>
+  </data>
+  <data name="ThreadName_.NETThreadPoolWorker" xml:space="preserve">
+    <value>Рабочая роль пула потоков .NET</value>
+  </data>
+  <data name="ThreadName_.NETIOThreadPoolWorker" xml:space="preserve">
+    <value>Рабочая роль пула потоков ввода-вывода .NET</value>
+  </data>
+  <data name="SamplePercentOfProcessLabel" xml:space="preserve">
+    <value>Доля процессов в выборке, %: {0}</value>
+  </data>
+  <data name="Button_CPUViewCancel" xml:space="preserve">
+    <value>Отмена</value>
+  </data>
+  <data name="Button_CPUViewApply" xml:space="preserve">
+    <value>Применить</value>
+  </data>
+  <data name="CPUViewShowJustMyCodeLabel" xml:space="preserve">
+    <value>Показать только мой код</value>
+    <comment>Shows only user code to filter CPU Tool</comment>
+  </data>
+  <data name="CPUViewShowNativeCodeLabel" xml:space="preserve">
+    <value>Показать машинный код</value>
+  </data>
+  <data name="CpuUsageTreeGrid_TotalSamplesPercentHeader" xml:space="preserve">
+    <value>Общая активность ЦП (%)</value>
+  </data>
+  <data name="ExternalCallLabel" xml:space="preserve">
+    <value>[Внешний вызов]</value>
+  </data>
+  <data name="SystemCallLabel" xml:space="preserve">
+    <value>[Системный вызов]</value>
+  </data>
+  <data name="ExternalCodeLabel" xml:space="preserve">
+    <value>[Внешний код]</value>
+  </data>
+  <data name="SystemCodeLabel" xml:space="preserve">
+    <value>[Системный код]</value>
+  </data>
+  <data name="AsyncMethodLabel" xml:space="preserve">
+    <value>[Асинхронный]</value>
+  </data>
+  <data name="UnwalkableStackLabel" xml:space="preserve">
+    <value>[Невозможно выполнить обход стека]</value>
+  </data>
+  <data name="UnwalkableStackTooltip" xml:space="preserve">
+    <value>Невозможно определить расположение этих вызовов, так как во время сбора этих стеков не удалось завершить обход стека.</value>
+  </data>
+  <data name="OtherLabel" xml:space="preserve">
+    <value>[Другой]</value>
+  </data>
+  <data name="NativeCodeLabel" xml:space="preserve">
+    <value>[Собственный]</value>
+  </data>
+  <data name="SingleLevelExternalCodePrefix" xml:space="preserve">
+    <value>[Внешний: {0}]</value>
+    <comment>"[External: X]" The X is replaced during application with the function name in user program. Example: [External: MyFunc]</comment>
+  </data>
+  <data name="SingleLevelSystemCodePrefix" xml:space="preserve">
+    <value>[Системный: {0}]</value>
+    <comment>See comment for SingleLevelExternalCodePrefix entry.</comment>
+  </data>
+  <data name="CpuUsageTreeGrid_ModuleHeader" xml:space="preserve">
+    <value>Модуль</value>
+  </data>
+  <data name="CpuUsageTreeGrid_ModuleTooltip" xml:space="preserve">
+    <value>Модули, в которых имел место кадр стека</value>
+  </data>
+  <data name="MultipleModuleLabel" xml:space="preserve">
+    <value>Несколько модулей</value>
+  </data>
+  <data name="PreparingThreadsProgressTaskName" xml:space="preserve">
+    <value>Подготовка потоков...</value>
+  </data>
+  <data name="PreparingCpuUsageDataProgressTaskName" xml:space="preserve">
+    <value>Подготовка данных.</value>
+  </data>
+  <data name="ErrMsg_InvalidRegularExpression" xml:space="preserve">
+    <value>Предоставленное для поиска регулярное выражение является недопустимым.</value>
+  </data>
+  <data name="CpuUsageTreeGrid_SampleTimeTooltip" xml:space="preserve">
+    <value>{0} мс времени ЦП (выборок: {1} со скоростью {2} выборок/с)</value>
+  </data>
+  <data name="CpuUsageTreeGrid_SampleCountTooltip" xml:space="preserve">
+    <value>Всего выборок: {0}, выборок в секунду: {2}</value>
+  </data>
+  <data name="CollectionTimeSelectionUserPrompt" xml:space="preserve">
+    <value>Чтобы увидеть разбивку использования ЦП, выберите диапазон времени на приведенных выше диаграммах</value>
+  </data>
+  <data name="Overlay_NotSupported" xml:space="preserve">
+    <value>Профилирование ЦП при отладке недоступно в этой версии Windows.&lt;br&gt;Чтобы увидеть данные о загрузке ЦП, запустите средство "Загрузка ЦП" без отладчика ("Отладка" -&gt; "Профилировщик производительности...").</value>
+    <comment>Note the content between the '()' is an actual command and should translate the same way as the command in the menu</comment>
+  </data>
+  <data name="Overlay_UnableShowData" xml:space="preserve">
+    <value>Не удалось отобразить данные</value>
+  </data>
+  <data name="Overlay_OperationIncomplete" xml:space="preserve">
+    <value>Выберите другой диапазон времени, чтобы просмотреть данные</value>
+  </data>
+  <data name="Overlay_ProfilingDisabled" xml:space="preserve">
+    <value>Профилирование ЦП отключено.</value>
+  </data>
+  <data name="Overlay_EnablePerformanceDebugger" xml:space="preserve">
+    <value>Включите профилирование ЦП, чтобы увидеть подразделение использования ЦП по функциям.</value>
+  </data>
+  <data name="CpuDetailsViewCannotEnableCpuProfiling" xml:space="preserve">
+    <value>Не удается включить профилирование ЦП. {0}.</value>
+    <comment>"Cannot enable CPU profiling. X" The X is replaced with error message explaining the reason why CPU profiling cannot be enabled.</comment>
+  </data>
+  <data name="DotNetNativeBuildTimeAndRuntimeModuleFormat" xml:space="preserve">
+    <value>{0} [Нативный двоичный код .NET: {1}]</value>
+  </data>
+  <data name="BreakAllRunning" xml:space="preserve">
+    <value>Идет прерывание...</value>
+  </data>
+  <data name="ProcessRowNameFormat" xml:space="preserve">
+    <value>{0} (ИП: {1})</value>
+    <comment>The first element element is the process name and the second is the PID, similar to "Notepad.exe (PID: 12134)"</comment>
+  </data>
+  <data name="ProcessRowTooltipFormat" xml:space="preserve">
+    <value>{0} имеет дочерних элементов: {1}</value>
+  </data>
+  <data name="CalledFromNFunctionsInUserCode" xml:space="preserve">
+    <value>Вызвано из следующего числа функций в пользовательском коде: {0}</value>
+  </data>
+  <data name="SelfSamplesAggregatedFromCallees" xml:space="preserve">
+    <value>Значение самостоятельных образцов агрегирует эксклюзивные образцы из внешних вызываемых объектов.</value>
+  </data>
+  <data name="CurrentViewDropDownLabel" xml:space="preserve">
+    <value>Текущее представление:</value>
+  </data>
+  <data name="CallTreeViewName" xml:space="preserve">
+    <value>Дерево вызовов</value>
+  </data>
+  <data name="CallerCalleeViewName" xml:space="preserve">
+    <value>Вызывающий/вызываемый</value>
+  </data>
+  <data name="ModulesViewName" xml:space="preserve">
+    <value>Модули</value>
+  </data>
+  <data name="CpuDetailsViewSelectionDebugRun_BreakAll" xml:space="preserve">
+    <value>Прервать все </value>
+    <comment>This text will be a clickable hyperlink concatenated with CpuDetailsViewSelectionDebugRun_Posthyperlink. Note the space after the word as the text is concatenated without adding additional spaces</comment>
+  </data>
+  <data name="CpuDetailsViewSelectionDebugRun_Posthyperlink" xml:space="preserve">
+    <value>или задать и достичь точку останова для просмотра данных о загрузке ЦП.</value>
+    <comment>See comment in CpuDetailsViewSelectionDebugRun_BreakAll</comment>
+  </data>
+  <data name="NoUserCodeMessage" xml:space="preserve">
+    <value>Пользовательский код не выполнялся в выбранном диапазоне времени</value>
+  </data>
+  <data name="NoCodeRunningMessage" xml:space="preserve">
+    <value>Код не выполнялся в выбранном диапазоне времени</value>
+  </data>
+  <data name="CallerCalleeViewFunctionBody" xml:space="preserve">
+    <value>Тело функции</value>
+  </data>
+  <data name="CallingFunctionsTitle" xml:space="preserve">
+    <value>Вызывающие функции</value>
+  </data>
+  <data name="CallingFunctionsAriaLabel" xml:space="preserve">
+    <value>Список функций, вызывающих текущую функцию. Перемещайтесь по списку с помощью клавиш со стрелками.</value>
+  </data>
+  <data name="CurrentFunctionTitle" xml:space="preserve">
+    <value>Текущая функция</value>
+  </data>
+  <data name="CurrentFunctionAriaLabel" xml:space="preserve">
+    <value>Текущая функция. Перемещайтесь по списку с помощью клавиш со стрелками.</value>
+  </data>
+  <data name="CalledFunctionsTitle" xml:space="preserve">
+    <value>Вызываемые функции</value>
+  </data>
+  <data name="CalledFunctionsAriaLabel" xml:space="preserve">
+    <value>Список функций, вызываемых текущей функцией. Перемещайтесь по списку с помощью клавиш со стрелками.</value>
+  </data>
+  <data name="CallerCalleeFunctionSampleTimeAriaLabel" xml:space="preserve">
+    <value>Время в функции {0} — {1} мс ({2})</value>
+    <comment>{0} is the function name, {1} is the time in milliseconds, {2} element is the time as a percentage</comment>
+  </data>
+  <data name="CallerCalleeFunctionSampleCountAriaLabel" xml:space="preserve">
+    <value>Число выборок в функции {0} — {1} ({2})</value>
+    <comment>{0} is the function name, {1} is the sample count, {2} element is the sample as a percentage</comment>
+  </data>
+  <data name="CallerCalleeFunctionBodySampleTimeAriaLabel" xml:space="preserve">
+    <value>Тело функции: {0} мс ({1})</value>
+    <comment>{0} is the time in milliseconds, {1} is the time as a percentage</comment>
+  </data>
+  <data name="CallerCalleeFunctionBodySampleCountAriaLabel" xml:space="preserve">
+    <value>Число для тела функции {0} — ({1})</value>
+    <comment>{0} is the sample count, {1} is the count as a percentage</comment>
+  </data>
+  <data name="CallerCalleeFunctionSampleTimeTooltip" xml:space="preserve">
+    <value>Время ЦП в функции {0} и дочерних функциях — {1} мс (всего выборок: {2}, выборок в секунду: {3})</value>
+    <comment>{0} is the function name, {1} is the time in milliseconds, {2} is number of samples, {3} is sample rate</comment>
+  </data>
+  <data name="CallerCalleeFunctionSampleCountTooltip" xml:space="preserve">
+    <value>Число выборок в функции {0} и дочерних функциях — {1} (выборок в секунду: {3})</value>
+    <comment>{0} is the function name, {1} is the sample count, {2} ignored, {3} is sample rate</comment>
+  </data>
+  <data name="CallerCalleeCurrentFunctionBodySampleTimeTooltip" xml:space="preserve">
+    <value>В функции {0} использовано {1} мс времени ЦП (выборок всего: {2}, выборок в секунду: {3}) при выполнении кода в теле функции</value>
+    <comment>{0} is the function name, {1} is the time in milliseconds, {2} is number of samples, {3} is sample rate</comment>
+  </data>
+  <data name="CallerCalleeCurrentFunctionBodySampleCountTooltip" xml:space="preserve">
+    <value>В функции {0} сделано выборок при выполнении кода в теле функции: {1} (выборок в секунду: {3})</value>
+    <comment>{0} is the function name, {1} is the sample count, {2} ignored, {3} is sample rate</comment>
+  </data>
+  <data name="UnknownModuleLabel" xml:space="preserve">
+    <value>[Внешний код]</value>
+  </data>
+  <data name="UnknownFunctionLabel" xml:space="preserve">
+    <value>Неизвестная функция</value>
+  </data>
+  <data name="CallerCalleeTopOfCallStackMessage" xml:space="preserve">
+    <value>Верх стека вызовов</value>
+  </data>
+  <data name="CallerCalleeBottomOfCallStackMessage" xml:space="preserve">
+    <value>Низ стека вызовов</value>
+  </data>
+  <data name="MetricsAndPercent" xml:space="preserve">
+    <value>{0} ({1})</value>
+    <comment>{0} is the unit accounted for (i.e. sample count or time in ms) and {1} is the percentage of total usage</comment>
+  </data>
+  <data name="CallerCalleeNoDataAvailableForSelection" xml:space="preserve">
+    <value>В выбранный период никакой код не выполнялся.</value>
+  </data>
+  <data name="CallTreeSearchControlAriaLabel" xml:space="preserve">
+    <value>Поиск по дереву вызовов ЦП</value>
+  </data>
+  <data name="CallTreeAriaLabel" xml:space="preserve">
+    <value>Дерево вызовов</value>
+  </data>
+  <data name="FlatFunctionsSearchControlAriaLabel" xml:space="preserve">
+    <value>Поиск по списку функций ЦП</value>
+  </data>
+  <data name="FlatFunctionsAriaLabel" xml:space="preserve">
+    <value>Загрузка ЦП по функциям</value>
+  </data>
+  <data name="ModulesAriaLabel" xml:space="preserve">
+    <value>Использование ЦП, сгруппированное по модулям</value>
+  </data>
+  <data name="ModulesSearchControlAriaLabel" xml:space="preserve">
+    <value>Поиск по списку модулей ЦП</value>
+  </data>
+  <data name="Modules_NameHeader" xml:space="preserve">
+    <value>Имя</value>
+  </data>
+  <data name="Modules_NameTooltip" xml:space="preserve">
+    <value>Имя модуля или функции</value>
+  </data>
+  <data name="ProcessNameFormat" xml:space="preserve">
+    <value>{0} (идентификатор процесса: {1})</value>
+    <comment>{0} will be the name of the process and {1} will be the ID of the process</comment>
+  </data>
+  <data name="ProcessIdFormat" xml:space="preserve">
+    <value>PID: {0}</value>
+    <comment>{0} will be the ID of the process</comment>
+  </data>
+  <data name="BlockedTimeSummary_AriaLabel" xml:space="preserve">
+    <value>Время блокировки по потокам</value>
+  </data>
+  <data name="BlockedTimeSummary_NameHeader" xml:space="preserve">
+    <value>Имя</value>
+  </data>
+  <data name="BlockedTimeSummary_DurationHeader" xml:space="preserve">
+    <value>Длительность (мс)</value>
+  </data>
+  <data name="BlockedTimeBlockedStack_Header" xml:space="preserve">
+    <value>Заблокированный стек</value>
+  </data>
+  <data name="BlockedTimeReadyStack_Header" xml:space="preserve">
+    <value>Готовый стек</value>
+  </data>
+  <data name="BlockedTimeSummary_MaxHeader" xml:space="preserve">
+    <value>Максимум (мс)</value>
+  </data>
+  <data name="SearchIconAriaLabel" xml:space="preserve">
+    <value>Выполнить поиск</value>
+  </data>
+  <data name="ContextMenu_Copy" xml:space="preserve">
+    <value>Копировать</value>
+  </data>
+  <data name="ContextMenu_ExpandHotPath" xml:space="preserve">
+    <value>Развернуть критический путь</value>
+  </data>
+  <data name="CallTree_ExpandHotPathAriaLabel" xml:space="preserve">
+    <value>Развернуть критический путь</value>
+  </data>
+  <data name="CallTree_ShowHotPathAriaLabel" xml:space="preserve">
+    <value>Показывать критический путь.</value>
+  </data>
+  <data name="CallTree_ExpandHotPathButtonText" xml:space="preserve">
+    <value>Развернуть критический путь</value>
+  </data>
+  <data name="CallTree_ShowPathButtonText" xml:space="preserve">
+    <value>Показывать критический путь.</value>
+  </data>
+  <data name="ContextMenu_ShowInCallerCallee" xml:space="preserve">
+    <value>Просмотреть в меню "Вызывающий/вызываемый"</value>
+  </data>
+  <data name="ContextMenu_ShowInCallTree" xml:space="preserve">
+    <value>Просмотреть в дереве вызовов</value>
+  </data>
+  <data name="ContextMenu_ShowInModulesView" xml:space="preserve">
+    <value>Просмотреть в модулях</value>
+  </data>
+  <data name="AdditionalOutputInfo" xml:space="preserve">
+    <value>Окно вывода (Вид &gt; Вывод &gt; Диагностический центр) может содержать дополнительные сведения.</value>
+    <comment>(View &gt; Output &gt; Diagnostics Hub) corresponds to the menus the user needs to navigate through to see the output</comment>
+  </data>
+  <data name="Overlay_CollectingData" xml:space="preserve">
+    <value>Сбор данных ЦП...</value>
+  </data>
+  <data name="Overlay_CollectionPaused" xml:space="preserve">
+    <value>Профилирование ЦП приостановлено.</value>
+  </data>
+  <data name="Overlay_EnableProfiling" xml:space="preserve">
+    <value>Включить профилирование ЦП.</value>
+  </data>
+  <data name="Overlay_StopCollection" xml:space="preserve">
+    <value>Остановить сбор данных и просмотреть данные об использовании ЦП.</value>
+  </data>
+  <data name="SearchCaseSensitive" xml:space="preserve">
+    <value>С учетом регистра</value>
+  </data>
+  <data name="SearchIconAriaLabel1" xml:space="preserve">
+    <value>Выполнить поиск</value>
+  </data>
+  <data name="SearchOptionsTitle" xml:space="preserve">
+    <value>Параметры поиска</value>
+  </data>
+  <data name="SearchRegularExpression" xml:space="preserve">
+    <value>Использовать регулярные выражения</value>
+  </data>
+  <data name="SearchWatermark" xml:space="preserve">
+    <value>Найти</value>
+  </data>
+  <data name="ContextMenu_LoadSymbols" xml:space="preserve">
+    <value>Загрузить символы модулей</value>
+  </data>
+  <data name="ContextMenu_LoadAllSymbols" xml:space="preserve">
+    <value>Загрузить все символы</value>
+  </data>
+  <data name="CpuUsageTreeGrid_CategoryHeader" xml:space="preserve">
+    <value>Категория</value>
+  </data>
+  <data name="MultipleCategoriesLabel" xml:space="preserve">
+    <value>Множество категорий</value>
+  </data>
+  <data name="FlatFunctionsViewName" xml:space="preserve">
+    <value>Функции</value>
+  </data>
+  <data name="PieChartItemAriaLabel" xml:space="preserve">
+    <value>{0} — {1}</value>
+    <comment>{0} will be the value displayed in a pie chart, and {1} will be the corresponding legend text</comment>
+  </data>
+  <data name="HotPathAriaLabel" xml:space="preserve">
+    <value>Критический путь относительно корневого каталога процесса</value>
+  </data>
+  <data name="TopFunctionsAriaLabel" xml:space="preserve">
+    <value>Функции по общему числу выборок.</value>
+  </data>
+  <data name="CPUViewTopCategoryView" xml:space="preserve">
+    <value>Пять ведущих категорий</value>
+  </data>
+  <data name="CategoryPercent_LessThan" xml:space="preserve">
+    <value>&lt; {0}</value>
+  </data>
+  <data name="DetailsView_HotPathHeader" xml:space="preserve">
+    <value>Критический путь</value>
+  </data>
+  <data name="DetailsView_TopFunctionsHeader" xml:space="preserve">
+    <value>Важнейшие функции</value>
+  </data>
+  <data name="DetailsView_HotPathNameHeader" xml:space="preserve">
+    <value>Имя функции</value>
+  </data>
+  <data name="DetailsView_HotPathSelfHeader" xml:space="preserve">
+    <value>Собственное время ЦП [единицы, %]</value>
+  </data>
+  <data name="DetailsView_HotPathTotalHeader" xml:space="preserve">
+    <value>Общее время ЦП [единицы, %]</value>
+  </data>
+  <data name="DetailsView_TopFunctionsNameHeader" xml:space="preserve">
+    <value>Имя функции</value>
+  </data>
+  <data name="DetailsView_TopFunctionsSelfHeader" xml:space="preserve">
+    <value>Собственное время ЦП [единицы, %]</value>
+  </data>
+  <data name="DetailsView_TopFunctionsTotalHeader" xml:space="preserve">
+    <value>Общее время ЦП [единицы, %]</value>
+  </data>
+  <data name="Overlay_NoFilterData" xml:space="preserve">
+    <value>В текущем наборе фильтров нет данных.</value>
+  </data>
+  <data name="ContextMenu_ShowInFunctions" xml:space="preserve">
+    <value>Показать в функциях</value>
+  </data>
+  <data name="VerticalSplitterAriaLabel" xml:space="preserve">
+    <value>Разделитель</value>
+  </data>
+  <data name="CPUViewCategoryPieChartLegend" xml:space="preserve">
+    <value>{0} ({1})</value>
+    <comment>This text shows in the CPU category pie chart legend next to the colors representing each slice of the chart. Ex. Kernel : 54.2% (424). {0} is category name and percent, {1} is category count. Note, {0} comes from the formatted "CategorySelection" string</comment>
+  </data>
+  <data name="ContextMenu_CopyAsMarkdown" xml:space="preserve">
+    <value>Копировать в формате Markdown</value>
+    <comment>Context menu item for copying the selected text to the clipboard as Markdown</comment>
+  </data>
+  <data name="FlameGraphViewName" xml:space="preserve">
+    <value>Диаграмма "Пламя"</value>
+    <comment>This is a specific type of visualization and is the name of the view</comment>
+  </data>
+  <data name="FlameGraph_TooltipName" xml:space="preserve">
+    <value>Имя: {0}</value>
+    <comment>The name part for flame graph tooltip</comment>
+  </data>
+  <data name="FlameGraph_TooltipValue" xml:space="preserve">
+    <value>Значение: {0}</value>
+    <comment>The value part for flame graph tooltip</comment>
+  </data>
+  <data name="FlameGraph_ResetZoomAriaLabel" xml:space="preserve">
+    <value>Сбросить масштаб</value>
+    <comment>Aria label for reset zoom button in Flame Graph view toolbar.</comment>
+  </data>
+  <data name="FlameGraph_ResetZoomButtonText" xml:space="preserve">
+    <value>Сбросить масштаб</value>
+    <comment>Text on reset zoom button in Flame Graph view toolbar</comment>
+  </data>
+  <data name="FlameGraph_FlipAriaLabel" xml:space="preserve">
+    <value>Перевернуть диаграмму "Пламя"</value>
+    <comment>Aria label for flip flame graph button in Flame Graph view toolbar.</comment>
+  </data>
+  <data name="FlameGraph_FlipButtonText" xml:space="preserve">
+    <value>Перевернуть диаграмму "Пламя"</value>
+    <comment>Text on flip flame graph button in Flame Graph view toolbar</comment>
+  </data>
+  <data name="StackTagCategory_Compression" xml:space="preserve">
+    <value>Сжатие</value>
+  </data>
+  <data name="StackTagCategory_AspNet" xml:space="preserve">
+    <value>ASP.NET</value>
+  </data>
+  <data name="StackTagCategory_Cryptography" xml:space="preserve">
+    <value>Шифрование</value>
+  </data>
+  <data name="StackTagCategory_Database" xml:space="preserve">
+    <value>База данных</value>
+  </data>
+  <data name="StackTagCategory_Driver" xml:space="preserve">
+    <value>Драйвер</value>
+  </data>
+  <data name="StackTagCategory_FileSystem" xml:space="preserve">
+    <value>Файловая система</value>
+  </data>
+  <data name="StackTagCategory_Graphics" xml:space="preserve">
+    <value>Графика</value>
+  </data>
+  <data name="StackTagCategory_IO" xml:space="preserve">
+    <value>IO</value>
+  </data>
+  <data name="StackTagCategory_JIT" xml:space="preserve">
+    <value>JIT</value>
+  </data>
+  <data name="StackTagCategory_Json" xml:space="preserve">
+    <value>JSON</value>
+  </data>
+  <data name="StackTagCategory_Kernel" xml:space="preserve">
+    <value>Ядро</value>
+  </data>
+  <data name="StackTagCategory_Logging" xml:space="preserve">
+    <value>Ведение журнала</value>
+  </data>
+  <data name="StackTagCategory_Networking" xml:space="preserve">
+    <value>Сетевые подключения</value>
+  </data>
+  <data name="StackTagCategory_Other" xml:space="preserve">
+    <value>Другое</value>
+  </data>
+  <data name="StackTagCategory_Protobuf" xml:space="preserve">
+    <value>Protobuf</value>
+  </data>
+  <data name="StackTagCategory_Reflection" xml:space="preserve">
+    <value>Отражение</value>
+  </data>
+  <data name="StackTagCategory_Regex" xml:space="preserve">
+    <value>Регулярное выражение</value>
+  </data>
+  <data name="StackTagCategory_Runtime" xml:space="preserve">
+    <value>Среда выполнения</value>
+  </data>
+  <data name="StackTagCategory_Security" xml:space="preserve">
+    <value>Безопасность</value>
+  </data>
+  <data name="StackTagCategory_Serialization" xml:space="preserve">
+    <value>Сериализация</value>
+  </data>
+  <data name="StackTagCategory_Threading" xml:space="preserve">
+    <value>Потоки</value>
+  </data>
+  <data name="StackTagCategory_UI" xml:space="preserve">
+    <value>UI</value>
+  </data>
+  <data name="StackTagCategory_WPF" xml:space="preserve">
+    <value>WPF</value>
+  </data>
+  <data name="StackTagCategory_XML" xml:space="preserve">
+    <value>XML</value>
+  </data>
+  <data name="Overlay_ProgressAriaLabel" xml:space="preserve">
+    <value>Процент выполнения</value>
+    <comment>Aria label for progress bar in CPU tool after data collection</comment>
+  </data>
+  <data name="Overlay_ProgressIndeterminateAriaLabel" xml:space="preserve">
+    <value>Загрузка данных…</value>
+    <comment>Aria label for indeterminate progress bar in CPU tool after data collection</comment>
+  </data>
+  <data name="FlameGraph_ResetZoomStatus" xml:space="preserve">
+    <value>Сброс масштаба</value>
+    <comment>Message reported to screen readers when zoom is reset</comment>
+  </data>
+  <data name="ContextMenu_SetRoot" xml:space="preserve">
+    <value>Задать корень</value>
+    <comment>Context menu item for setting the root node in the call tree</comment>
+  </data>
+  <data name="ContextMenu_ResetRoot" xml:space="preserve">
+    <value>Сбросить корень</value>
+    <comment>Context menu item for resetting the root node in the call tree</comment>
+  </data>
+  <data name="DetailsView_TopInsightsDescriptionHeader" xml:space="preserve">
+    <value>Описание</value>
+  </data>
+  <data name="DetailsView_TopInsightsHeader" xml:space="preserve">
+    <value>Ключевая аналитика</value>
+    <comment>"Top Insights" here refers to the most important issues found when running analysis.</comment>
+  </data>
+  <data name="DetailsView_TopInsightsTitleHeader" xml:space="preserve">
+    <value>Проблема</value>
+  </data>
+  <data name="TopInsightsAriaLabel" xml:space="preserve">
+    <value>Обнаружена ключевая аналитика</value>
+  </data>
+  <data name="CallTree_ResetRootAriaLabel" xml:space="preserve">
+    <value>Сбросить корень</value>
+    <comment>Aria label for reset root button in Call Tree view toolbar</comment>
+  </data>
+  <data name="CallTree_ResetRootButtonText" xml:space="preserve">
+    <value>Сбросить корень</value>
+    <comment>Text on reset root button in Call Tree view toolbar</comment>
+  </data>
+  <data name="AutoCompleteLists" xml:space="preserve">
+    <value>Списки автозавершения</value>
+  </data>
+  <data name="DetailsView_ViewSourceCode" xml:space="preserve">
+    <value>Просмотреть исходный код</value>
+  </data>
+  <data name="CpuUsageTreeGrid_CallCount" xml:space="preserve">
+    <value>Счетчик вызовов</value>
+  </data>
+  <data name="CpuUsageTreeGrid_CallCountTooltip" xml:space="preserve">
+    <value>Общее число вызовов функции. Н/Д, если число вызовов недоступно.</value>
+  </data>
+  <data name="CallCountNotAvailable" xml:space="preserve">
+    <value>Н/Д</value>
+    <comment>This is shown in each cell of the call count column where the call count is not available</comment>
+  </data>
+  <data name="CallCountNotAvailableTooltip" xml:space="preserve">
+    <value>Счетчик вызовов недоступен для этой функции</value>
+  </data>
+  <data name="CallCountNotAvailableRowTypeTooltip" xml:space="preserve">
+    <value>Счетчик вызовов неприменим для этой строки</value>
+  </data>
+  <data name="DetailsView_LearnMore" xml:space="preserve">
+    <value>Подробнее</value>
+    <comment>Text that links to documentation about top insights issue</comment>
+  </data>
+  <data name="DetailsView_NoInsights" xml:space="preserve">
+    <value>Не найдена аналитика с использованием встроенных правил.</value>
+    <comment>Message displayed when no insights were found.</comment>
+  </data>
+  <data name="CPUViewSettingsView" xml:space="preserve">
+    <value>Параметры</value>
+  </data>
+  <data name="DetailsView_UpdateDotNET" xml:space="preserve">
+    <value>Как обновить .NET</value>
+  </data>
+  <data name="DetailsView_Insights_AnalyzeText" xml:space="preserve">
+    <value>Analyze</value>
+    <comment>The text shown on the Analyze link in the top insights of details view for AI assistance</comment>
+  </data>
+  <data name="Overlay_NativeHidden" xml:space="preserve">
+    <value>Данные для машинного кода обнаружены, но скрыты за текущими фильтрами.</value>
+    <comment>Overlay displayed when there could be data hiding behind native code filter.</comment>
+  </data>
+  <data name="Overlay_ToggleNative" xml:space="preserve">
+    <value>Переключить {0} под {1} для отображения.</value>
+    <comment>{0} is the label for the button to show native code. {1} is the label for Settings.</comment>
+  </data>
+  <data name="Overlay_NoData" xml:space="preserve">
+    <value>Нет доступных данных для отображения.</value>
+    <comment>Show when we have no threads or any data</comment>
+  </data>
+  <data name="FlameGraph_TooltipPercent" xml:space="preserve">
+    <value>Общий процент: {0}</value>
+    <comment>Percentage part for the flame graph tooltip. {0} is the total sample percentage. E.g., "Total percent: 5%"</comment>
+  </data>
+  <data name="ContextMenu_ShowInFlameGraph" xml:space="preserve">
+    <value>Просмотреть на графике пламени</value>
+    <comment>This is a specific type of visualization and is the name of the page the data is being shown in</comment>
+  </data>
+  <data name="CpuUsageTreeGrid_InlinedLocationHeader" xml:space="preserve">
+    <value>Встроенное расположение</value>
+  </data>
+  <data name="CpuUsageTreeGrid_InlinedLocationHeaderTooltip" xml:space="preserve">
+    <value>Исходное расположение, из которого встроен этот относительный виртуальный адрес</value>
+  </data>
+  <data name="CpuUsageTreeGrid_InlinedMethodHeader" xml:space="preserve">
+    <value>Встроенный метод</value>
+  </data>
+  <data name="CpuUsageTreeGrid_InlinedMethodHeaderTooltip" xml:space="preserve">
+    <value>Метод, из которого встроен этот относительный виртуальный адрес. В случае, если к этому относительному виртуальному адресу применено несколько методов, мы показываем только первый, но также указываем дополнительный номер, который мы скрываем.</value>
+  </data>
+  <data name="CpuUsageTreeGrid_LocationHeader" xml:space="preserve">
+    <value>Расположение</value>
+  </data>
+  <data name="CpuUsageTreeGrid_LocationHeaderTooltip" xml:space="preserve">
+    <value>Исходное расположение, на которое указывает этот относительный виртуальный адрес</value>
+  </data>
+  <data name="InlinedMethodTooltip" xml:space="preserve">
+    <value>Дополнительные методы, встроенные в этот относительный виртуальный адрес: {0}</value>
+    <comment>{0} is the inlined method's name and the number of methods that are inlined here. e.g. "Board::CntValidMoves +1"</comment>
+  </data>
+  <data name="RvaTooltip" xml:space="preserve">
+    <value>Относительный виртуальный адрес: {0}</value>
+    <comment>{0} is the relative virtual address of the IP address</comment>
+  </data>
+  <data name="SingleInlinedMethodTooltip" xml:space="preserve">
+    <value>{0} встроен в этот относительный виртуальный адрес</value>
+    <comment>{0} is the inlined method's name</comment>
+  </data>
+  <data name="CopilotInsightTooltip" xml:space="preserve">
+    <value>Эта аналитика была предложена ИИ и может быть неточной</value>
+    <comment>The tooltip shown when the insight was generated by the Copilot artificial intelligence (AI) and as such it may not be fully accurate</comment>
+  </data>
+  <data name="TopInsightTooltip" xml:space="preserve">
+    <value>Лучшие рекомендуемые аналитические сведения</value>
+    <comment>The tooltip shown to the user when they hover over the information icon next to a top insight</comment>
+  </data>
+  <data name="FlatFunctions_CallCountsInfoBar" xml:space="preserve">
+    <value>Для этого сеанса отсутствуют доступные счетчики вызовов.</value>
+    <comment>Text that shows when no call counts are available after the user requested them.</comment>
+  </data>
+  <data name="FlatFunctions_InformationBarDoNotShow" xml:space="preserve">
+    <value>Больше не показывать</value>
+    <comment>Text link that when clicked on, allows the user to not show information bar again.</comment>
+  </data>
+  <data name="DetailsView_RequestingAIInsights" xml:space="preserve">
+    <value>Запрос аналитических сведений...</value>
+    <comment>Message shown to the user while Copilot is generating top insights for a trace. It is combined with a progress spinner icon.</comment>
+  </data>
+  <data name="UnknownLineLabel" xml:space="preserve">
+    <value>[Неизвестная строка]</value>
+  </data>
+  <data name="DetailsView_RequestAiBenchmarkHelp" xml:space="preserve">
+    <value>Создать эталон</value>
+    <comment>Text link that shows up next to eligible functions from the HotPath and Top Functions in the details view to create benchmark with the help of Copilot</comment>
+  </data>
+  <data name="DetailsView_AiInsightsExcluded" xml:space="preserve">
+    <value>Аналитика с помощью Copilot недоступна из-за исключения контента.</value>
+  </data>
+  <data name="DetailsView_WhatIsExclusion" xml:space="preserve">
+    <value>Что такое исключение контента?</value>
+  </data>
+  <data name="DetailsView_AutoInsightsAiHelpExcluded" xml:space="preserve">
+    <value>Функция "Спросить Copilot" недоступна из-за исключения контента.</value>
+  </data>
+  <data name="AllProcessesLabel" xml:space="preserve">
+    <value>Все процессы</value>
+    <comment>The title shown in the UI when we are listing all the processes in the trace</comment>
+  </data>
+  <data name="CopilotNotAvailable" xml:space="preserve">
+    <value>GitHub Copilot недоступен</value>
+  </data>
+  <data name="FlameGraph_FailedMessage" xml:space="preserve">
+    <value>Не удалось создать диаграмму пламени.</value>
+  </data>
+  <data name="FlameGraph_LoadingMessage" xml:space="preserve">
+    <value>Создание диаграммы пламени...</value>
+  </data>
+  <data name="Button_CPUStopProfiling" xml:space="preserve">
+    <value>Остановить запись</value>
+    <comment>Text label to indicate the button is to stop CPU profile recording</comment>
+  </data>
+  <data name="CpuDetailsViewCannotDisableCpuProfiling" xml:space="preserve">
+    <value>Не удается отключить профилирование ЦП. {0}.</value>
+    <comment>"Cannot disable CPU profiling. X" The X is replaced with error message explaining the reason why CPU profiling cannot be disabled.</comment>
+  </data>
+  <data name="CopilotInsightLinkTooltip" xml:space="preserve">
+    <value>Анализ основных функций и предложение оптимизаций для пользовательского кода</value>
+    <comment>The tooltip shown on the Generate link which will generate optimization improvements for the current diagsession</comment>
+  </data>
+  <data name="FlameGraph_FlipStatus" xml:space="preserve">
+    <value>Диаграмма "Пламя" перевернута</value>
+    <comment>Message reported to screen readers when flame graph is flipped</comment>
+  </data>
+  <data name="DisabledCopilotInsightLinkTooltip" xml:space="preserve">
+    <value>Недостаточно сведений для создания оптимизаций</value>
+    <comment>The tooltip shown on the disabled Generate link</comment>
+  </data>
+  <data name="DetailsView_Insights_OptimizeText" xml:space="preserve">
+    <value>Optimize</value>
+    <comment>The text shown on the Opitimize link in the insights</comment>
+  </data>
+</root>

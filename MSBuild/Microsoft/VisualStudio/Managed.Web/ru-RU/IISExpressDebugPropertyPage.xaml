@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (c) Microsoft Corporation. All rights reserved. -->
+<!-- Notes:
+     Name: Uniquely identifies this page. Should be unique across all property pages in a given project.
+     DisplayName: The name shown in the UI. Localizable.
+     Description: A brief description of the page suitable for showing in the UI. Localizable.
+     PageTemplate: Identifies what kind of page this is. Most pages will use "generic", but pages associated
+         with a particular debug command/launch target (such as this one) should use "commandNameBasedDebugger". -->
+<Rule Name="IISExpressDebugPropertyPage" Description="Свойства, связанные с запуском и отладкой веб-сайта ASP.NET Core в IIS Express" DisplayName="IIS Express" PageTemplate="commandNameBasedDebugger" xmlns:sys="clr-namespace:System;assembly=mscorlib" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns="http://schemas.microsoft.com/build/2009/properties" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" mc:Ignorable="checkXaml" xmlns:checkXaml="WebTools.CheckXaml" checkXaml:NoTextNodes="">
+
+    <!-- Notes:
+         A dictionary of additional, arbitrary metadata associated with this property page. In this case
+         the page is associated with the "IISExpress" debugger command name/launch target, and specifies the
+         ImageMoniker to use as an icon in the Launch Profiles UI. -->
+    <Rule.Metadata>
+        <sys:String x:Key="CommandName">IISExpress</sys:String>
+
+        <!-- KnownImageIds.ImageCatalogGuid -->
+        <sys:Guid x:Key="ImageMonikerGuid">AE27A6B0-E345-4288-96DF-5EAF394EE369</sys:Guid>
+
+        <!-- KnownImageIds.WebServer -->
+        <sys:Int32 x:Key="ImageMonikerId">3503</sys:Int32>
+    </Rule.Metadata>
+
+    <!-- Notes:
+         Properties may belong to categories, and categories are displayed in the order defined. Here we
+         create two categories: one for the general debug settings, and one for settings for the web server. -->
+    <Rule.Categories>
+        <Category Name="General" Description="Общие" DisplayName="Общие"/>
+        <Category Name="WebServer" Description="Параметры веб-сервера" DisplayName="Параметры веб-сервера"/>
+    </Rule.Categories>
+
+    <!-- Notes:
+         Defines the default data source for the properties on this page. Individual properties may override
+         these settings with their own. Here we specify that this Rule only applies to "LaunchProfile" items
+         (via the ItemType) and that by default properties should be routed through the "LaunchProfile"
+         persistence scheme (the "Persistence" attribute). Also, the values are not specific to a particular
+         project configuration (e.g., Debug, Release, etc.). -->
+    <Rule.DataSource>
+        <DataSource Persistence="LaunchProfile" HasConfigurationCondition="False" ItemType="LaunchProfile"/>
+    </Rule.DataSource>
+
+    <!-- Notes:
+         Next we start defining the properties that appear on the page, including the name as known by the
+         system, the name displayed to users (localizable) and the category. The order they appear here is the
+         order they will appear within their categories. The first group all belong to the "General" category
+         and inherit the default data source defined above. -->
+    
+    <StringProperty Name="CommandLineArguments" DisplayName="Аргументы командной строки" Description="Аргументы командной строки для передачи исполняемому файлу." Category="General"/>
+
+    <!-- Notes:
+         WorkingDirectory is a string, but the Subtype here provides a hint to the UI about how it should
+         display the data. For example, it may provide a directory picker as a property editor. -->
+    <StringProperty Name="WorkingDirectory" DisplayName="Рабочий каталог" Description="Путь к рабочему каталогу, в котором будет запущен процесс." Subtype="folder" Category="General"/>
+
+    <!-- Notes:
+         We don't currently have a control that can properly show the environment variables (e.g., in a table
+         of some sort) so for now we're showing it as a delimited string. -->
+    <StringProperty Name="EnvironmentVariables" DisplayName="Переменные среды" Description="Переменные среды, которые необходимо задать перед запуском процесса. Переменные разделяются запятыми (,), а имена переменных и значения разделяются знаком равенства (=). Пример: var1=value1,var2=value2,var3=value3. Запятые и знак равенства внутри переменной можно экранировать с помощью косой черты (/)."/>
+
+    <BoolProperty Name="LaunchBrowser" DisplayName="Запустить браузер" Description="Указывает, что необходимо автоматически запускать веб-браузер при отладке проекта." Category="General"/>
+
+    <StringProperty Name="LaunchUrl" DisplayName="URL-адрес" Description="Адрес веб-страницы, на которую необходимо перейти." Category="General"/>
+
+    <BoolProperty Name="NativeDebugging" DisplayName="Включить отладку машинного кода" Category="General"/>
+
+    <BoolProperty Name="SqlDebugging" DisplayName="Включить отладку SQL Server" Category="General"/>
+
+    <!-- Notes:
+         The next set of properties all belong to the WebServer category. -->
+
+    <StringProperty Name="AppUrl_IISExpress" DisplayName="URL-адрес приложения" Category="WebServer"/>
+
+    <EnumProperty Name="IisExpressBitness" DisplayName="Разрядность IIS Express" Category="WebServer">
+        <EnumValue Name="Default" DisplayName="По умолчанию"/>
+        <EnumValue Name="x86" DisplayName="x86"/>
+        <EnumValue Name="x64" DisplayName="x64"/>
+    </EnumProperty>
+
+    <DynamicEnumProperty Name="HostingModel" DisplayName="Модель размещения" Category="WebServer" EnumProvider="HostingModelEnumProvider"/>
+
+    <BoolProperty Name="UseSsl" DisplayName="Использовать SSL" Category="WebServer"/>
+
+    <StringProperty Name="AppSslUrl" DisplayName="URL-адрес SSL приложения" Category="WebServer" ReadOnly="True"/>
+
+    <BoolProperty Name="EnableAnonymousAuthentication" DisplayName="Включить анонимную проверку подлинности" Category="WebServer"/>
+
+    <BoolProperty Name="EnableWindowsAuthentication" DisplayName="Включить проверку подлинности Windows" Category="WebServer"/>
+</Rule>

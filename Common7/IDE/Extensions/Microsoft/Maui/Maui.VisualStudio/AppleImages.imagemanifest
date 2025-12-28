@@ -1,0 +1,18 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ImageManifest xmlns="http://schemas.microsoft.com/VisualStudio/ImageManifestSchema/2014">
+  <Symbols>
+    <String Name="Resources" Value="/Xamarin.VisualStudio.IOS;Component/"/>
+    <Guid Name="AppleImagesGuid" Value="6F2506E7-0E34-489E-BE84-7CF5717CFBB0" />
+	<ID Name="NativeReferencesNode" Value="2" />
+	<ID Name="NativeReferenceNode" Value="3" />
+  </Symbols>
+  <Images>
+    <Image Guid="$(AppleImagesGuid)" ID="$(NativeReferencesNode)">
+		<Source Uri="$(Resources)/Resources/ICN_NativeReferences.png" />
+	</Image>
+	<Image Guid="$(AppleImagesGuid)" ID="$(NativeReferenceNode)">
+		<Source Uri="$(Resources)/Resources/ICN_NativeReference.png" />
+	</Image>
+  </Images>
+  <ImageLists />
+</ImageManifest>

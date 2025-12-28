@@ -1,0 +1,359 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "required": [
+    "solutions",
+    "rules"
+  ],
+  "definitions": {
+    "solutionId": {
+      "type": "string",
+      "enum": [
+        "s3-to-azure-blob-storage",
+        "google-cloud-storage-to-azure-blob-storage",
+        "minio-to-azure-blob-storage",
+        "windows-auth-to-managed-identity",
+        "on-premises-user-authentication-to-microsoft-entra-id",
+        "managed-identity-azure-sdk-public-cloud/mi-azuresql-azure-sdk-public-cloud",
+        "oracle-to-postgresql",
+        "db2-to-postgresql",
+        "plaintext-credential-to-azure-keyvault",
+        "certificate-to-azure-key-vault",
+        "local-file-to-azure",
+        "local-file-to-azure-blob-storage",
+        "local-file-to-azure-file-storage",
+        "rabbitmq-to-azure-servicebus",
+        "amazon-sqs-to-azure-servicebus",
+        "msmq-to-azure-servicebus",
+        "local-kafka-to-azure",
+        "local-kafka-to-azure-kafka",
+        "local-kafka-to-azure-event-hub-for-apache-kafka",
+        "local-sql-server-to-azure-sql-db",
+        "local-sql-server-to-azure-sql-mi",
+        "smtp-to-acs-email",
+        "sqlclient-system-to-microsoft",
+        "windows-ad-to-azure-ad",
+        "aws-secrets-manager-to-azure-key-vault",
+        "windows-eventlog-to-opentelemetry",
+        "serilog-to-opentelemetry",
+        "log4net-to-opentelemetry",
+        "create-dockerfile",
+        "local-cache-to-azure-redis-cache",
+        "local-file-log-to-opentelemetry",
+        "iis-modules-extensions-prompt",
+        "iis-config-management-prompt",
+        "iis-network-protocol-prompt",
+        "iis-app-pool-prompt",
+        "iis-storage-filesystem-prompt",
+        "iis-runtime-framework-prompt",
+        "iis-config-error-prompt",
+        "local-system-dependencies-prompt",
+        "file-system-management-prompt",
+        "logging-prompt",
+        "configuration-management-prompt",
+        "scheduling-jobs-prompt",
+        "third-party-dependencies-prompt",
+        "assembly-deployment-prompt",
+        "authentication-prompt",
+        "inter-process-communication-prompt",
+        "dynamic-code-loading-prompt",
+        "com-interop-prompt",
+        "connection-string-prompt",
+        "database-migration-prompt",
+        "cross-cloud-dependencies-prompt",
+        "http-communication-prompt",
+        "identity-management-prompt",
+        "performance-optimization-prompt",
+        "messaging-service-prompt",
+        "runtime-compatibility-prompt",
+        "session-state-prompt",
+        "data-protection-prompt",
+        "real-time-communication-prompt",
+        "cryptographic-security-prompt"
+      ],
+      "description": "The formula folder name where it is located in the `rag' folder. In the future, we will turn this into pure ID and detach it from the folder name. When new formula is available, add it to the schema first, so that it can be validated."
+    },
+    "sourceTechnique": {
+      "type": "string",
+      "enum": [
+        "AWS S3 Storage",
+        "AWS Secrets Manager",
+        "Amazon Simple Queue Service",
+        "Google Cloud Storage",
+        "DB2",
+        "File IO in Local File System",
+        "Local Kafka",
+        "Local SQL Server",
+        "Microsoft Message Queuing",
+        "MinIo Storage",
+        "Oracle",
+        "Plaintext Credential",
+        "RabbitMQ",
+        "SMTP",
+        "System.Data.SQLClient",
+        "Traditional Hosting",
+        "Windows AD",
+        "Windows Event Log for logging",
+        "Serilog",
+        "Certificate Management",
+        "Log4Net",
+        "Local Cache",
+        "Local File Logging"
+      ],
+      "description": "The technique used in the source."
+    },
+    "targetTechnique": {
+      "type": "string",
+      "enum": [
+        "Azure Blob Storage",
+        "Azure Communication Services Email",
+        "Azure File Storage",
+        "Azure Kafka",
+        "Azure Kubernetes Service",
+        "Azure PostgreSQL",
+        "Azure SQL Database",
+        "Azure SQL Managed Instance",
+        "Azure Service Bus",
+        "Azure Event Hub for Apache Kafka",
+        "Microsoft.Data.SQLClient",
+        "N/A",
+        "Secure Credentials",
+        "Certificate Management with Azure Key Vault",
+        "Microsoft Entra ID",
+        "OpenTelemetry",
+        "Azure Cache for Redis"
+      ]
+    },
+    "solutionEntry": {
+      "type": "object",
+      "required": [
+        "solutionId",
+        "name",
+        "type",
+        "tooltip"
+      ],
+      "properties": {
+        "solutionId": {
+          "$ref": "#/definitions/solutionId"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "enum": [
+            "Task",
+            "Chat"
+          ],
+          "description": "The type of the solution. Formula: formulas were built for this solution or a prompt is sent to the Agent mode for code migration. Chat: a prompt is sent to the Chat mode for more guidance."
+        },
+        "description": {
+          "type": [
+            "string"
+          ]
+        },
+        "sourceTechnique": {
+          "$ref": "#/definitions/sourceTechnique"
+        },
+        "targetTechnique": {
+          "$ref": "#/definitions/targetTechnique"
+        },
+        "effort": {
+          "enum": [
+            "LOW",
+            "MEDIUM",
+            "HIGH"
+          ],
+          "description": "The estimated effort to do the migration."
+        },
+        "prompt": {
+          "type": [
+            "string"
+          ],
+          "description": "The prompt that is sent to Copilot Chat or Agent mode for assistance."
+        },
+        "variants": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/definitions/solutionId"
+          }
+        },
+        "tooltip": {
+          "type": "string",
+          "description": "A tooltip is shown in the UI to provide more information about the solution."
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "Task"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "required": [
+              "sourceTechnique",
+              "targetTechnique"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "Chat"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "required": [
+              "prompt"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "prompt"
+              ]
+            }
+          }
+        }
+      ],
+      "additionalProperties": false
+    }
+  },
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "description": "URI reference to the schema"
+    },
+    "solutions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/solutionEntry"
+      },
+      "description": "List of solutions that are available for the rules. The solutionId is used to reference the solution in the rules."
+    },
+    "rules": {
+      "type": "array",
+      "description": "List of rules that are used to assess the application.",
+      "items": {
+        "type": "object",
+        "required": [
+          "ruleId",
+          "domain",
+          "category"
+        ],
+        "properties": {
+          "ruleId": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The rule ID in AppCat. Should be unique across all rules."
+          },
+          "domain": {
+            "enum": [
+              "cloud-readiness"
+            ],
+            "description": "The domain of the rule. This is used to group the rules together."
+          },
+          "category": {
+            "enum": [
+              "authentication",
+              "apm-migration",
+              "auth-migration",
+              "cache-service-migration",
+              "configuration-management",
+              "certificate-management",
+              "credential-migration",
+              "database-migration",
+              "deprecated-apis",
+              "docker-containerization",
+              "eap-migration",
+              "embedded-cache-management",
+              "encoding-standards",
+              "file-system-management",
+              "framework-upgrade",
+              "jakartaee-to-azure",
+              "java-client-app",
+              "java-native-code",
+              "java-version-upgrade",
+              "local-credential",
+              "local-resource-access",
+              "logging",
+              "logging-management",
+              "messaging-service-migration",
+              "os-compatibility",
+              "region-configuration",
+              "remote-communication",
+              "scheduled-job-migration",
+              "service-binding",
+              "session-management",
+              "spring-migration",
+              "storage-migration",
+              "openliberty-migration",
+              "smtp-migration",
+              "local-cache-migration",
+              "iis-modules-extensions",
+              "iis-config-management",
+              "iis-network-protocol",
+              "iis-app-pool",
+              "iis-storage-filesystem",
+              "iis-runtime-framework",
+              "iis-config-error",
+              "local-system-dependencies",
+              "scheduling-jobs",
+              "third-party-dependencies",
+              "assembly-deployment",
+              "inter-process-communication",
+              "dynamic-code-loading",
+              "com-interop",
+              "connection-string-security",
+              "database-access-modernization",
+              "cross-cloud-dependencies",
+              "http-communication",
+              "identity-authentication",
+              "performance-optimization",
+              "runtime-compatibility",
+              "session-state-management",
+              "data-protection",
+              "real-time-communication",
+              "cryptographic-security"
+            ],
+            "description": "The category of the rule. This is used to group the rules together and to determine the solution."
+          },
+          "solution": {
+            "oneOf": [
+              {
+                "$ref": "#/definitions/solutionId"
+              }
+            ],
+            "description": "The solution that is used to handle this rule."
+          },
+          "prompt": {
+            "type": [
+              "string"
+            ],
+            "description": "The prompt that is sent to Copilot for assistance, before we have a solution."
+          },
+          "notes": {
+            "type": [
+              "string"
+            ],
+            "description": "Implementation notes for the rule. Provides future direction for the rule."
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

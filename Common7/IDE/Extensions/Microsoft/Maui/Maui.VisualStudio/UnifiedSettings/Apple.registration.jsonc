@@ -1,0 +1,92 @@
+﻿{
+  // The GUID for localization should match the PackageGuidString property located in the IOSPackage.cs file
+  "categories": {
+    "dotnetMaui.apple": {
+      "title": "@MauiSettings_Category_Apple_Title;{77875fa9-01e7-4fea-8e77-dfe942355ca1}"
+    },
+    "dotnetMaui.apple.accounts": {
+      "title": "@MauiSettings_Category_Apple_Accounts_Title;{77875fa9-01e7-4fea-8e77-dfe942355ca1}",
+      "order": 100,
+      "canBeVisibleWhenEmpty": true,
+      "commands": [
+        {
+          "vsct": {
+            "id": 4243, // 0x1093, ECMD_ConfigureAppleAccounts
+            "set": "ef56bce6-83a8-4817-bc1a-81371b666eb0", // unifiedSettingsCommandSet
+            "text": "@MauiSettings_Category_Apple_Accounts_Configure;{77875fa9-01e7-4fea-8e77-dfe942355ca1}"
+          }
+        }
+      ]
+    }
+  },
+  "properties": {
+    "dotnetMaui.apple.external": {
+      "type": "external",
+      "title": "@MauiSettings_Category_Apple_External;{77875fa9-01e7-4fea-8e77-dfe942355ca1}",
+      "order": 200,
+      "backingStoreDescription": "",
+      "realtimeNotifications": true,
+      "callback": {
+        "packageId": "77875fa9-01e7-4fea-8e77-dfe942355ca1"
+      },
+      "properties": {
+        "pairToMac.autoConnection": {
+          "type": "boolean",
+          "title": "@AppleSettings_PairToMac_EnableAutoConnection;{77875fa9-01e7-4fea-8e77-dfe942355ca1}",
+          "default": false
+        },
+        "pairToMac.ping": {
+          "type": "boolean",
+          "title": "@AppleSettings_PairToMac_EnableHostReachability;{77875fa9-01e7-4fea-8e77-dfe942355ca1}",
+          "default": false
+        },
+        "pairToMac.dns": {
+          "type": "boolean",
+          "title": "@AppleSettings_PairToMac_EnableDnsLookup;{77875fa9-01e7-4fea-8e77-dfe942355ca1}",
+          "default": false
+        },
+        "sdk.defaultXcodePath": {
+          "type": "boolean",
+          "title": "@AppleSettings_UseDefaultXcodePath;{77875fa9-01e7-4fea-8e77-dfe942355ca1}",
+          "default": false
+        },
+        "sdk.xcodepath": {
+          "type": "string",
+          "title": "@AppleSettings_XcodePath;{77875fa9-01e7-4fea-8e77-dfe942355ca1}",
+          "default": "",
+          "enableWhen": "${config:sdk.defaultXcodePath}!='true'"
+        },
+        "simulator.enable": {
+          "type": "boolean",
+          "title": "@AppleSettings_RemoteSimulator;{77875fa9-01e7-4fea-8e77-dfe942355ca1}",
+          "default": true
+        },
+        "archives.location": {
+          "type": "string",
+          "title": "@AppleSettings_Archives_Location;{77875fa9-01e7-4fea-8e77-dfe942355ca1}",
+          "format": "path",
+          "pathKind": "folder",
+          "default": ""
+        }
+      },
+      "categories": {
+        "pairToMac": {
+          "title": "@MauiSettings_Category_Apple_PairToMac;{77875fa9-01e7-4fea-8e77-dfe942355ca1}",
+          "order": 100
+        },
+        "sdk": {
+          "title": "@MauiSettings_Category_Apple_SDK;{77875fa9-01e7-4fea-8e77-dfe942355ca1}",
+          "order": 200
+        },
+        "simulator": {
+          "title": "@MauiSettings_Category_Apple_Simulator;{77875fa9-01e7-4fea-8e77-dfe942355ca1}",
+          "order": 300
+        },
+        "archives": {
+          "title": "@MauiSettings_Category_Apple_Archives;{77875fa9-01e7-4fea-8e77-dfe942355ca1}",
+          "order": 400
+        }
+      }
+    }
+  }
+}

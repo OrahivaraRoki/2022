@@ -1,0 +1,85 @@
+//package guid c35e0abb-7f17-447f-b054-7b73d6d7581d
+//settings provider interface guid 8863F1B2-4A8D-4B2B-AD9B-4B740F2F8BFC
+// TOOD - localize the strings
+
+{
+  "$schema": "registration.schema.json",
+  "properties": {
+    "proxy.settings.external": {
+      "type": "external",
+      "title": "@Settings_Title;{c35e0abb-7f17-447f-b054-7b73d6d7581d}",
+      "realtimeNotifications": true,
+      "backingStoreDescription": "@Settings_Description;{c35e0abb-7f17-447f-b054-7b73d6d7581d}",
+      "callback": {
+        "packageId": "c35e0abb-7f17-447f-b054-7b73d6d7581d",
+        "serviceId": "8863F1B2-4A8D-4B2B-AD9B-4B740F2F8BFC"
+      },
+      "properties": {
+        "defaultWindowsConfig": { // OS Settings
+          "type": "boolean",
+          "title": "@Property_UseOSSettings;{c35e0abb-7f17-447f-b054-7b73d6d7581d}",
+          "default": true,
+          "requiresRestart": true
+        },
+        "customSettings": { // Custom Settings
+          "type": "boolean",
+          "title": "@Property_UseCustomSettings;{c35e0abb-7f17-447f-b054-7b73d6d7581d}",
+          "default": false,
+          "requiresRestart": true
+        },
+        "proxyURL": { // Proxy URL
+          "type": "string",
+          "title": "@Property_ProxyUrl;{c35e0abb-7f17-447f-b054-7b73d6d7581d}",
+          "default": "<unspecified>",
+          "enableWhen": "${config:customSettings}=='true'"
+        },
+        "port": { // Port
+          "type": "integer",
+          "title": "@Property_Port;{c35e0abb-7f17-447f-b054-7b73d6d7581d}",
+          "default": 0,
+          "enableWhen": "${config:customSettings}=='true'"
+        },
+        "useProxyAuthentication": { // Proxy Auth
+          "type": "boolean",
+          "title": "@Property_AuthRequired;{c35e0abb-7f17-447f-b054-7b73d6d7581d}",
+          "default": false,
+          "enableWhen": "${config:customSettings}=='true'"
+        },
+        "useDefaultCreds": { // Proxy Auth with Default Creds
+          "type": "boolean",
+          "title": "@Property_AuthDefaultCreds;{c35e0abb-7f17-447f-b054-7b73d6d7581d}",
+          "default": false,
+          "enableWhen": "${config:useProxyAuthentication}=='true'"
+        },
+        "useExplicitCreds": { // Proxy Auth with Explicit Creds
+          "type": "boolean",
+          "title": "@Property_AuthExplicitCreds;{c35e0abb-7f17-447f-b054-7b73d6d7581d}",
+          "default": false,
+          "enableWhen": "${config:useProxyAuthentication}=='true'"
+        },
+        "explicitCredsUsername": { // Proxy Auth with Default Creds
+          "type": "string",
+          "title": "@Property_AuthUsername;{c35e0abb-7f17-447f-b054-7b73d6d7581d}",
+          "default": "<unspecified>",
+          "enableWhen": "${config:useExplicitCreds}=='true'"
+        },
+        "explicitCredsPw": { // Proxy Auth with Default Creds
+          "type": "string",
+          "title": "@Property_AuthPassword;{c35e0abb-7f17-447f-b054-7b73d6d7581d}",
+          "format": "secret",
+          "default": "<unspecified>",
+          "enableWhen": "${config:useExplicitCreds}=='true'"
+        }
+      }
+    }
+  },
+  "categories": {
+    "proxy": {
+      "title": "@Category_ProxyTitle;{c35e0abb-7f17-447f-b054-7b73d6d7581d}",
+      "visibleWhen": "${feature:Identity.ProxyConfigInIDE} == 'true'"
+    },
+    "proxy.settings": {
+      "title": "@Category_ProxySettingsTitle;{c35e0abb-7f17-447f-b054-7b73d6d7581d}"
+    }
+  }
+}

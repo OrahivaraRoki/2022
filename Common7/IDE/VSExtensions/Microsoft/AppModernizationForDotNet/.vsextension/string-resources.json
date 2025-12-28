@@ -1,0 +1,61 @@
+{
+  // Menus
+  "AppModernization.Menus.Main": "GitHub Copilot App Modernization for .NET",
+  "AppModernization.Menus.MigrationTasks": "Migration Tasks",
+  "AppModernization.Menus.CustomTasks": "Custom Tasks",
+  "AppModernization.Menus.InProcContainer": "InProc Container",
+
+  // Migration task commands
+  "AppModernization.Commands.MigrateToCommunicationEmail.DisplayName": "Migrate to Azure Communication Services Email",
+  "AppModernization.Commands.MigrateToCommunicationEmail.Description": "Generates a migration task to use Azure Communication Service email based on the current project configuration. And start the migration based on the migration task.",
+  "AppModernization.Commands.MigrateToConfluentKafka.DisplayName": "Migrate to Kafka on Confluent Cloud",
+  "AppModernization.Commands.MigrateToConfluentKafka.Description": "Generates a migration task to use Apache Kafka on Confluent Cloud with managed identity for secure, credential-free authentication.",
+  "AppModernization.Commands.MigrateToEventHubsKafka.DisplayName": "Migrate to Azure Event Hubs for Kafka",
+  "AppModernization.Commands.MigrateToEventHubsKafka.Description": "Generates a migration task to use Azure Event Hubs for Kafka with managed identity for secure, credential-free authentication.",
+  "AppModernization.Commands.MigrateToMicrosoftEntraID.DisplayName": "Migrate Window AD to Microsoft Entra ID",
+  "AppModernization.Commands.MigrateToMicrosoftEntraID.Description": "Generates a migration task to use Microsoft Entra ID to authenticate users",
+  "AppModernization.Commands.MigrateToServiceBus.DisplayName": "Migrate to Azure Service Bus",
+  "AppModernization.Commands.MigrateToServiceBus.Description": "Generates a migration task to use Azure Service Bus based on the current project configuration. And start the migration based on the migration task.",
+  "AppModernization.Commands.MigrateToStorageBlob.DisplayName": "Migrate Object Storage to Azure Blob Storage",
+  "AppModernization.Commands.MigrateToStorageBlob.Description": "Generates a migration task to use Azure Blob Storage based on the current project configuration. And start the migration based on the migration task.",
+  "AppModernization.Commands.MigrateToSecuredCredentialsCommand.DisplayName": "Secure Credentials with Managed Identity and Azure Key Vault",
+  "AppModernization.Commands.MigrateToSecuredCredentialsCommand.Description": "Replaces plaintext credentials with Managed Identity authentication where possible, or secures them in Azure Key Vault when Managed Identity isn't supported.",
+  "AppModernization.Commands.MigrateToSecuredCertificate.DisplayName": "Migrate to Azure Key Vault Certificate",
+  "AppModernization.Commands.MigrateToSecuredCertificate.Description": "Generates a migration task to use Azure Key Vault Certificate based on the current project configuration. And start the migration based on the migration task.",
+  "AppModernization.Commands.MigrateLocalFileToStorageMount.DisplayName": "Migrate Local file to Azure Storage Mount",
+  "AppModernization.Commands.MigrateLocalFileToStorageMount.Description": "Generates a migration task to use Azure Storage Mount for Local File in the current project. And start the migration based on the migration task.",
+  "AppModernization.Commands.MigrateLocalFileToStorageBlob.DisplayName": "Migrate Local file to Azure Blob Storage",
+  "AppModernization.Commands.MigrateLocalFileToStorageBlob.Description": "Generates a migration task to use Azure Blob Storage for Local File in the current project. And start the migration based on the migration task.",
+  "AppModernization.Commands.MigrateToSqlDatabase.DisplayName": "Migrate to Azure SQL Database",
+  "AppModernization.Commands.MigrateToSqlDatabase.Description": "Generates a migration task to use Azure SQL database based on the current project configuration. And start the migration based on the migration task.",
+  "AppModernization.Commands.MigrateToPostgreSQL.DisplayName": "Migrate to Azure Database for PostgreSQL",
+  "AppModernization.Commands.MigrateToPostgreSQL.Description": "Generates a migration task to use Azure Database for PostgreSQL based on the current project configuration. And start the migration based on the migration task.",
+  "AppModernization.Commands.MigrateToAzureRedisCache.DisplayName": "Migrate to Azure Cache for Redis",
+  "AppModernization.Commands.MigrateToAzureRedisCache.Description": "Generates a migration task to use Azure Cache for Redis with managed identity for secure, credential-free authentication based on the current project configuration.",
+  "AppModernization.Commands.MigrateWindowsEventLogToOpenTelemetryPrompt.DisplayName": "Migrate from Windows Event Log to OpenTelemetry",
+  "AppModernization.Commands.MigrateWindowsEventLogToOpenTelemetryPrompt.Description": "Generates a migration task to use OpenTelemetry based on the current project configuration. And start the migration based on the migration task.",
+  "AppModernization.Commands.MigrateToConsoleLogging.DisplayName": "Migrate from file logging to console logging",
+  "AppModernization.Commands.MigrateToConsoleLogging.Description": "Generates a migration task to send output logs to console instead of output logs to files.",
+
+  // Assessment commands
+  "AppModernization.Commands.OpenAssessmentReport.DisplayName": "Open Assessment Report",
+  "AppModernization.Commands.OpenAssessmentReport.Description": "Opens the assessment report for the current project.",
+  "AppModernization.Commands.RunAssessment.DisplayName": "Run Assessment",
+  "AppModernization.Commands.RunAssessment.Description": "Runs an assessment of the current project to identify modernization opportunities.",
+
+  // Support and feedback commands
+  "AppModernization.Commands.Documentation.DisplayName": "Documentation",
+  "AppModernization.Commands.Documentation.Description": "Opens the documentation for GitHub Copilot App Modernization for .NET.",
+  "AppModernization.Commands.ReportIssue.DisplayName": "Report Issues on GitHub",
+  "AppModernization.Commands.ReportIssue.Description": "Opens the GitHub repository to report issues or provide feedback on the extension.",
+
+  // Internal troubleshooting commands
+  "AppModernization.Commands.ListAvailableTools.DisplayName": "List Available Tools in GitHub Copilot",
+  "AppModernization.Commands.ListAvailableTools.Description": "Lists all available tools in GitHub Copilot.",
+  "AppModernization.Commands.ConfigureMcpServer.DisplayName": "Configure MCP Server",
+  "AppModernization.Commands.ConfigureMcpServer.Description": "Configures the MCP server settings for GitHub Copilot.",
+
+  // InProc Container Debug Commands
+  "AppModernization.Commands.GetAppCatInitializeStatusCommand.DisplayName": "AppCat Initialization Status",
+  "AppModernization.Commands.GetAppCatInitializeStatusCommand.Description": "Gets the initialization status of AppCat in the InProc Container."
+}

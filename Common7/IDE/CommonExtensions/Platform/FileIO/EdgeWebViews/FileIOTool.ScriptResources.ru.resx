@@ -1,0 +1,252 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AsyncMethodLabel" xml:space="preserve">
+    <value>[Асинхронный]</value>
+  </data>
+  <data name="BacktraceAriaLabel" xml:space="preserve">
+    <value>Обратная трассировка выбранного файла</value>
+  </data>
+  <data name="BacktraceFileDisplay" xml:space="preserve">
+    <value>Обратная трассировка: {0} для идентификатора процесса: {1}</value>
+    <comment>The title for the backtrace tree. The first parameter is the file name for the tree, the second is a process ID</comment>
+  </data>
+  <data name="BacktraceNoStacks" xml:space="preserve">
+    <value>Не удалось вычислить обратную трассировку для данного файла, стеки недоступны</value>
+  </data>
+  <data name="ContextMenu_Copy" xml:space="preserve">
+    <value>Копировать</value>
+  </data>
+  <data name="ContextMenu_CopyAsMarkdown" xml:space="preserve">
+    <value>Копировать в формате Markdown</value>
+    <comment>Context menu item for copying the selected text to the clipboard as Markdown</comment>
+  </data>
+  <data name="ContextMenu_GoToSourceFile" xml:space="preserve">
+    <value>Перейти к исходному файлу</value>
+  </data>
+  <data name="ExternalCallLabel" xml:space="preserve">
+    <value>[Внешний вызов]</value>
+  </data>
+  <data name="ExternalCodeLabel" xml:space="preserve">
+    <value>[Внешний код]</value>
+  </data>
+  <data name="FileReadsAriaLabel" xml:space="preserve">
+    <value>Операции чтения из файла</value>
+  </data>
+  <data name="FileReadsHeaderKBRead" xml:space="preserve">
+    <value>Данных прочитано (КБ)</value>
+  </data>
+  <data name="FileReadWriteHeaderCount" xml:space="preserve">
+    <value>Количество</value>
+  </data>
+  <data name="FileReadWriteHeaderDuplicationFactor" xml:space="preserve">
+    <value>Коэффициент дублирования</value>
+  </data>
+  <data name="FileReadWriteHeaderName" xml:space="preserve">
+    <value>Имя</value>
+  </data>
+  <data name="FileReadWriteHeaderSize" xml:space="preserve">
+    <value>Размер файла на диске (КБ)</value>
+  </data>
+  <data name="FileReadWriteTreeGrid_DataReadTooltip" xml:space="preserve">
+    <value>Данные, считанные из файла, в КБ. В строках родительского файла отображается общий объем данных, считанных из этого файла во всех операциях чтения. В строках родительского процесса отображается общее количество байт, считанных каждой операцией чтения в этом процессе.</value>
+  </data>
+  <data name="FileReadWriteTreeGrid_DataWriteTooltip" xml:space="preserve">
+    <value>Данные, записанные в файл, в КБ. В родительских строках отображается общий объем данных, записанных в этот файл, во всех операциях записи. В строках родительского процесса отображается общее количество байтов, записанных в ходе каждой операции записи в этом процессе.</value>
+  </data>
+  <data name="FileReadWriteTreeGrid_NameTooltip" xml:space="preserve">
+    <value>Имя файла</value>
+  </data>
+  <data name="FileReadWriteTreeGrid_ReadCountTooltip" xml:space="preserve">
+    <value>Сколько раз файл был прочитан</value>
+  </data>
+  <data name="FileReadWriteTreeGrid_ReadDuplicationFactorTooltip" xml:space="preserve">
+    <value>Количество байтов, считанных из файла, деленное на размер файла. В родительских строках файлов отображается общее количество байтов, считанных из файла, деленное на средний размер файла во всех операциях чтения.</value>
+  </data>
+  <data name="FileReadWriteTreeGrid_SizeTooltip" xml:space="preserve">
+    <value>Размер файла в КБ. В родительских строках файлов отображается средний размер дочерних строк.</value>
+  </data>
+  <data name="FileReadWriteTreeGrid_WriteCountTooltip" xml:space="preserve">
+    <value>Сколько раз производилась запись в файл</value>
+  </data>
+  <data name="FileReadWriteTreeGrid_WriteDuplicationFactorTooltip" xml:space="preserve">
+    <value>Количество записанных в файл байтов, деленное на размер файла. В родительских строках отображается общее количество записанных в файл байтов, деленное на средний размер файла во всех операциях записи.</value>
+  </data>
+  <data name="FileWritesAriaLabel" xml:space="preserve">
+    <value>Операции записи в файл</value>
+  </data>
+  <data name="FileWritesHeaderKBWritten" xml:space="preserve">
+    <value>Данных записано (КБ)</value>
+  </data>
+  <data name="FoldedNativeLabel" xml:space="preserve">
+    <value>[Собственный]</value>
+  </data>
+  <data name="HeaderModuleName" xml:space="preserve">
+    <value>Имя модуля</value>
+  </data>
+  <data name="HeaderModuleNameToolTip" xml:space="preserve">
+    <value>Имя модуля, содержащего эту функцию.</value>
+  </data>
+  <data name="LoadingDataMessage" xml:space="preserve">
+    <value>Идет загрузка данных...</value>
+  </data>
+  <data name="MultipleModuleLabel" xml:space="preserve">
+    <value>Несколько модулей</value>
+  </data>
+  <data name="NoDataMessage" xml:space="preserve">
+    <value>В выбранном диапазоне времени не было операций файлового ввода/вывода</value>
+  </data>
+  <data name="NoSource" xml:space="preserve">
+    <value>Не удалось определить расположение источника.</value>
+  </data>
+  <data name="Overlay_ProgressIndeterminateAriaLabel" xml:space="preserve">
+    <value>Загрузка данных…</value>
+    <comment>Aria label for indeterminate progress bar in File IO tool after data collection</comment>
+  </data>
+  <data name="SelectFileMessage" xml:space="preserve">
+    <value>Выберите файл для просмотра обратной трассировки.</value>
+  </data>
+  <data name="ShowJmc" xml:space="preserve">
+    <value>Показать только мой код</value>
+  </data>
+  <data name="ShowNative" xml:space="preserve">
+    <value>Показать машинный код</value>
+  </data>
+  <data name="SystemCallLabel" xml:space="preserve">
+    <value>[Системный вызов]</value>
+  </data>
+  <data name="SystemCodeLabel" xml:space="preserve">
+    <value>[Системный код]</value>
+  </data>
+  <data name="UnableShowDataMessage" xml:space="preserve">
+    <value>Не удалось отобразить данные</value>
+  </data>
+  <data name="UnknownDataLabel" xml:space="preserve">
+    <value>[Неизвестно]</value>
+  </data>
+  <data name="UnknownModuleLabel" xml:space="preserve">
+    <value>[Внешний код]</value>
+  </data>
+  <data name="UnwalkableStackLabel" xml:space="preserve">
+    <value>[Невозможно выполнить обход]</value>
+  </data>
+  <data name="VerticalSplitterAriaLabel" xml:space="preserve">
+    <value>Разделитель</value>
+  </data>
+</root>

@@ -1,0 +1,42 @@
+/* Figma to hyperlink button: https://www.figma.com/design/QpHlZj3bX7yVSCpuO4yC0e/Fluent-Visual-Studio-UI-Kit--Dev18-?node-id=9864-193321&m=dev */
+button.hyperlink-button {
+    padding: var(--PrimitiveXXS, 2px) var(--PrimitiveS, 8px);
+    cursor: pointer;
+    background-image: none; /*This overrides a background image injected by Plugin.css*/
+    background-color: transparent;
+    color: var(--Fluent-Shell-Fill-Hyperlink-Primary, #003E92);
+    border: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-color: transparent;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    border-radius: var(--M, 4px);
+    margin-left: auto;
+}
+
+    button.hyperlink-button:disabled {
+        color: var(--Fluent-Shell-Fill-Hyperlink-Disabled, rgba(0, 0, 0, 0.36));
+        background-color: transparent;
+        border: none;
+        cursor: not-allowed;
+    }
+
+    button.hyperlink-button:enabled:hover {
+        color: var(--Fluent-Shell-Fill-Hyperlink-Secondary, #001A68);
+        background: var(--Fluent-Shell-Fill-Subtle-Secondary, rgba(0, 0, 0, 0.06));
+        border-color: transparent;
+    }
+
+    button.hyperlink-button:enabled:focus {
+        color: var(--Fluent-Shell-Fill-Hyperlink-Secondary, #001A68);
+        background: var(--Fluent-Shell-Fill-Subtle-Secondary, rgba(0, 0, 0, 0.06));
+        border-color: transparent;
+    }
+
+    button.hyperlink-button:enabled:active {
+        color: var(--Fluent-Shell-Fill-Hyperlink-Tertiary, #005FB8);
+        background-color: transparent;
+        border-color: transparent;
+    }

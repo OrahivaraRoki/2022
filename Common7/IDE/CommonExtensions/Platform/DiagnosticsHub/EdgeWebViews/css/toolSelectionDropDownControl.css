@@ -1,0 +1,145 @@
+#toolSelectionControl {
+    overflow: visible;
+    display: inline-grid;
+    grid-template-rows: auto 0px;
+    position: relative;
+}
+
+#toolSelectionDropdown {
+    position: relative;
+    grid-row: 1;
+    padding-left: 6px;
+    display: flex;
+    align-items: center;
+    gap: var(--PrimitiveXS, 4px);
+    border-radius: var(--M, 4px);
+    background: transparent;
+}
+
+#toolSelectionDropdown:hover {
+    background: var(--Fluent-Shell-Fill-Control-Secondary, rgba(249, 249, 249, 0.50));
+    border: 1px solid var(--Fluent-Shell-Stroke-Control-Default, rgba(0, 0, 0, 0.06));
+}
+
+    #toolSelectionDropdown.flyoutActive {
+        color: var(--Fluent-Shell-Fill-Text-Secondary, rgba(0, 0, 0, 0.62));
+        background: var(--Fluent-Shell-Fill-Control-Tertiary, rgba(249, 249, 249, 0.30));
+        border: 1px solid var(--Fluent-Shell-Stroke-Control-Default, rgba(0, 0, 0, 0.06));
+    }
+
+    #toolSelectionDropdown > .button-image {
+        background-repeat: no-repeat;
+        height: 1.333em;
+        width: 1.333em;
+        flex-shrink: 0;
+    }
+
+/* Figma for flyout menu: https://www.figma.com/design/QpHlZj3bX7yVSCpuO4yC0e/Fluent-Visual-Studio-UI-Kit--Dev18-?node-id=11205-83103&t=14ZXBqFRs3B2oVz4-4 */
+#toolSelectionFlyout {
+    position: absolute;
+    grid-row: 2;
+    margin-top: -1px;
+    display: none;
+    overflow: auto;
+    border: var(--Thin, 1px) solid var(--Fluent-Shell-Stroke-Surface-Flyout, rgba(0, 0, 0, 0.06));
+    background: var(--Fluent-Shell-Background-Solid-Tertiary, #F9F9F9);
+    box-shadow: 0px 4px 12px 0px var(--Fluent-Shell-Shadow-Flyout, rgba(0, 0, 0, 0.14));
+    min-width: max-content;
+}
+
+    #toolSelectionFlyout.flyoutActive {
+        display: block;
+        display: flex;
+        flex-direction: column;
+        border-radius: var(--M, 4px);
+        gap: var(--PrimitiveXS, 4px);
+    }
+
+    #toolSelectionFlyout > li {
+        flex-shrink: 0;
+    }
+
+    /* Figma for flyout menu item: https://www.figma.com/design/QpHlZj3bX7yVSCpuO4yC0e/Fluent-Visual-Studio-UI-Kit--Dev18-?node-id=11205-57919&m=dev&fuid=626927153716908741 */
+        #toolSelectionFlyout > li > .flyoutItem {
+            display: flex;
+            align-items: center;
+            width: 100%;
+
+            border-radius: var(--M, 4px);
+            border: var(--Thin, 1px) solid var(--Fluent-Shell-Stroke-Control-Transparent, rgba(255, 255, 255, 0.00));;
+            background: var(--Fluent-Shell-Fill-Subtle-Transparent, rgba(255, 255, 255, 0.00));
+            padding: var(--PrimitiveXXS, 2px) 20px var(--PrimitiveXXS, 2px) var(--PrimitiveXS, 4px);
+
+            gap: var(--PrimitiveXS, 4px);
+            align-self: stretch;
+        }
+
+        #toolSelectionFlyout > li > .flyoutItem.hasFocus {
+            background: var(--Fluent-Shell-Fill-Subtle-Tertiary, rgba(255, 255, 255, 0.00));
+        }
+
+            #toolSelectionFlyout > li > .flyoutItem:active {
+                background: var(--Fluent-Shell-Fill-Subtle-Secondary, rgba(0, 0, 0, 0.06));
+            }
+
+            #toolSelectionFlyout > li > .flyoutItem.disabled {
+                background: var(--Shell-Fill-Subtle-Disabled, rgba(0, 0, 0, 0.00));
+            }
+
+            #toolSelectionFlyout > li > .flyoutItem > span {
+                line-height: 20px;
+            }
+
+            #toolSelectionFlyout > li > .flyoutItem:active > span {
+                color: var(--Fluent-Shell-Fill-Text-Secondary, rgba(0, 0, 0, 0.62));
+            }
+
+            #toolSelectionFlyout > li > .flyoutItem.disabled > span {
+                color: var(--Fluent-Shell-Fill-Text-Disabled, rgba(0, 0, 0, 0.36));
+            }
+
+            #toolSelectionFlyout > li > .flyoutItem > div.button-image {
+                grid-column: 1;
+                background-repeat: no-repeat;
+                height: 1.333em;
+                width: 1.333em;
+                margin-left: 8px;
+            }
+
+            #toolSelectionFlyout > li > .flyoutItem > input[type="checkbox"] {
+                position: absolute;
+                opacity: 0;
+                width: 0;
+                height: 0;
+                margin: 0;
+            }
+
+            #toolSelectionFlyout > li > .flyoutItem > div[role="img"] {
+                width: 16px;
+                height: 16px;
+                cursor: pointer;
+                display: inline-block;
+                vertical-align: middle;
+            }
+
+            #toolSelectionFlyout > li > .flyoutItem  > input[type="checkbox"]:not(:checked) + div[role="img"] > svg {
+                visibility: hidden;
+            }
+
+            #toolSelectionFlyout > li > .flyoutItem > input:focus, #toolSelectionFlyout > li > .flyoutItem:focus {
+                outline: none;
+            }
+
+            #toolSelectionFlyout > #toolSettingsItem > .flyoutItem > #settingsText {
+                position: relative;
+            }
+
+            #toolSelectionFlyout > #toolSettingsItem > .separator-horizontal {
+                display: flex;
+                padding: var(--PrimitiveXXS, 2px) 0px;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                align-self: stretch;
+                border-bottom: 1px solid var(--Fluent-Shell-Stroke-Divider-Default, rgba(0, 0, 0, 0.08));
+            }

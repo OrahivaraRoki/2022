@@ -1,0 +1,66 @@
+﻿.base-container {
+    width: 100%;
+    height: 100%;
+}
+
+.header-float {
+    top: 0;
+    margin: 0;
+    padding: 0;
+    z-index: 1000;
+    background-color: var(--plugin-background-color, transparent);
+}
+
+.main-usermessage-container {
+    height: 150px;
+}
+
+.main-usermessage-container .usermessage-message {
+    background-color: transparent;
+    text-align: center;
+    width: 100%;
+    display: block;
+    position: absolute;
+    top: 50%;
+}
+
+
+.main-swimlane-container {
+    grid-row: 2;
+    grid-column: 1;
+    height: 100%;
+    width: 100%;
+}
+
+.footer-container {
+    background-color: transparent;
+    width: 100%;
+    position: fixed;
+    bottom: 0px;
+    /* Above everything*/
+    z-index: 1001;
+}
+
+a:link {
+    text-decoration: none;
+    color: var(--diagnostics-information-link-foreground, lightblue);
+    background-color: transparent;
+}
+
+a:visited {
+    text-decoration: none;
+    color: var(--diagnostics-information-link-foreground, lightblue);
+    background-color: transparent;
+}
+
+a:hover {
+    text-decoration: none;
+    color: var(--diagnostics-information-link-foreground-hover, lightblue);
+    background-color: transparent;
+}
+
+a:active {
+    text-decoration: none;
+    color: var(--diagnostics-information-link-foreground-pressed, lightblue);
+    background-color: transparent;
+}

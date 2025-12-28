@@ -1,0 +1,90 @@
+// These are needed to allow importing .vssettings files exported from Dev17.
+// Dev18 currently exports all settings to 'Text Editor_General'
+[$RootKey$\UserSettings\Text Editor_General]
+"Package"="{e269b994-ef71-4ce0-8bcd-581c217372e8}"
+"Category"="{c178af61-531a-46f0-bd57-102d9e42c711}"
+"VSSettingsMigration"=dword:00000001
+
+[$RootKey$\UserSettings\Text Editor_Advanced]
+"Package"="{e269b994-ef71-4ce0-8bcd-581c217372e8}"
+"Category"="{efd55f3d-23c1-4a1d-a58b-77295611c7d4}"
+"VSSettingsMigration"=dword:00000001
+
+[$RootKey$\UserSettings\Text Editor_Code Cleanup]
+"Package"="{e269b994-ef71-4ce0-8bcd-581c217372e8}"
+"Category"="{D15E80D1-F395-4D76-9C1B-5C0923248E4F}"
+"VSSettingsMigration"=dword:00000001
+
+[$RootKey$\UserSettings\CodeLens]
+"Package"="{E269B994-EF71-4CE0-8BCD-581C217372E8}"
+"Category"="{04DA95C1-B198-491D-BB93-DAD8610F3019}"
+"VSSettingsMigration"=dword:00000001
+
+[$RootKey$\ToolWindows\{6324226f-61b6-4f28-92ee-18d4b5fe1e48}]
+@="{e269b994-ef71-4ce0-8bcd-581c217372e8}"
+"Float"="100, 100, 550, 575"
+"Name"="Find In Files"
+"Window"="6324226f-61b6-4f28-92ee-18d4b5fe1e48"
+
+[$RootKey$\BrokeredServices\Microsoft.VisualStudio.Shell.OpenDocumentService\1.0]
+@="{e269b994-ef71-4ce0-8bcd-581c217372e8}"
+// See ServiceAudience enum
+"audience"=dword:10000C03
+
+[$RootKey$\BrokeredServices\Microsoft.VisualStudio.Shell.OpenDocumentService\1.1]
+@="{e269b994-ef71-4ce0-8bcd-581c217372e8}"
+// See ServiceAudience enum
+"audience"=dword:10000C03
+
+// HACK: Register our MEF brokered services as being proffered by MefServiceBrokerPackage
+// with PackageGuid {95faa709-2640-4f04-a6b5-657b26d9d494}.
+//
+// MEF brokered services don't require PKGDEF entries on VS Windows to work but registering
+// them ensures that no calls to GetProxyAsync() for these services ever return before
+// MefServiceBrokerPackage finishes loading and proferring its packages, preventing
+// intermittently null proxies.
+//
+[$RootKey$\BrokeredServices\Microsoft.VisualStudio.Shell.DiagnosticManagerService\1.0]
+@="{95faa709-2640-4f04-a6b5-657b26d9d494}"
+// See ServiceAudience enum
+"Audience"=dword:10000003
+
+[$RootKey$\BrokeredServices\Microsoft.VisualStudio.Shell.DiagnosticManagerService\1.1]
+@="{95faa709-2640-4f04-a6b5-657b26d9d494}"
+// See ServiceAudience enum
+"Audience"=dword:10000003
+
+[$RootKey$\BrokeredServices\Microsoft.VisualStudio.Shell.DiagnosticViewerService\1.0]
+@="{95faa709-2640-4f04-a6b5-657b26d9d494}"
+// See ServiceAudience enum
+"Audience"=dword:10000503
+
+[$RootKey$\BrokeredServices\Microsoft.VisualStudio.Shell.DiagnosticViewerService\1.1]
+@="{95faa709-2640-4f04-a6b5-657b26d9d494}"
+// See ServiceAudience enum
+"Audience"=dword:10000503
+
+[$RootKey$\BrokeredServices\Microsoft.VisualStudio.Shell.DiagnosticManagerBroadcastService\1.0]
+@="{95faa709-2640-4f04-a6b5-657b26d9d494}"
+// See ServiceAudience enum
+"Audience"=dword:00000003
+
+[$RootKey$\BrokeredServices\Microsoft.VisualStudio.Shell.DiagnosticManagerBroadcastService\1.1]
+@="{95faa709-2640-4f04-a6b5-657b26d9d494}"
+// See ServiceAudience enum
+"Audience"=dword:00000003
+
+[$RootKey$\BrokeredServices\Microsoft.VisualStudio.Editor.TextEditorSynchronizationService\1.0]
+@="{95faa709-2640-4f04-a6b5-657b26d9d494}"
+// See ServiceAudience enum
+"Audience"=dword:10000003
+
+[$RootKey$\BrokeredServices\Microsoft.VisualStudio.Editor.EditorOptionsService\1.1]
+@="{95faa709-2640-4f04-a6b5-657b26d9d494}"
+// See ServiceAudience enum
+"Audience"=dword:10000003
+
+[$RootKey$\BrokeredServices\Microsoft.VisualStudio.Editor.RecentEditsContextProvider\0.3]
+@="{95faa709-2640-4f04-a6b5-657b26d9d494}"
+// See ServiceAudience enum
+"Audience"=dword:10000003

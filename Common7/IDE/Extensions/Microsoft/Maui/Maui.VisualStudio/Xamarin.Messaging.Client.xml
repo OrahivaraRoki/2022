@@ -1,0 +1,2479 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Xamarin.Messaging.Client</name>
+    </assembly>
+    <members>
+        <member name="T:Xamarin.Messaging.Client.Agent">
+            <summary>
+            Base class for out of process Agents
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Client.Agent.#ctor(Xamarin.Messaging.ITopicGenerator)">
+            <summary>
+            Creates a new instance of <see cref="T:Xamarin.Messaging.Client.Agent"/>
+            </summary>
+            <param name="topicGenerator">The topic generator implementation to use</param>
+        </member>
+        <member name="P:Xamarin.Messaging.Client.Agent.HostAddress">
+            <summary>
+            Gets or sets the IP address of the server to connect
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Client.Agent.Port">
+            <summary>
+            Gets or sets the port of the server to connect
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Client.Agent.Tracing">
+            <summary>
+            Gets the configurator for the agent tracing
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Client.Agent.MonitorCompletionAsync(System.String,System.Action,System.Threading.CancellationToken)">
+            <summary>
+            Monitors a given client and executes a given action when the client is disconnected
+            </summary>
+            <param name="clientId">Id of the client to monitor</param>
+            <param name="completionAction">Action to execute when the client disconnects</param>
+        </member>
+        <member name="M:Xamarin.Messaging.Client.Agent.GetMqttClientAsync(System.String)">
+            <summary>
+            Gets the MQTT client for Messaging to use for subscribing and publishing messages
+            </summary>
+            <param name="clientId">Id of the client to create</param>
+            <returns>The MQTT client for Messaging to use</returns>
+        </member>
+        <member name="M:Xamarin.Messaging.Client.Agent.GetEndPoint">
+            <summary>
+            Gets the endpoint of the server to connect
+            </summary>
+            <returns>The endpoint to connect</returns>
+        </member>
+        <member name="M:Xamarin.Messaging.Client.Agent.RegisterCustomHandlersAsync(Xamarin.Messaging.Client.MessageHandlerManager,System.Threading.CancellationToken)">
+            <summary>
+            Registers specific message and request handlers
+            </summary>
+            <param name="manager">The manager to register the new handlers</param>
+        </member>
+        <member name="M:Xamarin.Messaging.Client.Agent.OnStartedAsync">
+            <summary>
+            Executes extra logic after the agent is started and connected
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Client.Agent.OnStoppedAsync">
+            <summary>
+            Executes extra logic after the agent is stopped and disconnected
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Client.Agent.SendLogFileMessagesAsync">
+            <summary>
+            Sends the log file of the agent and any extra log files defined by derived classes
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Client.Agent.ConfigureTracing(Xamarin.Messaging.Client.TracingConfigurator)">
+            <summary>
+            Configures the trace sources and source levels for the agent
+            </summary>
+            <param name="configurator">Instance to configure the tracing</param>
+        </member>
+        <member name="M:Xamarin.Messaging.Client.Agent.SendCustomLogFileMessagesAsync">
+            <summary>
+            Sends extra log files for a specific agent
+            </summary>
+        </member>
+        <member name="T:Xamarin.Messaging.Client.AgentArguments">
+            <summary>
+            Represents the possible arguments to use when starting an agent
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Client.AgentArguments.Port">
+            <summary>
+            Port of the server to connect
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Client.AgentArguments.ProcessId">
+            <summary>
+            Id of the parent process that launches the agent
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Client.AgentArguments.DateTime">
+            <summary>
+            Date and time of the start action
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Client.AgentArguments.PingIntervalSecs">
+            <summary>
+            Interval for sending ping messages between agent and broker
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Client.AgentArguments.LogVerbosity">
+            <summary>
+            Verbosity of the logging to use in the agent
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Client.AgentArguments.SessionId">
+            <summary>
+            Unique identifier of the agent start session
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Client.AgentArguments.Culture">
+            <summary>
+            Culture used for localizing the agent resources
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Client.AgentArguments.BasePath">
+            <summary>
+            Base path to use for accessing Messaging related content
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Client.AgentArguments.SdksPath">
+            <summary>
+            Path used to install dependency SDKs
+            If it's not set, it will be calculated base on the <see cref="P:Xamarin.Messaging.Client.AgentArguments.BasePath"/>
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Client.AgentArguments.BuildsPath">
+            <summary>
+            Path used for build outputs
+            If it's not set, it will be calculated base on the <see cref="P:Xamarin.Messaging.Client.AgentArguments.BasePath"/>
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Client.AgentArguments.LogsPath">
+            <summary>
+            Path to use for the log files
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Client.AgentArguments.Version">
+            <summary>
+            Version of the agent
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Client.AgentArguments.VersionInfo">
+            <summary>
+            Extended version of the agent
+            </summary>
+        </member>
+        <member name="T:Xamarin.Messaging.Client.AgentArgumentsParser">
+            <summary>
+            Parser of the arguments needed to start an agent
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Client.AgentArgumentsParser.ParseArguments(System.String[])">
+            <summary>
+            Parses a list of arguments to start an agent and returns a typed <see cref="T:Xamarin.Messaging.Client.AgentArguments"/>
+            </summary>
+            <param name="arguments">List of arguments to parse</param>
+            <returns>The parsed agent arguments as a typed object</returns>
+        </member>
+        <member name="T:Xamarin.Messaging.Client.AgentBase">
+            <summary>
+            Base class for agents, whether in process or out of process
+            </summary>
+        </member>
+        <member name="F:Xamarin.Messaging.Client.AgentBase.tracer">
+            <summary>
+            Tracer to use by the specific agent implementation
+            </summary>
+        </member>
+        <member name="F:Xamarin.Messaging.Client.AgentBase.topicGenerator">
+            <summary>
+            Topic generator to use by the specific agent implementation
+            </summary>
+        </member>
+        <member name="F:Xamarin.Messaging.Client.AgentBase.connection">
+            <summary>
+            Messaging connection to use by the specific agent implementation
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Client.AgentBase.#ctor(Xamarin.Messaging.ITopicGenerator)">
+            <summary>
+            Creates a new instance of <see cref="T:Xamarin.Messaging.Client.AgentBase"/>
+            </summary>
+            <param name="topicGenerator">Topic generator to use by the specific agent implementation</param>
+        </member>
+        <member name="E:Xamarin.Messaging.Client.AgentBase.Disconnected">
+            <summary>
+            Event used to notify when the agent is disconnected
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Client.AgentBase.Name">
+            <summary>
+            Gets the name of the agent
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Client.AgentBase.Version">
+            <summary>
+            Gets the version of the agent
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Client.AgentBase.VersionInfo">
+            <summary>
+            Gets the extended version of the agent
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Client.AgentBase.IsRunning">
+            <summary>
+            Gets a value indicating if the agent is currently running
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Client.AgentBase.IsConnected">
+            <summary>
+            Gets a value indicating if the agent connection is currently active
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Client.AgentBase.Client">
+            <summary>
+            Gets or sets the Messaging client used by the agent to send and receive messages
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Client.AgentBase.RegisteredHandlers">
+            <summary>
+            Gets the list of message and requested handlers used by the agent
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Client.AgentBase.PingIntervalSecs">
+            <summary>
+            Gets the interval for sending ping messages between agent and broker
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Client.AgentBase.StartAsync(System.Threading.CancellationToken)">
+            <summary>
+            Configures and starts the agent by creating the connection to the server,
+            registering the message and request handlers, configuring logging, 
+            and running extra connection logic determined by the specific agents
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Client.AgentBase.StopAsync">
+            <summary>
+            Stops the agent execution by disconnecting from the server 
+            and executing any specific cleaning logic determined by the specific agents
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Client.AgentBase.GetMqttClientAsync(System.String)">
+            <summary>
+            Gets the MQTT client for Messaging to use for subscribing and publishing messages
+            </summary>
+            <param name="clientId">Id of the client to create</param>
+            <returns>The MQTT client for Messaging to use</returns>
+        </member>
+        <member name="M:Xamarin.Messaging.Client.AgentBase.GetEndPoint">
+            <summary>
+            Gets the endpoint of the server to connect
+            </summary>
+            <returns>The endpoint to connect</returns>
+        </member>
+        <member name="M:Xamarin.Messaging.Client.AgentBase.InitializeOnMainThreadAsync">
+            <summary>
+            Optional extensibility point to define specific agent initialization logic to run on the main thread
+            Each specific agent will be responsible to define which is the main thread
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Client.AgentBase.InitializeAsync">
+            <summary>
+            Optional extensibility point to define specific thread independent agent initialization logic
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Client.AgentBase.RegisterCustomHandlersAsync(Xamarin.Messaging.Client.MessageHandlerManager,System.Threading.CancellationToken)">
+            <summary>
+            Registers specific message and request handlers
+            </summary>
+            <param name="manager">The manager to register the new handlers</param>
+        </member>
+        <member name="M:Xamarin.Messaging.Client.AgentBase.TryRegisterHandlerAsync``2(Xamarin.Messaging.Client.IRequestHandler{``0,``1})">
+            <summary>
+            Tries to register a given request handler
+            </summary>
+            <typeparam name="TMessage">Type of the request message</typeparam>
+            <typeparam name="TResult">Type of the response message</typeparam>
+            <param name="requestHandler">Request handler to register</param>
+        </member>
+        <member name="M:Xamarin.Messaging.Client.AgentBase.TryRegisterHandlerAsync``1(Xamarin.Messaging.Client.IRequestHandler{``0})">
+            <summary>
+            Tries to register a given message handler
+            </summary>
+            <typeparam name="TMessage">Type of the message</typeparam>
+            <param name="messageHandler">Message handler to register</param>
+        </member>
+        <member name="M:Xamarin.Messaging.Client.AgentBase.RegisterAgentAsync(Xamarin.Messaging.AgentInfo)">
+            <summary>
+            Register the agent by sending a register message with the agent information
+            </summary>
+            <param name="agentInfo">Information to register the agent</param>
+        </member>
+        <member name="M:Xamarin.Messaging.Client.AgentBase.HandleInitializationErrorAsync(System.Runtime.ExceptionServices.ExceptionDispatchInfo)">
+            <summary>
+            Handles any error occurred during the agent initialization
+            </summary>
+            <param name="initializationError">Error to handle</param>
+        </member>
+        <member name="M:Xamarin.Messaging.Client.AgentBase.OnStartingAsync">
+            <summary>
+            Optional extensibility point to execute extra logic when the agent is starting and before the connection to the server takes place
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Client.AgentBase.OnStartedAsync">
+            <summary>
+            Optional extensibility point to execute extra logic after the agent is started and connected
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Client.AgentBase.OnStoppingAsync">
+            <summary>
+            Optional extensibility point to execute extra logic when the agent is stopping and before the disconnection from the server takes place
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Client.AgentBase.OnStoppedAsync">
+            <summary>
+            Optional extensibility point to execute extra logic after the agent is stopped and disconnected
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Client.AgentBase.OnDisconnected">
+            <summary>
+            Optional extensibility point to execute extra logic after the agent is disconnected from the server
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Client.AgentBase.GetAgentInfo">
+            <summary>
+            Gets the agent information, which is based on the <see cref="P:Xamarin.Messaging.Client.AgentBase.Name"/> and <see cref="P:Xamarin.Messaging.Client.AgentBase.Version"/>
+            </summary>
+            <returns>The information of the current agent</returns>
+        </member>
+        <member name="M:Xamarin.Messaging.Client.AgentBase.GetDefaultMessagePriority">
+            <summary>
+            Gets the default priority for sending messages
+            </summary>
+            <returns>The priority to use for sending messages</returns>
+        </member>
+        <member name="M:Xamarin.Messaging.Client.AgentBase.GetPayloadHeader(System.Byte[])">
+            <summary>
+            Gets the Messaging header portion of a given payload as a typed object
+            </summary>
+            <param name="payload">Payload to get the header from</param>
+            <returns>Typed object representing the Messaging header</returns>
+        </member>
+        <member name="T:Xamarin.Messaging.Client.AgentConsoleRunner`1">
+            <summary>
+            Represents a console runner for Messaging out of process agents
+            </summary>
+            <typeparam name="T">The type of agent to run out of process</typeparam>
+        </member>
+        <member name="F:Xamarin.Messaging.Client.AgentConsoleRunner`1.tracer">
+            <summary>
+            Tracer instance to use
+            </summary>
+        </member>
+        <member name="F:Xamarin.Messaging.Client.AgentConsoleRunner`1.agentStoppedSignal">
+            <summary>
+            Signal to use to know when the agent is stopped
+            </summary>
+        </member>
+        <member name="F:Xamarin.Messaging.Client.AgentConsoleRunner`1.agent">
+            <summary>
+            The agent instance that the runner owns
+            </summary>
+        </member>
+        <member name="F:Xamarin.Messaging.Client.AgentConsoleRunner`1.sessionId">
+            <summary>
+            The unique identifier of the agent start session
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Client.AgentConsoleRunner`1.#ctor(`0,System.String[])">
+            <summary>
+            Creates a new instance of <see cref="T:Xamarin.Messaging.Client.AgentConsoleRunner`1"/>
+            </summary>
+            <param name="agent">The agent to run</param>
+            <param name="arguments">The arguments to run the agent</param>
+        </member>
+        <member name="M:Xamarin.Messaging.Client.AgentConsoleRunner`1.#ctor(`0,Xamarin.Messaging.Client.AgentArguments)">
+            <summary>
+            Creates a new instance of <see cref="T:Xamarin.Messaging.Client.AgentConsoleRunner`1"/>
+            </summary>
+            <param name="agent">The agent to run</param>
+            <param name="arguments">The arguments to run the agent</param>
+        </member>
+        <member name="M:Xamarin.Messaging.Client.AgentConsoleRunner`1.#ctor(`0,System.Int32,System.String,System.String,System.Int32,System.Boolean,System.String,System.String,System.String,System.String,System.String,System.String)">
+            <summary>
+            Creates a new instance of <see cref="T:Xamarin.Messaging.Client.AgentConsoleRunner`1"/>
+            </summary>
+            <param name="agent">The agent to run</param>
+            <param name="port">The port of the server to connect</param>
+            <param name="processId">The id of the parent process that launches the agent</param>
+            <param name="dateTime">The date and time of the start action</param>
+            <param name="pingIntervalSecs">The interval for sending ping messages between agent and broker</param>
+            <param name="logVerbosity">The verbosity of the logging to use in the agent</param>
+            <param name="sessionId">The unique identifier of the agent start session</param>
+            <param name="culture">The culture used for localizing the agent resources</param>
+            <param name="basePath">The path to use for accessing Messaging related content</param>
+            <param name="sdksPath">The path used to install dependency SDKs</param>
+            <param name="buildsPath">The path used for build outputs</param>
+            <param name="logsPath">The path to use for the log files</param>
+        </member>
+        <member name="M:Xamarin.Messaging.Client.AgentConsoleRunner`1.RunAsync(System.Threading.CancellationToken)">
+            <summary>
+            Starts the agent process
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Client.AgentConsoleRunner`1.OnBeforeRunningAsync">
+            <summary>
+            Perform extra logic before running the agent process
+            </summary>
+        </member>
+        <member name="T:Xamarin.Messaging.Client.AgentInProcess">
+            <summary>
+            Base class for in-process Agents
+            </summary>
+        </member>
+        <member name="F:Xamarin.Messaging.Client.AgentInProcess.messagingServer">
+            <summary>
+            Messaging server instance to use by derived agents
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Client.AgentInProcess.#ctor(Xamarin.Messaging.Server.IMessagingServer,Xamarin.Messaging.ITopicGenerator)">
+            <summary>
+            Creates a new instance of <see cref="T:Xamarin.Messaging.Client.AgentInProcess"/>
+            </summary>
+            <param name="messagingServer">Messaging server instance to use</param>
+            <param name="topicGenerator">Topic generator to use</param>
+            <param name="logger">Logger to use</param>
+        </member>
+        <member name="M:Xamarin.Messaging.Client.AgentInProcess.GetMqttClientAsync(System.String)">
+            <summary>
+            Gets the in memory MQTT client for Messaging to use for subscribing and publishing messages
+            </summary>
+            <param name="clientId">Id of the client to create</param>
+            <returns>The in memory MQTT client for Messaging to use</returns>
+        </member>
+        <member name="M:Xamarin.Messaging.Client.AgentInProcess.GetDefaultMessagePriority">
+            <summary>
+            Gets the default priority for sending messages
+            In-memory clients are in-process with the Broker so they don't experience latency or network issues
+            For that reason we can lower the QoS at minimum (MessagePriority.Low)
+            </summary>
+            <returns>The priority to use for sending messages</returns>
+        </member>
+        <member name="T:Xamarin.Messaging.Client.ClientMonitor">
+            <summary>
+            Represents a monitor of clients that uses pings and timeouts to determine if it is alive
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Client.ClientMonitor.#ctor(System.String,Xamarin.Messaging.Client.IMessagingClient,System.Int32)">
+            <summary>
+            Creates a new instance of <see cref="T:Xamarin.Messaging.Client.ClientMonitor"/>
+            </summary>
+            <param name="clientId">Id of the client to monitor</param>
+            <param name="client">Messaging client instance to use for sending ping messages</param>
+            <param name="pingIntervalSecs">Interval of seconds to use between pings</param>
+        </member>
+        <member name="E:Xamarin.Messaging.Client.ClientMonitor.ClientNotResponsive">
+            <summary>
+            Event that is invoked when a client did not acknowledge the ping in time
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Client.ClientMonitor.StartAsync(System.Threading.CancellationToken)">
+            <summary>
+            Starts the monitoring of the client
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Client.ClientMonitor.Dispose">
+            <summary>
+            Disposes the resources used by the monitor
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Client.ClientMonitor.Dispose(System.Boolean)">
+            <summary>
+            Real disposing logic to dispose the resources used by the monitor
+            </summary>
+        </member>
+        <member name="T:Xamarin.Messaging.Client.ClientDisconnectedReason">
+            <summary>
+            Possible reasons for a client disconnection
+            </summary>
+        </member>
+        <member name="F:Xamarin.Messaging.Client.ClientDisconnectedReason.RemoteDisconnected">
+            <summary>
+            Disconnected by the remote server
+            </summary>
+        </member>
+        <member name="F:Xamarin.Messaging.Client.ClientDisconnectedReason.Closed">
+            <summary>
+            Disconnected intentionally from the client side
+            </summary>
+        </member>
+        <member name="F:Xamarin.Messaging.Client.ClientDisconnectedReason.Error">
+            <summary>
+            Disconnected because of an error in the client side
+            </summary>
+        </member>
+        <member name="T:Xamarin.Messaging.Client.ClientDisconnectedEventArgs">
+            <summary>
+            Arguments used when a client disconnection occurs
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Client.ClientDisconnectedEventArgs.#ctor(Xamarin.Messaging.Client.ClientDisconnectedReason,System.String)">
+            <summary>
+            Creates a new instance of <see cref="T:Xamarin.Messaging.Client.ClientDisconnectedEventArgs"/>
+            </summary>
+            <param name="reason">Reason of the disconnection</param>
+            <param name="message">Message to explain the disconnection, if needed</param>
+        </member>
+        <member name="P:Xamarin.Messaging.Client.ClientDisconnectedEventArgs.Reason">
+            <summary>
+            Gets the reason of the disconnection
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Client.ClientDisconnectedEventArgs.Message">
+            <summary>
+            Gets the message to explain the disconnection, if any
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Client.ApplicationMessageExtensions.GetException(Xamarin.Messaging.Exceptions.MessagingRemoteSerializationInformation)">
+            <summary>
+            Regenerate an exception based on the serialization information saved when serialized
+            </summary>
+            <param name="serializationInformation">Serialization information to use to regenerate the original exception</param>
+            <returns>The regenerated exception</returns>
+        </member>
+        <member name="T:Xamarin.Messaging.Client.DefaultHandler`1">
+            <summary>
+            Provides an inline implementation for request handlers that doesn't require a response
+            By passing the delegate to execute once the request is received, it's not necessary to implement a handler class
+            </summary>
+            <typeparam name="TMessage">Type of request message expected to receive</typeparam>
+        </member>
+        <member name="M:Xamarin.Messaging.Client.DefaultHandler`1.#ctor(System.Action{`0})">
+            <summary>
+            Creates a new instance of <see cref="T:Xamarin.Messaging.Client.DefaultHandler`1"/>
+            </summary>
+            <param name="callback">Action delegate to execute once the request is received</param>
+        </member>
+        <member name="M:Xamarin.Messaging.Client.DefaultHandler`1.#ctor(System.Func{`0,System.Threading.Tasks.Task})">
+            <summary>
+            Creates a new instance of <see cref="T:Xamarin.Messaging.Client.DefaultHandler`1"/>
+            </summary>
+            <param name="callback">Function delegate to execute once the request is received</param>
+        </member>
+        <member name="M:Xamarin.Messaging.Client.DefaultHandler`1.ExecuteAsync(`0)">
+            <summary>
+            Executes the action given in the constructor once the request message is received
+            </summary>
+            <param name="message">Request message received</param>
+        </member>
+        <member name="T:Xamarin.Messaging.Client.DefaultHandler`2">
+            <summary>
+            Provides an inline implementation for request handlers that require a response
+            By passing the delegate to execute once the request is received, it's not necessary to implement a handler class
+            </summary>
+            <typeparam name="TMessage">Type of request message expected to receive</typeparam>
+            <typeparam name="TResult">Type of response message expected to be sent</typeparam>
+        </member>
+        <member name="M:Xamarin.Messaging.Client.DefaultHandler`2.#ctor(System.Func{`0,`1})">
+            <summary>
+            Creates a new instance of <see cref="T:Xamarin.Messaging.Client.DefaultHandler`2"/>
+            </summary>
+            <param name="callback">Synchronous delegate to execute once the request is received</param>
+        </member>
+        <member name="M:Xamarin.Messaging.Client.DefaultHandler`2.#ctor(System.Func{`0,System.Threading.Tasks.Task{`1}})">
+            <summary>
+            Creates a new instance of <see cref="T:Xamarin.Messaging.Client.DefaultHandler`2"/>
+            </summary>
+            <param name="callback">Asynchronous delegate to execute once the request is received</param>
+        </member>
+        <member name="M:Xamarin.Messaging.Client.DefaultHandler`2.ExecuteAsync(`0)">
+            <summary>
+            Executes the action given in the constructor once the request message is received, and sends a response
+            </summary>
+            <param name="message">Request message received</param>
+            <returns>Response message to send back</returns>
+        </member>
+        <member name="T:Xamarin.Messaging.Client.IRequestHandler">
+            <summary>
+            Base contract to define a request handler with a request and response type
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Client.IRequestHandler.MessageType">
+            <summary>
+            Gets the request message type
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Client.IRequestHandler.ResultType">
+            <summary>
+            Gets the response message type
+            </summary>
+        </member>
+        <member name="T:Xamarin.Messaging.Client.IRequestHandler`1">
+            <summary>
+            Contract to define a request handler that doesn't require a response
+            </summary>
+            <typeparam name="TMessage">Message request type</typeparam>
+        </member>
+        <member name="E:Xamarin.Messaging.Client.IRequestHandler`1.Handled">
+            <summary>
+            Event invoked after a message is handled
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Client.IRequestHandler`1.HandleAsync(`0)">
+            <summary>
+            Handles the request message
+            </summary>
+            <param name="message">Request message to handle</param>
+        </member>
+        <member name="T:Xamarin.Messaging.Client.IRequestHandler`2">
+            <summary>
+            Contract to define a request handler that require a response
+            </summary>
+            <typeparam name="TMessage">Message request type</typeparam>
+            <typeparam name="TResult">Message response type</typeparam>
+        </member>
+        <member name="E:Xamarin.Messaging.Client.IRequestHandler`2.Handled">
+            <summary>
+            Event invoked after a message is handled
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Client.IRequestHandler`2.HandleAsync(`0)">
+            <summary>
+            Handles the request message and provides a response
+            </summary>
+            <param name="message">Request message to handle</param>
+            <returns>Response message to send</returns>
+        </member>
+        <member name="T:Xamarin.Messaging.Client.IRequestHandlerProvider">
+            <summary>
+            Contract to define a provider of <see cref="T:Xamarin.Messaging.Client.IRequestHandler"/> for a given platform
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Client.IRequestHandlerProvider.GetRequestHandlers(Xamarin.Messaging.MessagingPlatform)">
+            <summary>
+            Gets the list of request handlers for a given platform
+            </summary>
+            <param name="platform">Platform to get the request handlers for</param>
+            <returns>The list of request handlers for the given platform</returns>
+        </member>
+        <member name="T:Xamarin.Messaging.Client.PingHandler">
+            <summary>
+            Request handler to send pings and receive acks
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Client.PingHandler.ExecuteAsync(Xamarin.Messaging.PingMessage)">
+            <summary>
+            Handles the ping request and returns an ack response
+            </summary>
+            <param name="message">Ping message to handle</param>
+            <returns>Acknowledgement to send back</returns>
+        </member>
+        <member name="T:Xamarin.Messaging.Client.RequestHandler`1">
+            <summary>
+            Base implementation of <see cref="T:Xamarin.Messaging.Client.IRequestHandler`1"/> to define a request handler that doesn't require a response
+            </summary>
+            <typeparam name="TMessage">Message request type</typeparam>
+        </member>
+        <member name="E:Xamarin.Messaging.Client.RequestHandler`1.Handled">
+            <summary>
+            Event invoked after a message is handled
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Client.RequestHandler`1.MessageType">
+            <summary>
+            Gets the request message type
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Client.RequestHandler`1.ResultType">
+            <summary>
+            Gets the response message type
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Client.RequestHandler`1.HandleAsync(`0)">
+            <summary>
+            Handles the request message
+            </summary>
+            <param name="message">Request message to handle</param>
+        </member>
+        <member name="M:Xamarin.Messaging.Client.RequestHandler`1.ExecuteAsync(`0)">
+            <summary>
+            Defines the specific logic to run in order to handle the request message
+            </summary>
+            <param name="message">Request message to handle</param>
+        </member>
+        <member name="M:Xamarin.Messaging.Client.RequestHandler`1.OnHandled(`0)">
+            <summary>
+            Defines optional logic to run after a message is handled
+            </summary>
+            <param name="message">Message that has been handled</param>
+        </member>
+        <member name="T:Xamarin.Messaging.Client.RequestHandler`2">
+            <summary>
+            Base implementation of <see cref="T:Xamarin.Messaging.Client.IRequestHandler`2"/> to define a request handler that require a response
+            </summary>
+            <typeparam name="TMessage">Message request type</typeparam>
+            <typeparam name="TResult">Message response type</typeparam>
+        </member>
+        <member name="E:Xamarin.Messaging.Client.RequestHandler`2.Handled">
+            <summary>
+            Event invoked after a message is handled
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Client.RequestHandler`2.MessageType">
+            <summary>
+            Gets the request message type
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Client.RequestHandler`2.ResultType">
+            <summary>
+            Gets the response message type
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Client.RequestHandler`2.HandleAsync(`0)">
+            <summary>
+            Handles the request message and provides a response
+            </summary>
+            <param name="message">Request message to handle</param>
+            <returns>Response message to send</returns>
+        </member>
+        <member name="M:Xamarin.Messaging.Client.RequestHandler`2.ExecuteAsync(`0)">
+            <summary>
+            Defines the specific logic to run in order to handle the request message and send a response back
+            </summary>
+            <param name="message">Request message to handle</param>
+            <returns>Response message to send back</returns>
+        </member>
+        <member name="M:Xamarin.Messaging.Client.RequestHandler`2.OnHandled(System.Tuple{`0,`1})">
+            <summary>
+            Defines optional logic to run after a message is handled
+            </summary>
+            <param name="data">Information about the message that has been handled and the response that will be sent</param>
+        </member>
+        <member name="M:Xamarin.Messaging.Client.IApplicationMessageBuilder.Build">
+            <exception cref="T:Xamarin.Messaging.Exceptions.MessagingException">MessagingException</exception>
+        </member>
+        <member name="T:Xamarin.Messaging.Client.IMessagingClient">
+            <summary>
+            Contract to define a client that can send messages to a broker or server
+            </summary>
+        </member>
+        <member name="E:Xamarin.Messaging.Client.IMessagingClient.MessageUndelivered">
+            <summary>
+            Event that is raised when a message could not be delivered because there were no subscribers for it
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Client.IMessagingClient.Id">
+            <summary>
+            Gets the unique identifier of the client
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Client.IMessagingClient.IsConnected">
+            <summary>
+            Gets a value indicating if the client is connected to a broker or server
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Client.IMessagingClient.Receiver">
+            <summary>
+            Gets the receiver of incoming messages to the client
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Client.IMessagingClient.SendAsync``1(``0,System.String,Xamarin.Messaging.MessagePriority,System.Boolean,System.Guid)">
+            <summary>
+            Sends a message to the broker or server, not awaiting for any acknowledgement 
+            to know if it was received by a client or not
+            </summary>
+            <typeparam name="T">The type of the message to send</typeparam>
+            <param name="message">Message to send</param>
+            <param name="topic">Topic of the message to send</param>
+            <param name="priority">Priority of the message to send</param>
+            <param name="retain">A value indicating if the message should be retained or not</param>
+            <param name="correlationId">Correlation id to use for correlating past messages that might have been received, if any</param>
+        </member>
+        <member name="M:Xamarin.Messaging.Client.IMessagingClient.SendAsync``1(``0,System.String,System.Boolean,System.Guid)">
+            <summary>
+            Sends a message to the broker or server, not awaiting for any acknowledgement 
+            to know if it was received by a client or not
+            </summary>
+            <typeparam name="T">The type of the message to send</typeparam>
+            <param name="message">Message to send</param>
+            <param name="topic">Topic of the message to send</param>
+            <param name="retain">A value indicating if the message should be retained or not</param>
+            <param name="correlationId">Correlation id to use for correlating past messages that might have been received, if any</param>
+        </member>
+        <member name="M:Xamarin.Messaging.Client.IMessagingClient.SendAsync``1(``0,System.Boolean,System.Guid)">
+            <summary>
+            Sends a message to the broker or server, not awaiting for any acknowledgement 
+            to know if it was received by a client or not
+            </summary>
+            <typeparam name="T">The type of the message to send</typeparam>
+            <param name="message">Message to send</param>
+            <param name="retain">A value indicating if the message should be retained or not</param>
+            <param name="correlationId">Correlation id to use for correlating past messages that might have been received, if any</param>
+            <returns></returns>
+        </member>
+        <member name="M:Xamarin.Messaging.Client.IMessagingClient.PostAsync``2(``0,System.String,System.Threading.CancellationToken,System.Boolean,System.Int32)">
+            <summary>
+            Sends a message to the broker or server in the form of a request/response
+            The response will be sent by another client that subscribed to the request being sent,
+            and it will be forwarded by the server to this client
+            </summary>
+            <typeparam name="TMessage">Type of request to send</typeparam>
+            <typeparam name="TResult">Type of response to receive</typeparam>
+            <param name="request">Request message to send</param>
+            <param name="topic">Topic of the message to send</param>
+            <param name="cancellationToken">A cancellation token to use for cancelling the post</param>
+            <param name="retain">A value indicating if the message should be retained or not</param>
+            <param name="timeoutSecs">Timeout in seconds to wait for the response</param>
+            <returns>The response received</returns>
+            <exception cref="T:Xamarin.Messaging.Exceptions.MessagingException">MessagingException</exception>
+            <exception cref="T:Xamarin.Messaging.Exceptions.ReceiverNotFoundException">ReceiverNotFoundException</exception>
+            <exception cref="T:Xamarin.Messaging.Exceptions.ClientDisconnectedException">ClientDisconnectedException</exception>
+            <exception cref="T:Xamarin.Messaging.Exceptions.MessagingRemoteException">MessagingRemoteException</exception>
+        </member>
+        <member name="M:Xamarin.Messaging.Client.IMessagingClient.PostAsync``2(``0,System.Threading.CancellationToken,System.Boolean,System.Int32)">
+            <summary>
+            Sends a message to the broker or server in the form of a request/response
+            The response will be sent by another client that subscribed to the request being sent,
+            and it will be forwarded by the server to this client
+            </summary>
+            <typeparam name="TMessage">Type of request to send</typeparam>
+            <typeparam name="TResult">Type of response to receive</typeparam>
+            <param name="request">Request message to send</param>
+            <param name="cancellationToken">A cancellation token to use for cancelling the post</param>
+            <param name="retain">A value indicating if the message should be retained or not</param>
+            <param name="timeoutSecs">Timeout in seconds to wait for the response</param>
+            <returns>The response received</returns>
+            <exception cref="T:Xamarin.Messaging.Exceptions.MessagingException">MessagingException</exception>
+            <exception cref="T:Xamarin.Messaging.Exceptions.ReceiverNotFoundException">ReceiverNotFoundException</exception>
+            <exception cref="T:Xamarin.Messaging.Exceptions.ClientDisconnectedException">ClientDisconnectedException</exception>
+            <exception cref="T:Xamarin.Messaging.Exceptions.MessagingRemoteException">MessagingRemoteException</exception>
+        </member>
+        <member name="M:Xamarin.Messaging.Client.IMessagingClient.PostAsync``1(``0,System.String,Xamarin.Messaging.MessagePriority,System.Threading.CancellationToken,System.Boolean,System.Int32)">
+            <summary>
+            Sends a message to the broker or server and requires acknowledgement that the client received it
+            The acknowledgement will be sent by another client that subscribed to the message being sent,
+            and it will be forwarded by the server to this client
+            </summary>
+            <typeparam name="TMessage">Type of request to send</typeparam>
+            <param name="request">Request message to send</param>
+            <param name="topic">Topic of the message to send</param>
+            <param name="priority">Priority of the message to send</param>
+            <param name="cancellationToken">A cancellation token to use for cancelling the post</param>
+            <param name="retain">A value indicating if the message should be retained or not</param>
+            <param name="timeoutSecs">Timeout in seconds to wait for the response</param>
+            <exception cref="T:Xamarin.Messaging.Exceptions.MessagingException">MessagingException</exception>
+            <exception cref="T:Xamarin.Messaging.Exceptions.ReceiverNotFoundException">ReceiverNotFoundException</exception>
+            <exception cref="T:Xamarin.Messaging.Exceptions.ClientDisconnectedException">ClientDisconnectedException</exception>
+            <exception cref="T:Xamarin.Messaging.Exceptions.MessagingRemoteException">MessagingRemoteException</exception>
+        </member>
+        <member name="M:Xamarin.Messaging.Client.IMessagingClient.PostAsync``1(``0,System.String,System.Threading.CancellationToken,System.Boolean,System.Int32)">
+            <summary>
+            Sends a message to the broker or server and requires acknowledgement that the client received it
+            The acknowledgement will be sent by another client that subscribed to the message being sent,
+            and it will be forwarded by the server to this client
+            </summary>
+            <typeparam name="TMessage">Type of request to send</typeparam>
+            <param name="request">Request message to send</param>
+            <param name="topic">Topic of the message to send</param>
+            <param name="cancellationToken">A cancellation token to use for cancelling the post</param>
+            <param name="retain">A value indicating if the message should be retained or not</param>
+            <param name="timeoutSecs">Timeout in seconds to wait for the response</param>
+            <exception cref="T:Xamarin.Messaging.Exceptions.MessagingException">MessagingException</exception>
+            <exception cref="T:Xamarin.Messaging.Exceptions.ReceiverNotFoundException">ReceiverNotFoundException</exception>
+            <exception cref="T:Xamarin.Messaging.Exceptions.ClientDisconnectedException">ClientDisconnectedException</exception>
+            <exception cref="T:Xamarin.Messaging.Exceptions.MessagingRemoteException">MessagingRemoteException</exception>
+        </member>
+        <member name="M:Xamarin.Messaging.Client.IMessagingClient.PostAsync``1(``0,System.Threading.CancellationToken,System.Boolean,System.Int32)">
+            <summary>
+            Sends a message to the broker or server and requires acknowledgement that the client received it
+            The acknowledgement will be sent by another client that subscribed to the message being sent,
+            and it will be forwarded by the server to this client
+            </summary>
+            <typeparam name="TMessage">Type of request to send</typeparam>
+            <param name="request">Request message to send</param>
+            <param name="cancellationToken">A cancellation token to use for cancelling the post</param>
+            <param name="retain">A value indicating if the message should be retained or not</param>
+            <param name="timeoutSecs">Timeout in seconds to wait for the response</param>
+            <exception cref="T:Xamarin.Messaging.Exceptions.MessagingException">MessagingException</exception>
+            <exception cref="T:Xamarin.Messaging.Exceptions.ReceiverNotFoundException">ReceiverNotFoundException</exception>
+            <exception cref="T:Xamarin.Messaging.Exceptions.ClientDisconnectedException">ClientDisconnectedException</exception>
+            <exception cref="T:Xamarin.Messaging.Exceptions.MessagingRemoteException">MessagingRemoteException</exception>
+        </member>
+        <member name="M:Xamarin.Messaging.Client.IMessagingClient.ReplyAsync``2(Xamarin.Messaging.Client.IRequest{``0},Xamarin.Messaging.MessagePriority,System.Func{System.Threading.Tasks.Task{``1}})">
+            <summary>
+            Replies a received request message with an expected response message
+            The reply will be sent to the broker or server and forwarded to the client that initiated the request
+            </summary>
+            <typeparam name="TMessage">Type of request received</typeparam>
+            <typeparam name="TResult">Type of response to send</typeparam>
+            <param name="request">The request message received</param>
+            <param name="priority">Priority of the response to send</param>
+            <param name="replyFunctionAsync">Delegate to execute to send the reply with the specific response message</param>
+            <exception cref="T:Xamarin.Messaging.Exceptions.MessagingException">MessagingException</exception>
+        </member>
+        <member name="M:Xamarin.Messaging.Client.IMessagingClient.ReplyAsync``2(Xamarin.Messaging.Client.IRequest{``0},System.Func{System.Threading.Tasks.Task{``1}})">
+            <summary>
+            Replies a received request message with an expected response message
+            The reply will be sent to the broker or server and forwarded to the client that initiated the request
+            </summary>
+            <typeparam name="TMessage">Type of request received</typeparam>
+            <typeparam name="TResult">Type of response to send</typeparam>
+            <param name="request">The request message received</param>
+            <param name="replyFunctionAsync">Delegate to execute to send the reply with the specific response message</param>
+            <exception cref="T:Xamarin.Messaging.Exceptions.MessagingException">MessagingException</exception>
+        </member>
+        <member name="M:Xamarin.Messaging.Client.IMessagingClient.ReplyAsync``1(Xamarin.Messaging.Client.IRequest{``0},Xamarin.Messaging.MessagePriority,System.Func{System.Threading.Tasks.Task})">
+            <summary>
+            Acknowledge a received request message to a client that is waiting for it
+            The acknowledgement will be sent to the broker or server and forwarded to the client that initiated the request
+            </summary>
+            <typeparam name="TMessage">Type of request received</typeparam>
+            <param name="request">The request message received</param>
+            <param name="priority">Priority of the acknowledgement to send</param>
+            <param name="replyActionAsync">Delegate to execute to send the acknowledgement</param>
+            <exception cref="T:Xamarin.Messaging.Exceptions.MessagingException">MessagingException</exception>
+        </member>
+        <member name="M:Xamarin.Messaging.Client.IMessagingClient.ReplyAsync``1(Xamarin.Messaging.Client.IRequest{``0},System.Func{System.Threading.Tasks.Task})">
+            <summary>
+            Acknowledge a received request message to a client that is waiting for it
+            The acknowledgement will be sent to the broker or server and forwarded to the client that initiated the request
+            </summary>
+            <typeparam name="TMessage">Type of request received</typeparam>
+            <param name="request">The request message received</param>
+            <param name="replyActionAsync">Delegate to execute to send the acknowledgement</param>
+            <exception cref="T:Xamarin.Messaging.Exceptions.MessagingException">MessagingException</exception>
+        </member>
+        <member name="M:Xamarin.Messaging.Client.IMessagingClient.ThrowAsync``1(``0)">
+            <summary>
+            Throws a Messaging exception remotely
+            The exception will be forwarded by the broker or server to any client that subscribed to receive remote exceptions
+            </summary>
+            <typeparam name="T">The type of <see cref="T:Xamarin.Messaging.Exceptions.MessagingRemoteException"/> to throw</typeparam>
+            <param name="exception">The exception to throw</param>
+            <exception cref="T:Xamarin.Messaging.Exceptions.MessagingException">MessagingException</exception>
+        </member>
+        <member name="T:Xamarin.Messaging.Client.IMessagingConnection">
+            <summary>
+            Contract to define a connection to a broker or server
+            </summary>
+        </member>
+        <member name="E:Xamarin.Messaging.Client.IMessagingConnection.Disconnected">
+            <summary>
+            Event that is raised when the connection is disconnected from the server
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Client.IMessagingConnection.IsConnected">
+            <summary>
+            Gets a value indicating if the connection to the server is active
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Client.IMessagingConnection.Client">
+            <summary>
+            Gets the Messaging client associated to the connection
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Client.IMessagingConnection.ConnectAsync(System.String,System.Net.IPEndPoint)">
+            <summary>
+            Connects a given client to a server, using an endpoint in case it's an out of process server
+            </summary>
+            <param name="clientId">Id of the client to connect</param>
+            <param name="endPoint">Endpoint to connect, in case it's an out of process server</param>
+            <returns>The Messaging client associated to the connection</returns>
+        </member>
+        <member name="M:Xamarin.Messaging.Client.IMessagingConnection.DisconnectAsync">
+            <summary>
+            Disconnects from the server
+            </summary>
+        </member>
+        <member name="T:Xamarin.Messaging.Client.IMessagingReceiver">
+            <summary>
+            Contract to define a receiver of messages from the broker or server
+            This is responsible of subscribing to the message topics and also listening and filtering them
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Client.IMessagingReceiver.GetMessageReceiverAsync``1(System.String,Xamarin.Messaging.MessagePriority)">
+            <summary>
+            Gets a receiver of a specific type of messages
+            </summary>
+            <typeparam name="T">Type of messages to receive</typeparam>
+            <param name="topic">Topic of the messages to receive</param>
+            <param name="priority">Priority to receive the messages</param>
+            <returns>The specific receiver of the messages</returns>
+            <exception cref="T:Xamarin.Messaging.Exceptions.MessagingException">MessagingException</exception>
+        </member>
+        <member name="M:Xamarin.Messaging.Client.IMessagingReceiver.GetMessageReceiverAsync``1(System.String)">
+            <summary>
+            Gets a receiver of a specific type of messages
+            </summary>
+            <typeparam name="T">Type of messages to receive</typeparam>
+            <param name="topic">Topic of the messages to receive</param>
+            <returns>The specific receiver of the messages</returns>
+            <exception cref="T:Xamarin.Messaging.Exceptions.MessagingException">MessagingException</exception>
+        </member>
+        <member name="M:Xamarin.Messaging.Client.IMessagingReceiver.GetMessageReceiverAsync``1">
+            <summary>
+            Gets a receiver of a specific type of messages
+            </summary>
+            <typeparam name="T">Type of messages to receive</typeparam>
+            <returns>The specific receiver of the messages</returns>
+            <exception cref="T:Xamarin.Messaging.Exceptions.MessagingException">MessagingException</exception>
+        </member>
+        <member name="M:Xamarin.Messaging.Client.IMessagingReceiver.GetRequestReceiverAsync``1(System.String,Xamarin.Messaging.MessagePriority)">
+            <summary>
+            Gets a receiver of a specific type of requests
+            </summary>
+            <typeparam name="T">Type of requests to receive</typeparam>
+            <param name="topic">Topic of the requests to receive</param>
+            <param name="priority">Priority to receive the requests</param>
+            <returns>The specific receiver of the requests</returns>
+            /// <exception cref="T:Xamarin.Messaging.Exceptions.MessagingException">MessagingException</exception>
+        </member>
+        <member name="M:Xamarin.Messaging.Client.IMessagingReceiver.GetRequestReceiverAsync``1(System.String)">
+            <summary>
+            Gets a receiver of a specific type of requests
+            </summary>
+            <typeparam name="T">Type of requests to receive</typeparam>
+            <param name="topic">Topic of the requests to receive</param>
+            <returns>The specific receiver of the requests</returns>
+            <exception cref="T:Xamarin.Messaging.Exceptions.MessagingException">MessagingException</exception>
+        </member>
+        <member name="M:Xamarin.Messaging.Client.IMessagingReceiver.GetRequestReceiverAsync``1">
+            <summary>
+            Gets a receiver of a specific type of requests
+            </summary>
+            <typeparam name="T">Type of requests to receive</typeparam>
+            <returns>The specific receiver of the requests</returns>
+            <exception cref="T:Xamarin.Messaging.Exceptions.MessagingException">MessagingException</exception>
+        </member>
+        <member name="M:Xamarin.Messaging.Client.IMessagingReceiver.GetResponseReceiverAsync``1(System.String,System.String,System.Guid,Xamarin.Messaging.MessagePriority)">
+            <summary>
+            Gets a receiver of responses of a specific type
+            </summary>
+            <typeparam name="T">Type of responses to receive</typeparam>
+            <param name="topic">Topic of the original request related to the response to receive</param>
+            <param name="clientId">Id of the client to filter the responses for</param>
+            <param name="correlationId">Correlation id to use for correlating responses of a previous request</param>
+            <param name="priority">Priority to receive the responses</param>
+            <returns>The specific receiver of the responses</returns>
+            <exception cref="T:Xamarin.Messaging.Exceptions.MessagingException">MessagingException</exception>
+        </member>
+        <member name="M:Xamarin.Messaging.Client.IMessagingReceiver.GetResponseReceiverAsync``1(System.String,System.String,System.Guid)">
+            <summary>
+            Gets a receiver of responses of a specific type
+            </summary>
+            <typeparam name="T">Type of responses to receive</typeparam>
+            <param name="topic">Topic of the original request related to the response to receive</param>
+            <param name="clientId">Id of the client to filter the responses for</param>
+            <param name="correlationId">Correlation id to use for correlating responses of a previous request</param>
+            <returns>The specific receiver of the responses</returns>
+            <exception cref="T:Xamarin.Messaging.Exceptions.MessagingException">MessagingException</exception>
+        </member>
+        <member name="M:Xamarin.Messaging.Client.IMessagingReceiver.GetLastWillReceiverAsync">
+            <summary>
+            Gets a receiver of client last will messages
+            </summary>
+            <returns>The receiver of client last will messages</returns>
+            <exception cref="T:Xamarin.Messaging.Exceptions.MessagingException">MessagingException</exception>
+        </member>
+        <member name="M:Xamarin.Messaging.Client.IMessagingReceiver.GetExceptionReceiverAsync(System.String)">
+            <summary>
+            Gets a receiver of remote exceptions for a specific client
+            </summary>
+            <param name="clientId">Client to get the exceptions for</param>
+            <returns>The receiver of remote exceptions</returns>
+            <exception cref="T:Xamarin.Messaging.Exceptions.MessagingException">MessagingException</exception>
+        </member>
+        <member name="M:Xamarin.Messaging.Client.IMessagingReceiver.GetExceptionReceiverAsync">
+            <summary>
+            Gets a receiver of remote exceptions for any client
+            </summary>
+            <returns>The receiver of remote exceptions</returns>
+            <exception cref="T:Xamarin.Messaging.Exceptions.MessagingException">MessagingException</exception>
+        </member>
+        <member name="T:Xamarin.Messaging.Client.IRequest`1">
+            <summary>
+            Contract that defines a message request
+            </summary>
+            <typeparam name="T">Type of request</typeparam>
+        </member>
+        <member name="P:Xamarin.Messaging.Client.IRequest`1.Content">
+            <summary>
+            Real message of the request
+            </summary>
+        </member>
+        <member name="T:Xamarin.Messaging.Client.ITopicReceiver`1">
+            <summary>
+            Contract to define a message receiver for a particular topic
+            </summary>
+            <typeparam name="T">Type of messages that will be received</typeparam>
+        </member>
+        <member name="P:Xamarin.Messaging.Client.ITopicReceiver`1.Topic">
+            <summary>
+            Gets the topic of the messages to receive
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Client.ITopicReceiver`1.Stream">
+            <summary>
+            Gets the stream where the messages will be received
+            </summary>
+        </member>
+        <member name="T:Xamarin.Messaging.Client.MessageHandlerManager">
+            <summary>
+            Handles the registration of message and request handlers
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Client.MessageHandlerManager.#ctor(Xamarin.Messaging.Client.IMessagingClient)">
+            <summary>
+            Creates a new instance of <see cref="T:Xamarin.Messaging.Client.MessageHandlerManager"/>
+            </summary>
+            <param name="client">Messaging client to use to send and receive messages as part of the message handling inner logic</param>
+        </member>
+        <member name="P:Xamarin.Messaging.Client.MessageHandlerManager.RequestHandlers">
+            <summary>
+            Gets the list of registered handlers
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Client.MessageHandlerManager.RegisterHandlersAsync(System.Reflection.Assembly)">
+            <summary>
+            Registers the message and request handlers declared in a given assembly
+            </summary>
+            <param name="assembly">Assembly to registered the handlers from</param>
+            <returns>A value indicating if the handlers were registered successfully</returns>
+        </member>
+        <member name="M:Xamarin.Messaging.Client.MessageHandlerManager.RegisterHandlerAsync(Xamarin.Messaging.Client.IRequestHandler)">
+            <summary>
+            Registers a message handler
+            </summary>
+            <param name="handler">Message handler to register</param>
+            <returns>A value indicating if the handler was registered successfully</returns>
+        </member>
+        <member name="M:Xamarin.Messaging.Client.MessageHandlerManager.RegisterHandlerAsync``2(Xamarin.Messaging.Client.IRequestHandler{``0,``1})">
+            <summary>
+            Registers a request handler that expects a response
+            </summary>
+            <typeparam name="TMessage">Type of request message</typeparam>
+            <typeparam name="TResult">Type of response message</typeparam>
+            <param name="requestHandler">Request handler to register</param>
+            <returns>A value indicating if the handler was registered successfully</returns>
+        </member>
+        <member name="M:Xamarin.Messaging.Client.MessageHandlerManager.RegisterHandlerAsync``1(Xamarin.Messaging.Client.IRequestHandler{``0})">
+            <summary>
+            Registers a request handler that expects an acknowledgement
+            </summary>
+            <typeparam name="TMessage">Type of request message</typeparam>
+            <param name="messageHandler">Request handler to register</param>
+            <returns>A value indicating if the handler was registered successfully</returns>
+        </member>
+        <member name="M:Xamarin.Messaging.Client.MessageHandlerManager.Dispose">
+            <summary>
+            Dispose the resources used by the handler manager
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Client.MessageHandlerManager.Dispose(System.Boolean)">
+            <summary>
+            Real disposing logic to dispose the resources used by the handler manager
+            </summary>
+        </member>
+        <member name="T:Xamarin.Messaging.Client.MessagingConfiguration">
+            <summary>
+            Represents the configuration to use for Messaging related interactions
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Client.MessagingConfiguration.#ctor">
+            <summary>
+            Creates a new instance of <see cref="T:Xamarin.Messaging.Client.MessagingConfiguration"/>
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Client.MessagingConfiguration.DefaultMessagePriority">
+            <summary>
+            Gets or sets the default priority to send messages
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Client.MessagingConfiguration.DefaultWaitingTimeoutSecs">
+            <summary>
+            Gets or sets the default timeout in seconds to wait for receiving messages
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Client.MessagingConfiguration.ReportMessageStatus">
+            <summary>
+            Gets or sets a value indicating if message status should be reported
+            This adds some extra verbosity
+            </summary>
+        </member>
+        <member name="T:Xamarin.Messaging.Client.Mqtt.IMessagingMqttClient">
+            <summary>
+            Contract that defines an MQTT client for Messaging
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Client.Mqtt.IMessagingMqttClient.IsConnected">
+            <summary>
+            Gets a value that indicates if the client is connected
+            </summary>
+        </member>
+        <member name="T:Xamarin.Messaging.Client.Mqtt.IMessagingMqttClientFactory">
+            <summary>
+            Contract that defines an MQTT client factory for Messaging
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Client.Mqtt.IMessagingMqttClientFactory.CreateClient">
+            <summary>
+            Creates a Messaging MQTT client for out of process communication
+            </summary>
+            <returns>The Messaging MQTT client for out of process communication</returns>
+        </member>
+        <member name="M:Xamarin.Messaging.Client.Mqtt.IMessagingMqttClientFactory.CreateClientInProcess(System.String,Xamarin.Messaging.Server.Mqtt.IMqttInMemoryClientListener)">
+            <summary>
+            Creates a Messaging MQTT client for in process communication
+            </summary>
+            <param name="clientId">The unique identifier of the in process client</param>
+            <param name="inMemoryClientListener">The in memory client listener instance to use for internal setup</param>
+            <returns>The Messaging MQTT client for in process communication</returns>
+        </member>
+        <member name="T:Xamarin.Messaging.Client.Mqtt.MqttClientInMemoryAdapterFactory">
+            <summary>
+            Represents a <see cref="T:MQTTnet.Adapter.IMqttClientAdapterFactory"/> implementation for in-memory clients
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Client.Mqtt.MqttClientInMemoryAdapterFactory.#ctor(Xamarin.Messaging.Server.Mqtt.IMqttInMemoryClientListener)">
+            <summary>
+            Creates a new instance of <see cref="T:Xamarin.Messaging.Client.Mqtt.MqttClientInMemoryAdapterFactory"/>
+            </summary>
+            <param name="clientListener">The in-memory client listener to use for accepting new clients</param>
+        </member>
+        <member name="M:Xamarin.Messaging.Client.Mqtt.MqttClientInMemoryAdapterFactory.SetClient(MQTTnet.Client.IMqttClient,Xamarin.Messaging.Mqtt.AwaitableMemoryStream)">
+            <summary>
+            Sets the current client and client stream instances so they can be used when creating the client adapter
+            </summary>
+            <param name="client">The client instance to use when calling <see cref="M:Xamarin.Messaging.Client.Mqtt.MqttClientInMemoryAdapterFactory.CreateClientAdapter(MQTTnet.Client.MqttClientOptions,MQTTnet.Adapter.MqttPacketInspector,MQTTnet.Diagnostics.IMqttNetLogger)"/></param>
+            <param name="clientStream">The client stream to use when calling <see cref="M:Xamarin.Messaging.Client.Mqtt.MqttClientInMemoryAdapterFactory.CreateClientAdapter(MQTTnet.Client.MqttClientOptions,MQTTnet.Adapter.MqttPacketInspector,MQTTnet.Diagnostics.IMqttNetLogger)"/></param>
+        </member>
+        <member name="M:Xamarin.Messaging.Client.Mqtt.MqttClientInMemoryAdapterFactory.CreateClientAdapter(MQTTnet.Client.MqttClientOptions,MQTTnet.Adapter.MqttPacketInspector,MQTTnet.Diagnostics.IMqttNetLogger)">
+            <summary>
+            Creates a new client adapter for a given set of client options, packet inspector and also client and stream instances
+            The <see cref="M:Xamarin.Messaging.Client.Mqtt.MqttClientInMemoryAdapterFactory.SetClient(MQTTnet.Client.IMqttClient,Xamarin.Messaging.Mqtt.AwaitableMemoryStream)"/> must be called before any new invocation to this method
+            </summary>
+            <param name="options">The options to use for the new client</param>
+            <param name="packetInspector">The packet inspector to use in the new channel adapter</param>
+            <param name="logger">The logger to use in the new client</param>
+            <returns>An instance of a new <see cref="T:MQTTnet.Adapter.IMqttChannelAdapter"/></returns>
+        </member>
+        <member name="T:Xamarin.Messaging.Client.Mqtt.MqttClientInMemoryChannel">
+            <summary>
+            Represents an in-memory channel implementation for MQTT clients
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Client.Mqtt.MqttClientInMemoryChannel.#ctor(Xamarin.Messaging.Mqtt.AwaitableMemoryStream,Xamarin.Messaging.Server.Mqtt.IMqttInMemoryClientListener,MQTTnet.Diagnostics.IMqttNetLogger)">
+            <summary>
+            Creates a new instance of <see cref="T:Xamarin.Messaging.Client.Mqtt.MqttClientInMemoryChannel"/>
+            </summary>
+            <param name="stream">Primary memory stream, used for reading content</param>
+            <param name="clientListener">Listener for incoming in-memory clients</param>
+            <param name="logger">Logger to use for tracing channel activities</param>
+        </member>
+        <member name="M:Xamarin.Messaging.Client.Mqtt.MqttClientInMemoryChannel.SetClient(MQTTnet.Client.IMqttClient)">
+            <summary>
+            Sets the client associated to the channel, in order to inspect packets an decide whether to block stream readings
+            The readings should be blocked once a whole inbound packet is received, to let the writer start again when needed
+            </summary>
+            <param name="client">The client instance to use for inspecting packets/></param>
+        </member>
+        <member name="M:Xamarin.Messaging.Client.Mqtt.MqttClientInMemoryChannel.OnConnectingAsync(System.Threading.CancellationToken)">
+            <summary>
+            Performs extra connection logic to let the given <see cref="T:Xamarin.Messaging.Server.Mqtt.IMqttInMemoryClientListener"/> accept this channel as a new client
+            </summary>
+            <param name="cancellationToken">The token to monitor for cancellation requests. The default value is <see cref="P:System.Threading.CancellationToken.None"/></param>
+        </member>
+        <member name="M:Xamarin.Messaging.Client.Mqtt.MqttClientInMemoryChannel.OnDisposing">
+            <summary>
+            Performs an extra dispose logic to unsubscribe from inspecting packets
+            </summary>
+        </member>
+        <member name="T:Xamarin.Messaging.Client.Mqtt.MqttClientInMemoryOptions">
+            <summary>
+            Provides an implementation of <see cref="T:MQTTnet.Client.IMqttClientChannelOptions"/> for in-memory clients
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Client.Mqtt.MqttClientInMemoryOptions.TlsOptions">
+            <summary>
+            Gets the TLS options to use
+            In the case of in-memory clients, TLS is not considered or used at all
+            so the value will always be false
+            </summary>
+        </member>
+        <member name="T:Xamarin.Messaging.Client.PayloadHeader">
+            <summary>
+            Represents the header portion of a Messaging message payload
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Client.PayloadHeader.CorrelationId">
+            <summary>
+            Correlation id of the message, to use for request/response correlation
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Client.PayloadHeader.SenderId">
+            <summary>
+            Client id of the message sender
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Client.PayloadHeader.PayloadTypeName">
+            <summary>
+            Type name of the message contained in the payload
+            </summary>
+        </member>
+        <member name="T:Xamarin.Messaging.Client.Properties.Resources">
+            <summary>
+              A strongly-typed resource class, for looking up localized strings, etc.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Client.Properties.Resources.ResourceManager">
+            <summary>
+              Returns the cached ResourceManager instance used by this class.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Client.Properties.Resources.Culture">
+            <summary>
+              Overrides the current thread's CurrentUICulture property for all
+              resource lookups using this strongly typed resource class.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Client.Properties.Resources.Agent_Connecting">
+            <summary>
+              Looks up a localized string similar to Connecting Agent to the Broker....
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Client.Properties.Resources.Agent_Initializing">
+            <summary>
+              Looks up a localized string similar to Initializing Agent context....
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Client.Properties.Resources.Agent_MonitorCompletion_Unresponsive">
+            <summary>
+              Looks up a localized string similar to {0} is unresponsive, the connection will be closed.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Client.Properties.Resources.Agent_RegisterHandler_Error">
+            <summary>
+              Looks up a localized string similar to An error occurred while registering a handler for &apos;{0}&apos; messages, so all the content sent to the topic &apos;{1}&apos; will not be handled in this active connection.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Client.Properties.Resources.Agent_RegisterHandler_Info">
+            <summary>
+              Looks up a localized string similar to Registering message handler for message type: {0}.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Client.Properties.Resources.Agent_RegisteringHandlers">
+            <summary>
+              Looks up a localized string similar to Registering Agent message handlers....
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Client.Properties.Resources.Agent_Shutdown">
+            <summary>
+              Looks up a localized string similar to Shutting down....
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Client.Properties.Resources.Agent_Started">
+            <summary>
+              Looks up a localized string similar to {0} {1} started successfully.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Client.Properties.Resources.Agent_Starting">
+            <summary>
+              Looks up a localized string similar to Starting: {0} {1} ( PID = {2} ).
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Client.Properties.Resources.Agent_Stopping">
+            <summary>
+              Looks up a localized string similar to Stopping: {0}.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Client.Properties.Resources.AgentConsoleRunner_ConnectFailed">
+            <summary>
+              Looks up a localized string similar to Failed to connect agent {0} to the Broker.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Client.Properties.Resources.AgentConsoleRunner_Error">
+            <summary>
+              Looks up a localized string similar to An unexpected error occurred and the agent &apos;{0} {1}&apos; will be terminated.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Client.Properties.Resources.AgentConsoleRunner_Finished">
+            <summary>
+              Looks up a localized string similar to The connection to the Broker has been lost, the Agent should terminate.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Client.Properties.Resources.AgentConsoleRunner_Starting">
+            <summary>
+              Looks up a localized string similar to Starting {0} {1}....
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Client.Properties.Resources.ApplicationMessageBuilder_SenderIdRequired">
+            <summary>
+              Looks up a localized string similar to SenderId field is required to build an Application Message.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Client.Properties.Resources.ApplicationMessageBuilder_TopicRequired">
+            <summary>
+              Looks up a localized string similar to Topic field is required to build an Application Message.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Client.Properties.Resources.ApplicationMessageExtensions_ContentSerializerError">
+            <summary>
+              Looks up a localized string similar to A problem occurred while deserializing the content of an Application Message for topic {0}.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Client.Properties.Resources.ApplicationMessageExtensions_ExceptionSerializerError">
+            <summary>
+              Looks up a localized string similar to A problem occurred while deserializing an error message for topic {0}.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Client.Properties.Resources.ApplicationMessageExtensions_GetExceptionError">
+            <summary>
+              Looks up a localized string similar to An error occurred while trying to re-create the original remote exception.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Client.Properties.Resources.ApplicationMessageExtensions_HeaderSerializerError">
+            <summary>
+              Looks up a localized string similar to A problem occurred while deserializing the header of a Messaging payload.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Client.Properties.Resources.ApplicationMessageExtensions_IncompatibleContentType">
+            <summary>
+              Looks up a localized string similar to Payload Type {0} is incompatible with the requested content type {1}.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Client.Properties.Resources.ApplicationMessageExtensions_SetExceptionPropertyError">
+            <summary>
+              Looks up a localized string similar to An error occurred while trying to re-create the remote exception property: &apos;{0}&apos;.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Client.Properties.Resources.BrokerAgentInProcess_ActiveClients">
+            <summary>
+              Looks up a localized string similar to Active Clients: {0}.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Client.Properties.Resources.BrokerAgentInProcess_AgentRegistered">
+            <summary>
+              Looks up a localized string similar to Agent registered: {0}.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Client.Properties.Resources.BrokerAgentInProcess_ClientConnected">
+            <summary>
+              Looks up a localized string similar to The client &apos;{0}&apos; has been connected.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Client.Properties.Resources.BrokerAgentInProcess_ClientDisconnected">
+            <summary>
+              Looks up a localized string similar to The client &apos;{0}&apos; has been disconnected.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Client.Properties.Resources.BrokerAgentInProcess_MainClient_Added">
+            <summary>
+              Looks up a localized string similar to Main client added: {0}.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Client.Properties.Resources.BrokerAgentInProcess_Monitor_Disconnected">
+            <summary>
+              Looks up a localized string similar to All the main clients are disconnected, hence the broker will be terminated.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Client.Properties.Resources.ClientMonitor_NotConnected">
+            <summary>
+              Looks up a localized string similar to The connection has been lost. The monitoring of client &apos;{0}&apos; cannot continue.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Client.Properties.Resources.ClientMonitor_PingAck">
+            <summary>
+              Looks up a localized string similar to The client &apos;{0}&apos; has acknowledged the ping.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Client.Properties.Resources.ClientMonitor_PingNotAck">
+            <summary>
+              Looks up a localized string similar to The client &apos;{0}&apos; is not responsive, ping not acknowledged after {1} seconds.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Client.Properties.Resources.ClientMonitor_PingStarting">
+            <summary>
+              Looks up a localized string similar to Pinging client &apos;{0}&apos;....
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Client.Properties.Resources.ExceptionSerializer_CantDeserialize">
+            <summary>
+              Looks up a localized string similar to The given payload cannot be deserialized as an Exception.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Client.Properties.Resources.ExceptionSerializer_Error_OriginalType">
+            <summary>
+              Looks up a localized string similar to Original Type: {0} - {1}.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Client.Properties.Resources.ExceptionSerializer_InvalidType">
+            <summary>
+              Looks up a localized string similar to The type {0} cannot be serialized or deserialized as an Exception type.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Client.Properties.Resources.MessageHandlerManager_MessageHandlerError">
+            <summary>
+              Looks up a localized string similar to An error occurred while handling a message of type {0}.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Client.Properties.Resources.MessageHandlerManager_Register_Error">
+            <summary>
+              Looks up a localized string similar to An error occurred while registering a message handler for {0}.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Client.Properties.Resources.MessageHandlerManager_RegisteringMessageHandler">
+            <summary>
+              Looks up a localized string similar to Registering message handler &apos;{0}&apos;.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Client.Properties.Resources.MessageHandlerManager_RegisteringRequestHandler">
+            <summary>
+              Looks up a localized string similar to Registering request handler &apos;{0}&apos;.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Client.Properties.Resources.MessageHandlerManager_RequestHandlerError">
+            <summary>
+              Looks up a localized string similar to An error occurred while handling a request of type {0}.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Client.Properties.Resources.MessagingClient_ClientStopped">
+            <summary>
+              Looks up a localized string similar to The client cannot be used because the connection has been disposed.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Client.Properties.Resources.MessagingClient_PostCancelled">
+            <summary>
+              Looks up a localized string similar to The post for client {0} on topic {1} has been cancelled.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Client.Properties.Resources.MessagingClient_PostError">
+            <summary>
+              Looks up a localized string similar to An error occurred on client {0} while executing a post for topic {1}.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Client.Properties.Resources.MessagingClient_PostTimeout">
+            <summary>
+              Looks up a localized string similar to A timeout occurred on client {0} while executing a post for topic {1}.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Client.Properties.Resources.MessagingClient_PublishIncomplete">
+            <summary>
+              Looks up a localized string similar to The client {0} has been disconnected while waiting a post response to topic {1}.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Client.Properties.Resources.MessagingClient_PublishReceiverError">
+            <summary>
+              Looks up a localized string similar to An error occurred on the receiver while executing a post for topic {0} and client {1}.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Client.Properties.Resources.MessagingClient_ReceivedResponse">
+            <summary>
+              Looks up a localized string similar to Received Response of {0} to topic {1}.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Client.Properties.Resources.MessagingClient_ReceiverNotFound">
+            <summary>
+              Looks up a localized string similar to Client {0} - There was an error while posting a message to topic {1}. There were no receiver listening to that topic..
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Client.Properties.Resources.MessagingClient_ReplyError">
+            <summary>
+              Looks up a localized string similar to An error occurred on client {0} while executing a reply for topic {1}.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Client.Properties.Resources.MessagingClient_SendError">
+            <summary>
+              Looks up a localized string similar to An error occurred on client {0} while executing a send for topic {1}.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Client.Properties.Resources.MessagingClient_SendingMessage">
+            <summary>
+              Looks up a localized string similar to Sending Message {0} to topic {1}.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Client.Properties.Resources.MessagingClient_SendingReply">
+            <summary>
+              Looks up a localized string similar to Sending Reply {0} to topic {1}.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Client.Properties.Resources.MessagingClient_SendingRequest">
+            <summary>
+              Looks up a localized string similar to Sending Request {0} to topic {1}.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Client.Properties.Resources.MessagingClient_SubscribeError">
+            <summary>
+              Looks up a localized string similar to There was an error while trying to subscribe to response topic {0}.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Client.Properties.Resources.MessagingClient_SubscribeIncomplete">
+            <summary>
+              Looks up a localized string similar to A subscription to response topic {0} couldn&apos;t be completed.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Client.Properties.Resources.MessagingClient_ThrowError">
+            <summary>
+              Looks up a localized string similar to An error occurred on client {0} while throwing a remote exception for topic {1}.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Client.Properties.Resources.MessagingClient_ThrowingException">
+            <summary>
+              Looks up a localized string similar to Throwing remote exception {0} to topic {1}.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Client.Properties.Resources.MessagingClient_UnderlyingClientDisconnected">
+            <summary>
+              Looks up a localized string similar to No operation can be performed on client {0} because the underlying MQTT client was disconnected.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Client.Properties.Resources.MessagingConnection_ClientAlreadyConnected">
+            <summary>
+              Looks up a localized string similar to The connection is already started and couldn&apos;t be started again.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Client.Properties.Resources.MessagingConnection_ConnectionIncomplete">
+            <summary>
+              Looks up a localized string similar to The connection of the client {0} couldn&apos;t be completed.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Client.Properties.Resources.MessagingConnection_Disconnected_Error">
+            <summary>
+              Looks up a localized string similar to The underlying MQTT connection has been disconnected because of an unexpected error. Details: {0}.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Client.Properties.Resources.MessagingConnection_Disconnected_Remote">
+            <summary>
+              Looks up a localized string similar to The underlying MQTT connection has been disconnected by the remote host..
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Client.Properties.Resources.MessagingConnection_Disconnected_Self">
+            <summary>
+              Looks up a localized string similar to The underlying MQTT connection has been closed..
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Client.Properties.Resources.MessagingConnection_Disconnected_UnexpectedReason">
+            <summary>
+              Looks up a localized string similar to The underlying MQTT connection has been disconnected with an unexpected reason: {0}.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Client.Properties.Resources.MessagingConnection_DisconnectingMqtt">
+            <summary>
+              Looks up a localized string similar to Closing the underlying MQTT connection....
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Client.Properties.Resources.MessagingConnection_Dispose_Error">
+            <summary>
+              Looks up a localized string similar to An unexpected error occurred while disposing the Messaging connection..
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Client.Properties.Resources.MessagingConnection_DisposingReferences">
+            <summary>
+              Looks up a localized string similar to Disposing Messaging connection references....
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Client.Properties.Resources.MessagingConnection_UnderlyingClientError">
+            <summary>
+              Looks up a localized string similar to There was an error while trying to connect the client {0} to the Server..
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Client.Properties.Resources.MessagingReceiver_ClientStopped">
+            <summary>
+              Looks up a localized string similar to The context cannot be used because the Client has been stopped..
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Client.Properties.Resources.MessagingReceiver_SubscribeError">
+            <summary>
+              Looks up a localized string similar to There was an error while trying to subscribe to topic {0}.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Client.Properties.Resources.MessagingReceiver_SubscribeIncomplete">
+            <summary>
+              Looks up a localized string similar to A subscription to topic {0} couldn&apos;t be completed.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Client.Properties.Resources.MessagingReceiver_UnderlyingClientDisconnected">
+            <summary>
+              Looks up a localized string similar to No operation can be performed on client {0} because the underlying client was disconnected.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Client.Properties.Resources.MessagingReceiver_UnsubscribeError">
+            <summary>
+              Looks up a localized string similar to There was an error while trying to unsubscribe the topic {0}.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Client.Properties.Resources.MessagingServer_ServerNotConnected">
+            <summary>
+              Looks up a localized string similar to The server is not connected, operation is not allowed.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Client.Properties.Resources.MessagingServer_Starting">
+            <summary>
+              Looks up a localized string similar to Starting Messaging Server....
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Client.Properties.Resources.PingHandler_Received">
+            <summary>
+              Looks up a localized string similar to {0} received ping. Sending acknowledge....
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Client.Properties.Resources.RequestHandler_WrongType">
+            <summary>
+              Looks up a localized string similar to Contract must be of type &apos;{0}&apos;.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Client.Properties.Resources.StringSerializer_InvalidType">
+            <summary>
+              Looks up a localized string similar to The type {0} cannot be serialized or deserialized as an string.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Client.Properties.Resources.TopicEvaluator_InvalidTopicFilter">
+            <summary>
+              Looks up a localized string similar to The topic filter {0} is invalid according to the MQTT protocol definition.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Client.Properties.Resources.TopicEvaluator_InvalidTopicName">
+            <summary>
+              Looks up a localized string similar to The topic name {0} is invalid according to the MQTT protocol definition.
+            </summary>
+        </member>
+        <member name="T:Xamarin.Messaging.Client.Serialization.IMessagingSerializer">
+            <summary>
+            Defines a contract for a serializer of Messaging related messages
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Client.Serialization.IMessagingSerializer.Deserialize``1(System.Byte[])">
+            <summary>
+            Deserializes a payload into a specific message type
+            </summary>
+            <typeparam name="T">Type of message to deserialize to</typeparam>
+            <param name="buffer">Payload to take for deserialization</param>
+            <returns>The deserialized message</returns>
+        </member>
+        <member name="M:Xamarin.Messaging.Client.Serialization.IMessagingSerializer.Serialize(System.Object)">
+            <summary>
+            Serializes a message into a byte payload
+            </summary>
+            <param name="instance">Message to serialize</param>
+            <returns>Serialized byte payload</returns>
+        </member>
+        <member name="T:Xamarin.Messaging.Client.Serialization.VersionJsonConverter">
+            <summary>
+            If this converter is not used then new Version(1,1) does not work
+            because by default the serializer will try to create a Version instance
+            using the -1 value for the Revision and Build parts and it's not valid.
+            
+            So we need to serialize and deserialize only the values that have been set (!= -1) and
+            ignore the others (== -1). 
+            </summary>
+        </member>
+        <member name="T:Xamarin.Messaging.Client.TopicEvaluator">
+            <summary>
+            Represents an evaluator for MQTT topics
+            according to the rules defined in the protocol specification
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Client.TopicEvaluator.IsValidTopicFilter(System.String)">
+            <summary>
+            Determines if a topic filter is valid according to the protocol specification
+            </summary>
+            <param name="topicFilter">Topic filter to evaluate</param>
+            <returns>A boolean value that indicates if the topic filter is valid or not</returns>
+        </member>
+        <member name="M:Xamarin.Messaging.Client.TopicEvaluator.IsValidTopicName(System.String)">
+            <summary>
+            Determines if a topic name is valid according to the protocol specification
+            </summary>
+            <param name="topicName">Topic name to evaluate</param>
+            <returns>A boolean value that indicates if the topic name is valid or not</returns>
+        </member>
+        <member name="M:Xamarin.Messaging.Client.TopicEvaluator.Matches(System.String,System.String)">
+            <summary>
+            Evaluates if a topic name applies to a specific topic filter
+            If a topic name matches a filter, it means that the Server will
+            successfully dispatch incoming messages of that topic name
+            to the subscribers of the topic filter
+            </summary>
+            <param name="topicName">Topic name to evaluate</param>
+            <param name="topicFilter">Topic filter to evaluate</param>
+            <returns>A boolean value that indicates if the topic name matches with the topic filter</returns>
+        </member>
+        <member name="T:Xamarin.Messaging.Client.TopicGenerator">
+            <summary>
+            Represents a generator of message topics using Messaging conventions
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Client.TopicGenerator.#ctor(System.Collections.Generic.IDictionary{System.String,System.String})">
+            <summary>
+            Creates a new instance of <see cref="T:Xamarin.Messaging.Client.TopicGenerator"/>
+            </summary>
+            <param name="replacements">Dictionary of replacements to use on every topic to generate</param>
+        </member>
+        <member name="M:Xamarin.Messaging.Client.TopicGenerator.AddReplacement(System.String,System.String)">
+            <summary>
+            Adds a new replacement token to use for every topic to generate
+            </summary>
+            <param name="token">Replacement token or identifier</param>
+            <param name="value">Replacement value</param>
+        </member>
+        <member name="M:Xamarin.Messaging.Client.TopicGenerator.IsResponseTopic(System.String,System.String)">
+            <summary>
+            Indicates if the given topic is a response topic based on Messaging conventions
+            </summary>
+            <param name="topic">Topic to evaluate</param>
+            <param name="clientId">Client to use to evaluate if the topic is a response topic</param>
+            <returns>A value indicating whether the given topic is a response topic</returns>
+        </member>
+        <member name="M:Xamarin.Messaging.Client.TopicGenerator.IsErrorTopic(System.String,System.String)">
+            <summary>
+            Indicates if the given topic is an error topic based on Messaging conventions
+            </summary>
+            <param name="topic">Topic to evaluate</param>
+            <param name="clientId">Client to use to evaluate if the topic is an error topic</param>
+            <returns>A value indicating whether the given topic is an error topic</returns>
+        </member>
+        <member name="M:Xamarin.Messaging.Client.TopicGenerator.GetTopic``1(System.String,``0)">
+            <summary>
+            Gets the final topic for a message, using the registered replacements 
+            and also replacing the message property names with property values, if any in the topic
+            </summary>
+            <typeparam name="T">Type of message to get the final topic for</typeparam>
+            <param name="topic">Topic to replace tokens and properties</param>
+            <param name="message">Message to get the final topic for</param>
+            <returns>Final topic with all tokens and properties replaced</returns>
+        </member>
+        <member name="M:Xamarin.Messaging.Client.TopicGenerator.GetTopic``1(System.String)">
+            <summary>
+            Gets the final topic for a message type, using the registered replacements
+            </summary>
+            <typeparam name="T">Type of message to get the final topic for</typeparam>
+            <param name="topic">Topic to replace tokens</param>
+            <returns>Final topic with all tokens replaced</returns>
+        </member>
+        <member name="M:Xamarin.Messaging.Client.TopicGenerator.GetSubscribeTopic``1">
+            <summary>
+            Gets the subscription topic of a given message type
+            </summary>
+            <typeparam name="T">Type of message to get the subscription topic for</typeparam>
+            <returns>Final subscription topic with all tokens replaced</returns>
+        </member>
+        <member name="M:Xamarin.Messaging.Client.TopicGenerator.GetPublishTopic``1">
+            <summary>
+            Gets the publish topic of a given message type
+            </summary>
+            <typeparam name="T">Type of message to get the publish topic for</typeparam>
+            <returns>Final publish topic with all tokens replaced</returns>
+        </member>
+        <member name="M:Xamarin.Messaging.Client.TopicGenerator.GetErrorTopic(System.String,System.String)">
+            <summary>
+            Gets the error topic of an existing topic and client
+            </summary>
+            <param name="topic">Original topic to get the error topic for</param>
+            <param name="clientId">Id of the client to get the error topic for</param>
+            <returns>The final error topic</returns>
+        </member>
+        <member name="M:Xamarin.Messaging.Client.TopicGenerator.GetResponseTopic(System.String,System.String)">
+            <summary>
+            Gets the response topic of an existing topic and client
+            </summary>
+            <param name="topic">Original topic to get the response topic for</param>
+            <param name="clientId">Id of the client to get the response topic for</param>
+            <returns>The final response topic</returns>
+        </member>
+        <member name="T:Xamarin.Messaging.Client.TracingConfigurator">
+            <summary>
+            Represents a class responsible of handling tracing configuration, trace sources and trace levels
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Client.TracingConfigurator.AddTraceListeners(System.Collections.Generic.IEnumerable{System.Diagnostics.TraceListener})">
+            <summary>
+            Adds a list of trace listeners to use for tracing
+            </summary>
+            <param name="listeners">List of trace listener</param>
+        </member>
+        <member name="M:Xamarin.Messaging.Client.TracingConfigurator.AddTraceListener(System.Diagnostics.TraceListener)">
+            <summary>
+            Adds a new trace listener to use for tracing
+            </summary>
+            <param name="listener">Trace listener to add</param>
+        </member>
+        <member name="M:Xamarin.Messaging.Client.TracingConfigurator.AddTraceSource(System.String,System.Diagnostics.SourceLevels,System.Diagnostics.TraceListener[])">
+            <summary>
+            Adds a new trace source
+            </summary>
+            <param name="sourceName">Name of the trace source</param>
+            <param name="defaultLevel">Level of tracing to use</param>
+            <param name="listeners">List of trace listeners associated with the source</param>
+        </member>
+        <member name="M:Xamarin.Messaging.Client.TracingConfigurator.GetLogFileNameWithoutExtension">
+            <summary>
+            Gets the log full file name for the process associated to this trace configurator instance
+            </summary>
+            <returns>The full name without extension of the process log file</returns>
+        </member>
+        <member name="M:Xamarin.Messaging.Client.TracingConfigurator.GetLogFileNameWithoutExtension(System.String)">
+            <summary>
+            Gets the log full file name for a given value
+            </summary>
+            <param name="name">Name to use for the log file</param>
+            <returns>The full name without extension of thes log file</returns>
+        </member>
+        <member name="T:Xamarin.Messaging.Server.BrokerAgentInProcess">
+            <summary>
+            Represents an in-process broker
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Server.BrokerAgentInProcess.#ctor(Xamarin.Messaging.Server.IMessagingServer,Xamarin.Messaging.ITopicGenerator,System.String,System.String)">
+            <summary>
+            Creates a new instance of <see cref="T:Xamarin.Messaging.Server.BrokerAgentInProcess"/>
+            </summary>
+            <param name="messagingServer">Messaging server instance to use</param>
+            <param name="topicGenerator">Topic generator to use</param>
+            <param name="version">Version of the broker to use</param>
+            <param name="versionInfo">Extended version of the broker to use</param>
+        </member>
+        <member name="P:Xamarin.Messaging.Server.BrokerAgentInProcess.Name">
+            <summary>
+            Gets the name of the agent
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Server.BrokerAgentInProcess.Version">
+            <summary>
+            Gets the version of the agent
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Server.BrokerAgentInProcess.VersionInfo">
+            <summary>
+            Gets the extended version of the agent
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Server.BrokerAgentInProcess.MessagingServer">
+            <summary>
+            Gets the Messaging server instance used by the agent
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Server.BrokerAgentInProcess.GetAgentInfo">
+            <summary>
+            Gets the broker information, which is based on the <see cref="P:Xamarin.Messaging.Server.BrokerAgentInProcess.Name"/> and <see cref="P:Xamarin.Messaging.Server.BrokerAgentInProcess.Version"/>
+            </summary>
+            <returns>The information of the current broker</returns>
+        </member>
+        <member name="M:Xamarin.Messaging.Server.BrokerAgentInProcess.OnStartingAsync">
+            <summary>
+            Ensure the server is started before the connection takes place
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Server.BrokerAgentInProcess.RegisterCustomHandlersAsync(Xamarin.Messaging.Client.MessageHandlerManager,System.Threading.CancellationToken)">
+            <summary>
+            Registers specific message and request handlers for the broker
+            </summary>
+            <param name="manager">The manager to register the new handlers</param>
+        </member>
+        <member name="M:Xamarin.Messaging.Server.BrokerAgentInProcess.RegisterAgentAsync(Xamarin.Messaging.AgentInfo)">
+            <summary>
+            Register a new agent in the broker list
+            </summary>
+            <param name="agentInfo">Information to register the agent</param>
+        </member>
+        <member name="M:Xamarin.Messaging.Server.BrokerAgentInProcess.InitializeAsync">
+            <summary>
+            Performs specific thread independent broker initialization logic
+            like subscribing to server events and configuring caches location
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Server.BrokerAgentInProcess.OnDisconnected">
+            <summary>
+            Execute extra logic after the disconnecting takes place, like unsubscribing from server events
+            </summary>
+        </member>
+        <member name="T:Xamarin.Messaging.Server.GetActiveClientsHandler">
+            <summary>
+            Request handler to get the list of active clients in a server
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Server.GetActiveClientsHandler.#ctor(Xamarin.Messaging.Server.IMessagingServer)">
+            <summary>
+            Creates a new instance of <see cref="T:Xamarin.Messaging.Server.GetActiveClientsHandler"/>
+            </summary>
+            <param name="server">Server to get the clients from</param>
+        </member>
+        <member name="M:Xamarin.Messaging.Server.GetActiveClientsHandler.ExecuteAsync(Xamarin.Messaging.GetActiveClientsMessage)">
+            <summary>
+            Handles the active clients request and returns the list of active clients from the server
+            </summary>
+            <param name="message">Request message to get the active clients</param>
+            <returns>The response message containing the active clients</returns>
+        </member>
+        <member name="T:Xamarin.Messaging.Server.IMessagingServer">
+            <summary>
+            Contract to define a server that can handle Messaging clients
+            </summary>
+        </member>
+        <member name="E:Xamarin.Messaging.Server.IMessagingServer.ClientConnectedAsync">
+            <summary>
+            Event that is raised when a new client is connected
+            </summary>
+        </member>
+        <member name="E:Xamarin.Messaging.Server.IMessagingServer.MessageUndeliveredAsync">
+            <summary>
+            Event that is raised when an incoming message cannot be delivered because there are no subscribers for it
+            </summary>
+        </member>
+        <member name="E:Xamarin.Messaging.Server.IMessagingServer.ClientDisconnectedAsync">
+            <summary>
+            Event that is raised when a client is disconnected
+            </summary>
+        </member>
+        <member name="E:Xamarin.Messaging.Server.IMessagingServer.Stopped">
+            <summary>
+            Event that is raised when the server is stopped
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Server.IMessagingServer.Port">
+            <summary>
+            Gets the port where the server is listening for incoming clients
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Server.IMessagingServer.IsRunning">
+            <summary>
+            Gets a value indicating whether the server is running or not
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Server.IMessagingServer.StartAsync">
+            <summary>
+            Starts listening and accepting incoming clients
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Server.IMessagingServer.GetActiveClientsAsync">
+            <summary>
+            Gets the list of active and connected clients
+            </summary>
+            <returns>The list of client ids that are currently connected</returns>
+        </member>
+        <member name="M:Xamarin.Messaging.Server.IMessagingServer.GetInProcessMqttClient(System.String)">
+            <summary>
+            Gets an in process MQTT client for Messaging communication
+            </summary>
+            <returns>The in process MQTT client for Messaging communication</returns>
+        </member>
+        <member name="M:Xamarin.Messaging.Server.IMessagingServer.StopAsync">
+            <summary>
+            Stops the server
+            </summary>
+        </member>
+        <member name="T:Xamarin.Messaging.Server.MessagingServer">
+            <summary>
+            Represents a server that can handle Messaging clients
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Server.MessagingServer.#ctor(System.Int32)">
+            <summary>
+            Initializes a new instance of <see cref="T:Xamarin.Messaging.Server.MessagingServer"/>
+            </summary>
+            <param name="port">Port where the server will be listening. No port or 0 means the server will run in-process with no TCP binding</param>
+        </member>
+        <member name="E:Xamarin.Messaging.Server.MessagingServer.ClientConnectedAsync">
+            <summary>
+            Event that is raised when a new client is connected
+            </summary>
+        </member>
+        <member name="E:Xamarin.Messaging.Server.MessagingServer.MessageUndeliveredAsync">
+            <summary>
+            Event that is raised when an incoming message cannot be delivered because there are no subscribers for it
+            </summary>
+        </member>
+        <member name="E:Xamarin.Messaging.Server.MessagingServer.ClientDisconnectedAsync">
+            <summary>
+            Event that is raised when a client is disconnected
+            </summary>
+        </member>
+        <member name="E:Xamarin.Messaging.Server.MessagingServer.Stopped">
+            <summary>
+            Event that is raised when the server is stopped
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Server.MessagingServer.Port">
+            <summary>
+            Gets the port where the server is listening for incoming clients
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Server.MessagingServer.IsRunning">
+            <summary>
+            Gets a value indicating whether the server is running or not
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Server.MessagingServer.StartAsync">
+            <summary>
+            Starts listening and accepting incoming clients
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Server.MessagingServer.GetActiveClientsAsync">
+            <summary>
+            Gets the list of active and connected clients
+            </summary>
+            <returns>The list of client ids that are currently connected</returns>
+        </member>
+        <member name="M:Xamarin.Messaging.Server.MessagingServer.GetInProcessMqttClient(System.String)">
+            <summary>
+            Gets an in process MQTT client for Messaging communication
+            </summary>
+            <returns>The in process MQTT client for Messaging communication</returns>
+        </member>
+        <member name="M:Xamarin.Messaging.Server.MessagingServer.StopAsync">
+            <summary>
+            Stops the server
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Server.MessagingServer.Dispose(System.Boolean)">
+            <summary>
+            Performs the disposing logic by stopping the server and releasing all resources
+            </summary>
+        </member>
+        <member name="T:Xamarin.Messaging.Server.Mqtt.IMqttInMemoryClientListener">
+            <summary>
+            Provides a way of listening for incoming in-memory clients
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Server.Mqtt.IMqttInMemoryClientListener.AcceptClientAsync(Xamarin.Messaging.Mqtt.MqttInMemoryChannel)">
+            <summary>
+            Accepts a new in-memory client, represented by its channel
+            </summary>
+            <param name="clientChannel">The in-memory channel of the new client to accept</param>
+        </member>
+        <member name="T:Xamarin.Messaging.Server.Mqtt.MqttServerInMemoryAdapter">
+            <summary>
+            Represents a <see cref="T:MQTTnet.Adapter.IMqttServerAdapter"/> implementation for in-memory servers
+            It also provides a <see cref="T:Xamarin.Messaging.Server.Mqtt.IMqttInMemoryClientListener"/> implementation to accept incoming new in-memory clients
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Server.Mqtt.MqttServerInMemoryAdapter.ClientHandler">
+            <summary>
+            Gets or sets a delegate function to handle new clients asynchronously
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Server.Mqtt.MqttServerInMemoryAdapter.StartAsync(MQTTnet.Server.MqttServerOptions,MQTTnet.Diagnostics.IMqttNetLogger)">
+            <summary>
+            Starts the in-memory server adapter with the given options
+            </summary>
+            <param name="options">Start options</param>
+            <param name="logger">The logger to use in the new server and incoming clients</param>
+        </member>
+        <member name="M:Xamarin.Messaging.Server.Mqtt.MqttServerInMemoryAdapter.SetServer(MQTTnet.Server.MqttServer)">
+            <summary>
+            Sets the current server instance so it can be used when accepting an incoming client to configure the channels
+            </summary>
+            <param name="server">The server instance to use when calling <see cref="M:Xamarin.Messaging.Server.Mqtt.MqttServerInMemoryAdapter.AcceptClientAsync(Xamarin.Messaging.Mqtt.MqttInMemoryChannel)"/></param>
+        </member>
+        <member name="M:Xamarin.Messaging.Server.Mqtt.MqttServerInMemoryAdapter.AcceptClientAsync(Xamarin.Messaging.Mqtt.MqttInMemoryChannel)">
+            <summary>
+            Accepts a new in-memory client connection
+            </summary>
+            <param name="clientChannel">The in-memory channel of the new client connection</param>
+        </member>
+        <member name="M:Xamarin.Messaging.Server.Mqtt.MqttServerInMemoryAdapter.StopAsync">
+            <summary>
+            Stops the in-memory server adapter
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Server.Mqtt.MqttServerInMemoryAdapter.Dispose">
+            <summary>
+            Disposes the resources used by the adapter, if any
+            </summary>
+        </member>
+        <member name="T:Xamarin.Messaging.Server.Mqtt.MqttServerInMemoryChannel">
+            <summary>
+            Represents an in-memory channel implementation for MQTT servers
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Server.Mqtt.MqttServerInMemoryChannel.#ctor(Xamarin.Messaging.Mqtt.AwaitableMemoryStream,MQTTnet.Diagnostics.IMqttNetLogger)">
+            <summary>
+            Creates a new instance of <see cref="T:Xamarin.Messaging.Server.Mqtt.MqttServerInMemoryChannel"/>
+            </summary>
+            <param name="stream">Primary memory stream, used for reading content</param>
+            <param name="logger">Logger to use for tracing channel activities</param>
+        </member>
+        <member name="M:Xamarin.Messaging.Server.Mqtt.MqttServerInMemoryChannel.SetServer(MQTTnet.Server.MqttServer)">
+            <summary>
+            Sets the current server instance to subscribe to client related events, like new connections and inbound packets
+            </summary>
+            <param name="server">The instance of the current server</param>
+        </member>
+        <member name="M:Xamarin.Messaging.Server.Mqtt.MqttServerInMemoryChannel.OnDisposing">
+            <summary>
+            Performs an extra dispose logic to unsubscribe from server events
+            </summary>
+        </member>
+        <member name="T:Xamarin.Messaging.Mqtt.AwaitableMemoryStream">
+            <summary>
+            Represents a memory stream with thread synchronization capabilities, 
+            where reading can be allowed or blocked from the outside.
+            Given the nature of the original <see cref="T:System.IO.MemoryStream"/>, 
+            reading from it when there is no data available will return immediately.
+            For MQTT in-memory channels we need the stream to wait until there is data available before reading, 
+            that's the reason why the outside callers can control if reading or not
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Mqtt.AwaitableMemoryStream.#ctor(System.String)">
+            <summary>
+            Creates a new instance of <see cref="T:Xamarin.Messaging.Mqtt.AwaitableMemoryStream"/>
+            </summary>
+            <param name="clientId">Id of the client that owns the stream</param>
+        </member>
+        <member name="P:Xamarin.Messaging.Mqtt.AwaitableMemoryStream.ClientId">
+            <summary>
+            Gets the Id of the client that owns the stream
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Mqtt.AwaitableMemoryStream.Length">
+            <summary>
+            Gets the length of the stream in bytes
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Mqtt.AwaitableMemoryStream.Position">
+            <summary>
+            Gets or sets the current position within the stream
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Mqtt.AwaitableMemoryStream.CanRead">
+            <summary>
+            Gets a value indicating whether the current stream supports reading
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Mqtt.AwaitableMemoryStream.CanWrite">
+            <summary>
+            Gets a value indicating whether the current stream supports writing
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Mqtt.AwaitableMemoryStream.CanSeek">
+            <summary>
+            Gets a value indicating whether the current stream supports seeking
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Mqtt.AwaitableMemoryStream.AllowReading">
+            <summary>
+            Let the stream start or continue reading
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Mqtt.AwaitableMemoryStream.BlockReading">
+            <summary>
+            Block the stream from reading
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Mqtt.AwaitableMemoryStream.Seek(System.Int64,System.IO.SeekOrigin)">
+            <summary>
+            Sets the position within the current stream to the specified value
+            </summary>
+            <param name="offset">The new position within the stream. This is relative to the origin parameter, 
+            and can be positive or negative</param>
+            <param name="origin">A value of type <see cref="T:System.IO.SeekOrigin"/>, which acts as the seek reference point</param>
+            <returns>The new position within the stream, calculated by combining the initial reference point and the offset</returns>
+        </member>
+        <member name="M:Xamarin.Messaging.Mqtt.AwaitableMemoryStream.SetLength(System.Int64)">
+            <summary>
+            Sets the length of the current stream to the specified value
+            </summary>
+            <param name="value">The value at which to set the length</param>
+        </member>
+        <member name="M:Xamarin.Messaging.Mqtt.AwaitableMemoryStream.ReadAsync(System.Byte[],System.Int32,System.Int32,System.Threading.CancellationToken)">
+            <summary>
+            Asynchronously reads a sequence of bytes from the current stream, advances the position within the stream 
+            by the number of bytes read, and monitors cancellation requests.
+            The read will start only if the <see cref="M:Xamarin.Messaging.Mqtt.AwaitableMemoryStream.AllowReading"/> method has been called before
+            </summary>
+            <param name="buffer">The buffer to write the data into</param>
+            <param name="offset">The byte offset in buffer at which to begin writing data from the stream</param>
+            <param name="count">The maximum number of bytes to read</param>
+            <param name="cancellationToken">The token to monitor for cancellation requests. The default value is <see cref="P:System.Threading.CancellationToken.None"/></param>
+            <returns>A task that represents the asynchronous read operation. 
+            The value of the TResult parameter contains the total number of bytes read into the buffer. 
+            The result value can be less than the number of bytes requested if the number of bytes currently available is 
+            less than the requested number, or it can be 0 (zero) if the end of the stream has been reached</returns>
+        </member>
+        <member name="M:Xamarin.Messaging.Mqtt.AwaitableMemoryStream.Read(System.Byte[],System.Int32,System.Int32)">
+            <summary>
+            Reads a block of bytes from the current stream and writes the data to a buffer
+            </summary>
+            <param name="buffer">The buffer to write the data into</param>
+            <param name="offset">The byte offset in buffer at which to begin writing data from the stream</param>
+            <param name="count">The maximum number of bytes to read</param>
+            <returns>The total number of bytes written into the buffer. 
+            This can be less than the number of bytes requested if that number of bytes are not currently available, 
+            or zero if the end of the stream is reached before any bytes are read</returns>
+            <exception cref="T:System.NotImplementedException"></exception>
+        </member>
+        <member name="M:Xamarin.Messaging.Mqtt.AwaitableMemoryStream.WriteAsync(System.Byte[],System.Int32,System.Int32,System.Threading.CancellationToken)">
+            <summary>
+            Asynchronously writes a sequence of bytes to the current stream, 
+            advances the current position within this stream by the number of bytes written, and monitors cancellation requests.
+            </summary>
+            <param name="buffer">The buffer to write data from</param>
+            <param name="offset">The zero-based byte offset in buffer from which to begin copying bytes to the stream</param>
+            <param name="count">The maximum number of bytes to write</param>
+            <param name="cancellationToken">The token to monitor for cancellation requests. The default value is <see cref="P:System.Threading.CancellationToken.None"/></param>
+        </member>
+        <member name="M:Xamarin.Messaging.Mqtt.AwaitableMemoryStream.Write(System.Byte[],System.Int32,System.Int32)">
+            <summary>
+            Writes a block of bytes to the current stream using data read from a buffer
+            </summary>
+            <param name="buffer">The buffer to write data from</param>
+            <param name="offset">The zero-based byte offset in buffer from which to begin copying bytes to the stream</param>
+            <param name="count">The maximum number of bytes to write</param>
+            <exception cref="T:System.NotImplementedException"></exception>
+        </member>
+        <member name="M:Xamarin.Messaging.Mqtt.AwaitableMemoryStream.Flush">
+            <summary>
+            Clears all buffers for this stream and causes any buffered data to be written to the underlying device
+            </summary>
+        </member>
+        <member name="T:Xamarin.Messaging.Mqtt.MqttDiagnosticsLogger">
+            <summary>
+            Represents an implementation of <see cref="T:MQTTnet.Diagnostics.IMqttNetLogger"/> that uses <see cref="T:System.Diagnostics.ITracer"/> to trace information
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Mqtt.MqttDiagnosticsLogger.IsEnabled">
+            <summary>
+            Gets a value indication whether this logger is enabled or not
+            For this implementation, the value will always be true
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Mqtt.MqttDiagnosticsLogger.Publish(MQTTnet.Diagnostics.MqttNetLogLevel,System.String,System.String,System.Object[],System.Exception)">
+            <summary>
+            Logs the given message and source, according to the log level
+            </summary>
+            <param name="logLevel">Type of log message</param>
+            <param name="source">Source type that is invoking the log</param>
+            <param name="message">Content of the message to log</param>
+            <param name="parameters">Extra parameters to format the message</param>
+            <param name="exception">Exception to log, if any</param>
+        </member>
+        <member name="T:Xamarin.Messaging.Mqtt.MqttInMemoryChannel">
+            <summary>
+            Provides a base class and implementation of <see cref="T:MQTTnet.Channel.IMqttChannel"/> for in-memory channels
+            Each in-memory channel will have a read in-memory stream and a write in-memory stream
+            </summary>
+        </member>
+        <member name="F:Xamarin.Messaging.Mqtt.MqttInMemoryChannel.asyncReadLock">
+            <summary>
+            Synchronization object to handle read actions
+            </summary>
+        </member>
+        <member name="F:Xamarin.Messaging.Mqtt.MqttInMemoryChannel.asyncWriteLock">
+            <summary>
+            Synchronization object to handle write actions
+            </summary>
+        </member>
+        <member name="F:Xamarin.Messaging.Mqtt.MqttInMemoryChannel.logger">
+            <summary>
+            Logger to use for tracing channel activities
+            </summary>
+        </member>
+        <member name="F:Xamarin.Messaging.Mqtt.MqttInMemoryChannel.writeStream">
+            <summary>
+            Memory stream for writing content, usually associated to another client that will read it
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Mqtt.MqttInMemoryChannel.#ctor(Xamarin.Messaging.Mqtt.AwaitableMemoryStream,MQTTnet.Diagnostics.IMqttNetLogger)">
+            <summary>
+            Creates a new instance of <see cref="T:Xamarin.Messaging.Mqtt.MqttInMemoryChannel"/>
+            </summary>
+            <param name="stream">Primary memory stream, used for reading content</param>
+            <param name="logger">Logger to use for tracing channel activities</param>
+        </member>
+        <member name="P:Xamarin.Messaging.Mqtt.MqttInMemoryChannel.Endpoint">
+            <summary>
+            Gets the name of the channel endpoint. 
+            For in-memory channels, this has no real meaning
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Mqtt.MqttInMemoryChannel.IsSecureConnection">
+            <summary>
+            Indicates if the channel is secure
+            For in-memory channels, this has no real meaning
+            The value will always be false
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Mqtt.MqttInMemoryChannel.ClientCertificate">
+            <summary>
+            Gets the client certificate to use for secure channels
+            For in-memory channels, this has no real meaning
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Mqtt.MqttInMemoryChannel.Stream">
+            <summary>
+            Gets the primary memory stream, used for reading content
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Mqtt.MqttInMemoryChannel.SetWriteStream(Xamarin.Messaging.Mqtt.AwaitableMemoryStream)">
+            <summary>
+            Sets the stream for writing content, usually associated to another client that will read it
+            </summary>
+            <param name="stream">Memory stream for writing content</param>
+        </member>
+        <member name="M:Xamarin.Messaging.Mqtt.MqttInMemoryChannel.ConnectAsync(System.Threading.CancellationToken)">
+            <summary>
+            Performs the channel connection to the target, usually a server or listener
+            </summary>
+            <param name="cancellationToken">The token to monitor for cancellation requests. The default value is <see cref="P:System.Threading.CancellationToken.None"/></param>
+        </member>
+        <member name="M:Xamarin.Messaging.Mqtt.MqttInMemoryChannel.ReadAsync(System.Byte[],System.Int32,System.Int32,System.Threading.CancellationToken)">
+            <summary>
+            Asynchronously reads a sequence of bytes from the current stream, advances the position within the stream 
+            by the number of bytes read, and monitors cancellation requests.
+            </summary>
+            <param name="buffer">The buffer to write the data into</param>
+            <param name="offset">The byte offset in buffer at which to begin writing data from the stream</param>
+            <param name="count">The maximum number of bytes to read</param>
+            <param name="cancellationToken">The token to monitor for cancellation requests. The default value is <see cref="P:System.Threading.CancellationToken.None"/></param>
+            <returns>A task that represents the asynchronous read operation. 
+            The value of the TResult parameter contains the total number of bytes read into the buffer. 
+            The result value can be less than the number of bytes requested if the number of bytes currently available is 
+            less than the requested number, or it can be 0 (zero) if the end of the stream has been reached</returns>
+        </member>
+        <member name="M:Xamarin.Messaging.Mqtt.MqttInMemoryChannel.WriteAsync(System.ArraySegment{System.Byte},System.Boolean,System.Threading.CancellationToken)">
+            <summary>
+            Asynchronously writes a sequence of bytes to the current stream, indicating if it is the last part of a whole packet
+            </summary>
+            <param name="buffer">The buffer to write data from</param>
+            <param name="isEndOfPacket">Indicates if it is the last part of a whole packet</param>
+            <param name="cancellationToken">The token to monitor for cancellation requests. The default value is <see cref="P:System.Threading.CancellationToken.None"/></param>
+        </member>
+        <member name="M:Xamarin.Messaging.Mqtt.MqttInMemoryChannel.DisconnectAsync(System.Threading.CancellationToken)">
+            <summary>
+            Performs the channel disconnection from the target, usually a server or listener
+            </summary>
+            <param name="cancellationToken">The token to monitor for cancellation requests. The default value is <see cref="P:System.Threading.CancellationToken.None"/></param>
+        </member>
+        <member name="M:Xamarin.Messaging.Mqtt.MqttInMemoryChannel.Dispose">
+            <summary>
+            Disposes the resources used by the channel, if any
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Mqtt.MqttInMemoryChannel.OnConnectingAsync(System.Threading.CancellationToken)">
+            <summary>
+            Provides an optional hook for extra connection logic on derived classes
+            </summary>
+            <param name="cancellationToken">The token to monitor for cancellation requests. The default value is <see cref="P:System.Threading.CancellationToken.None"/></param>
+        </member>
+        <member name="M:Xamarin.Messaging.Mqtt.MqttInMemoryChannel.OnDisconnectingAsync">
+            <summary>
+            Provides an optional hook for extra disconnection logic on derived classes
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Mqtt.MqttInMemoryChannel.Dispose(System.Boolean)">
+            <summary>
+            Disposes the resources used by the channel
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Mqtt.MqttInMemoryChannel.OnDisposing">
+            <summary>
+            Provides an optional hook for extra dispose logic on derived classes
+            </summary>
+        </member>
+        <member name="T:Xamarin.Messaging.Mqtt.MqttInMemoryStreamAction">
+            <summary>
+            Possible actions to perform on an MQTT in-memory stream
+            </summary>
+        </member>
+        <member name="F:Xamarin.Messaging.Mqtt.MqttInMemoryStreamAction.Read">
+            <summary>
+            Read from the stream
+            </summary>
+        </member>
+        <member name="F:Xamarin.Messaging.Mqtt.MqttInMemoryStreamAction.Write">
+            <summary>
+            Write to the stream
+            </summary>
+        </member>
+    </members>
+</doc>

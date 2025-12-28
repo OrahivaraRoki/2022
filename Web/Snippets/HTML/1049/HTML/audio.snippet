@@ -1,0 +1,25 @@
+<CodeSnippet Format="1.1.0" xmlns="http://schemas.microsoft.com/VisualStudio/2005/CodeSnippet">
+  <Header>
+    <Title>звук</Title>
+    <Author>Microsoft Corporation</Author>
+    <Shortcut>audio</Shortcut>
+    <Description>Фрагмент кода разметки для звука из несколько источников</Description>
+    <SnippetTypes>
+      <SnippetType>Expansion</SnippetType>
+      <SnippetType>SurroundsWith</SnippetType>
+    </SnippetTypes>
+  </Header>
+  <Snippet>
+      <Declarations>
+          <Literal>
+              <ID>file</ID>
+              <ToolTip>файл</ToolTip>
+              <Default>file</Default>
+          </Literal>
+      </Declarations>
+    <Code Language="html"><![CDATA[<audio controls="controls">
+  <source src="$file$.mp3" type="audio/mp3" />
+  <source src="$file$.ogg" type="audio/ogg" />
+</audio>$end$]]></Code>
+  </Snippet>
+</CodeSnippet>

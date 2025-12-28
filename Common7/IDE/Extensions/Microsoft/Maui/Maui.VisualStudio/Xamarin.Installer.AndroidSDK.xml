@@ -1,0 +1,2712 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Xamarin.Installer.AndroidSDK</name>
+    </assembly>
+    <members>
+        <member name="T:Xamarin.Installer.AndroidSDK.Properties.Resources">
+            <summary>
+              A strongly-typed resource class, for looking up localized strings, etc.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Installer.AndroidSDK.Properties.Resources.ResourceManager">
+            <summary>
+              Returns the cached ResourceManager instance used by this class.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Installer.AndroidSDK.Properties.Resources.Culture">
+            <summary>
+              Overrides the current thread's CurrentUICulture property for all
+              resource lookups using this strongly typed resource class.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Installer.AndroidSDK.Properties.Resources.AccepLicensesFailedAndroidSDKNotFound">
+            <summary>
+              Looks up a localized string similar to Accept Android licenses failed: Android SDK not found.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Installer.AndroidSDK.Properties.Resources.AccepLicensesFailedCMDLineToolsNotFound">
+            <summary>
+              Looks up a localized string similar to Accept Android licenses failed: cmdline-tools not found.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Installer.AndroidSDK.Properties.Resources.AccepLicensesFailedJavaSDKNotFound">
+            <summary>
+              Looks up a localized string similar to Accept Android licenses failed: Java SDK not found.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Installer.AndroidSDK.Properties.Resources.ComponentInstallationFailed">
+            <summary>
+              Looks up a localized string similar to Component installation failed.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Installer.AndroidSDK.Properties.Resources.FailedToLoadSourceProperties">
+            <summary>
+              Looks up a localized string similar to Failure to load component properties file.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Installer.AndroidSDK.Properties.Resources.GoogleAccepLicensesFailed">
+            <summary>
+              Looks up a localized string similar to An error occurred trying to accept Android licenses.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Installer.AndroidSDK.Properties.Resources.NoSuitableArchiveFound">
+            <summary>
+              Looks up a localized string similar to No suitable component archive found..
+            </summary>
+        </member>
+        <member name="T:Xamarin.Installer.AndroidSDK.AndroidComponentType">
+            <summary>
+            Android component type. This serves as an easier way to find what type an instance of
+            <see cref="T:Xamarin.Installer.AndroidSDK.Common.IAndroidComponent"/> represents.
+            </summary>
+        </member>
+        <member name="F:Xamarin.Installer.AndroidSDK.AndroidComponentType.Addon">
+            <summary>
+            Component is an addon
+            </summary>
+        </member>
+        <member name="F:Xamarin.Installer.AndroidSDK.AndroidComponentType.Extra">
+            <summary>
+            Component is an extra addition to the SDK
+            </summary>
+        </member>
+        <member name="F:Xamarin.Installer.AndroidSDK.AndroidComponentType.Generic">
+            <summary>
+            A generic component
+            </summary>
+        </member>
+        <member name="F:Xamarin.Installer.AndroidSDK.AndroidComponentType.Maven">
+            <summary>
+            A Maven component
+            </summary>
+        </member>
+        <member name="F:Xamarin.Installer.AndroidSDK.AndroidComponentType.Platform">
+            <summary>
+            An API level (platform) component
+            </summary>
+        </member>
+        <member name="F:Xamarin.Installer.AndroidSDK.AndroidComponentType.Source">
+            <summary>
+            A source component
+            </summary>
+        </member>
+        <member name="F:Xamarin.Installer.AndroidSDK.AndroidComponentType.SystemImage">
+            <summary>
+            A system image component
+            </summary>
+        </member>
+        <member name="F:Xamarin.Installer.AndroidSDK.AndroidComponentType.Unknown">
+            <summary>
+            Unknown type of the component
+            </summary>
+        </member>
+        <member name="T:Xamarin.Installer.AndroidSDK.AndroidManifestType">
+            <summary>
+            Android manifest type.
+            </summary>
+        </member>
+        <member name="F:Xamarin.Installer.AndroidSDK.AndroidManifestType.GoogleV2">
+            <summary>
+            New (as of 2016) Google repository manifest format (e.g. http://dl-ssl.google.com/android/repository/repository2-1.xml)
+            </summary>
+        </member>
+        <member name="F:Xamarin.Installer.AndroidSDK.AndroidManifestType.Xamarin">
+            <summary>
+            Xamarin manifest format (https://aka.ms/AndroidManifestFeed/d17-12)
+            </summary>
+        </member>
+        <member name="F:Xamarin.Installer.AndroidSDK.AndroidManifestType.Local">
+            <summary>
+            Doesn't access the Internet at all. Instead it looks for local repositories and attempts to read information about
+            all the installed components. The returned information can (and will) be incomplete - information about channels is
+            unavailable for locally installed packages, as well as download URLs of the archives. Care must be taken when
+            accessing <see cref="t:Xamarin.Installer.AndroidSDK.Common.IAndroidComponent"/> properties so that no null reference exceptions are thrown.
+            </summary>
+        </member>
+        <member name="T:Xamarin.Installer.AndroidSDK.AndroidRevision">
+            <summary>
+            Represents Android component revision. Only the <see cref="P:Xamarin.Installer.AndroidSDK.AndroidRevision.Major"/> component is guaranteed to be present.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Installer.AndroidSDK.AndroidRevision.Major">
+            <summary>
+            Gets the major revision number
+            </summary>
+            <value>Major revision number</value>
+        </member>
+        <member name="P:Xamarin.Installer.AndroidSDK.AndroidRevision.Minor">
+            <summary>
+            Gets the minor revision number. Value is valid if it's equal or higer than zero.
+            </summary>
+            <value>Minor revision number</value>
+        </member>
+        <member name="P:Xamarin.Installer.AndroidSDK.AndroidRevision.Micro">
+            <summary>
+            Gets the micro revision number. Value is valid if it's equal or higer than zero.
+            </summary>
+            <value>Micro revision number</value>
+        </member>
+        <member name="P:Xamarin.Installer.AndroidSDK.AndroidRevision.Preview">
+            <summary>
+            Gets the minor preview number. Value is valid if it's equal or higer than zero.
+            </summary>
+            <value>Preview revision number</value>
+        </member>
+        <member name="P:Xamarin.Installer.AndroidSDK.AndroidRevision.IsValid">
+            <summary>
+            Indicates whether or not this revision instance represents a valid revision
+            </summary>
+            <value><c>true</c> if valid; otherwise, <c>false</c>.</value>
+        </member>
+        <member name="P:Xamarin.Installer.AndroidSDK.AndroidRevision.ConsiderOnlyMajorMinor">
+            <summary>
+            If set to <c>true</c>, indicates that <see cref="M:Xamarin.Installer.AndroidSDK.AndroidRevision.Equals(Xamarin.Installer.AndroidSDK.AndroidRevision)"/> should consider comparing only
+            the <see cref="P:Xamarin.Installer.AndroidSDK.AndroidRevision.Major"/> and <see cref="P:Xamarin.Installer.AndroidSDK.AndroidRevision.Minor"/> properties.
+            </summary>
+            <value><c>true</c> to compare only major and minor components; otherwise, <c>false</c>.</value>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.AndroidRevision.#ctor(System.Int32,System.Int32,System.Int32,System.Int32,System.Boolean)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Xamarin.Installer.AndroidSDK.AndroidRevision"/> class.
+            </summary>
+            <param name="major">Major revision number (required, must be higher than or equal to zero)</param>
+            <param name="minor">Minor revision number (optional)</param>
+            <param name="micro">Micro revision number (optional)</param>
+            <param name="preview">Preview revision number (optional)</param>
+            <param name="throwIfInvalid">If set to <c>true</c> throw an exception if revision is invalid.</param>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.AndroidRevision.#ctor(System.String,System.Boolean)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Xamarin.Installer.AndroidSDK.AndroidRevision"/> class. Attempts to
+            parse the revision string passed in the <paramref name="rev"/> parameter.
+            </summary>
+            <param name="rev">Revision string to parse</param>
+            <param name="throwIfInvalid">If set to <c>true</c> throw an exception if revision is invalid.</param>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.AndroidRevision.ToString">
+            <summary>
+            Returns a <see cref="T:System.String"/> that represents the current <see cref="T:Xamarin.Installer.AndroidSDK.AndroidRevision"/> in the standard 
+            dotted format.
+            </summary>
+            <returns>A <see cref="T:System.String"/> that represents the current <see cref="T:Xamarin.Installer.AndroidSDK.AndroidRevision"/>.</returns>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.AndroidRevision.Equals(Xamarin.Installer.AndroidSDK.AndroidRevision)">
+            <summary>
+            Determines whether the specified <see cref="T:Xamarin.Installer.AndroidSDK.AndroidRevision"/> is equal to the
+            current <see cref="T:Xamarin.Installer.AndroidSDK.AndroidRevision"/>.
+            </summary>
+            <param name="other">The <see cref="T:Xamarin.Installer.AndroidSDK.AndroidRevision"/> to compare with the current <see cref="T:Xamarin.Installer.AndroidSDK.AndroidRevision"/>.</param>
+            <returns><c>true</c> if the specified <see cref="T:Xamarin.Installer.AndroidSDK.AndroidRevision"/> is equal to the current
+            <see cref="T:Xamarin.Installer.AndroidSDK.AndroidRevision"/>; otherwise, <c>false</c>.</returns>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.AndroidRevision.Equals(System.Object)">
+            <summary>
+            Determines whether the specified <see cref="T:System.Object"/> is equal to the current <see cref="T:Xamarin.Installer.AndroidSDK.AndroidRevision"/>.
+            </summary>
+            <param name="obj">The <see cref="T:System.Object"/> to compare with the current <see cref="T:Xamarin.Installer.AndroidSDK.AndroidRevision"/>.</param>
+            <returns><c>true</c> if the specified <see cref="T:System.Object"/> is equal to the current
+            <see cref="T:Xamarin.Installer.AndroidSDK.AndroidRevision"/>; otherwise, <c>false</c>.</returns>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.AndroidRevision.GetHashCode">
+            <summary>
+            Serves as a hash function for a <see cref="T:Xamarin.Installer.AndroidSDK.AndroidRevision"/> object.
+            </summary>
+            <returns>A hash code for this instance that is suitable for use in hashing algorithms and data structures such as a hash table.</returns>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.AndroidRevision.CompareTo(Xamarin.Installer.AndroidSDK.AndroidRevision)">
+            <summary>
+            Compares this instance of <see cref="T:Xamarin.Installer.AndroidSDK.AndroidRevision"/> to another one.
+            </summary>
+            <returns>
+            <list type="bullet">
+            <item>
+            <term>1</term><description>if this instance is bigger than <paramref name="other"/></description>
+            </item>
+            <item>
+            <term>0</term><description>if this instance is equal to <paramref name="other"/></description>
+            </item>
+            <item>
+            <term>-1</term><description>if this instance is smaller than <paramref name="other"/></description>
+            </item>
+            </list>"></returns>
+            <param name="other">Other.</param>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.AndroidRevision.op_Equality(Xamarin.Installer.AndroidSDK.AndroidRevision,Xamarin.Installer.AndroidSDK.AndroidRevision)">
+            <summary>
+            Determines whether a specified instance of <see cref="T:Xamarin.Installer.AndroidSDK.AndroidRevision"/> is equal to
+            another specified <see cref="T:Xamarin.Installer.AndroidSDK.AndroidRevision"/>.
+            </summary>
+            <param name="rev1">The first <see cref="T:Xamarin.Installer.AndroidSDK.AndroidRevision"/> to compare.</param>
+            <param name="rev2">The second <see cref="T:Xamarin.Installer.AndroidSDK.AndroidRevision"/> to compare.</param>
+            <returns><c>true</c> if <c>rev1</c> and <c>rev2</c> are equal; otherwise, <c>false</c>.</returns>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.AndroidRevision.op_Inequality(Xamarin.Installer.AndroidSDK.AndroidRevision,Xamarin.Installer.AndroidSDK.AndroidRevision)">
+            <summary>
+            Determines whether a specified instance of <see cref="T:Xamarin.Installer.AndroidSDK.AndroidRevision"/> is not equal
+            to another specified <see cref="T:Xamarin.Installer.AndroidSDK.AndroidRevision"/>.
+            </summary>
+            <param name="rev1">The first <see cref="T:Xamarin.Installer.AndroidSDK.AndroidRevision"/> to compare.</param>
+            <param name="rev2">The second <see cref="T:Xamarin.Installer.AndroidSDK.AndroidRevision"/> to compare.</param>
+            <returns><c>true</c> if <c>rev1</c> and <c>rev2</c> are not equal; otherwise, <c>false</c>.</returns>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.AndroidRevision.op_LessThan(Xamarin.Installer.AndroidSDK.AndroidRevision,Xamarin.Installer.AndroidSDK.AndroidRevision)">
+            <summary>
+            Determines whether one specified <see cref="T:Xamarin.Installer.AndroidSDK.AndroidRevision"/> is lower than another
+            specfied <see cref="T:Xamarin.Installer.AndroidSDK.AndroidRevision"/>.
+            </summary>
+            <param name="rev1">The first <see cref="T:Xamarin.Installer.AndroidSDK.AndroidRevision"/> to compare.</param>
+            <param name="rev2">The second <see cref="T:Xamarin.Installer.AndroidSDK.AndroidRevision"/> to compare.</param>
+            <returns><c>true</c> if <c>rev1</c> is lower than <c>rev2</c>; otherwise, <c>false</c>.</returns>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.AndroidRevision.op_LessThanOrEqual(Xamarin.Installer.AndroidSDK.AndroidRevision,Xamarin.Installer.AndroidSDK.AndroidRevision)">
+            <summary>
+            Determines whether one specified <see cref="T:Xamarin.Installer.AndroidSDK.AndroidRevision"/> is lower than or equal
+            to another specfied <see cref="T:Xamarin.Installer.AndroidSDK.AndroidRevision"/>.
+            </summary>
+            <param name="rev1">The first <see cref="T:Xamarin.Installer.AndroidSDK.AndroidRevision"/> to compare.</param>
+            <param name="rev2">The second <see cref="T:Xamarin.Installer.AndroidSDK.AndroidRevision"/> to compare.</param>
+            <returns><c>true</c> if <c>rev1</c> is lower than or equal to <c>rev2</c>; otherwise, <c>false</c>.</returns>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.AndroidRevision.op_GreaterThan(Xamarin.Installer.AndroidSDK.AndroidRevision,Xamarin.Installer.AndroidSDK.AndroidRevision)">
+            <summary>
+            Determines whether one specified <see cref="T:Xamarin.Installer.AndroidSDK.AndroidRevision"/> is greater than
+            another specfied <see cref="T:Xamarin.Installer.AndroidSDK.AndroidRevision"/>.
+            </summary>
+            <param name="rev1">The first <see cref="T:Xamarin.Installer.AndroidSDK.AndroidRevision"/> to compare.</param>
+            <param name="rev2">The second <see cref="T:Xamarin.Installer.AndroidSDK.AndroidRevision"/> to compare.</param>
+            <returns><c>true</c> if <c>rev1</c> is greater than <c>rev2</c>; otherwise, <c>false</c>.</returns>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.AndroidRevision.op_GreaterThanOrEqual(Xamarin.Installer.AndroidSDK.AndroidRevision,Xamarin.Installer.AndroidSDK.AndroidRevision)">
+            <summary>
+            Determines whether one specified <see cref="T:Xamarin.Installer.AndroidSDK.AndroidRevision"/> is greater than or
+            equal to another specfied <see cref="T:Xamarin.Installer.AndroidSDK.AndroidRevision"/>.
+            </summary>
+            <param name="rev1">The first <see cref="T:Xamarin.Installer.AndroidSDK.AndroidRevision"/> to compare.</param>
+            <param name="rev2">The second <see cref="T:Xamarin.Installer.AndroidSDK.AndroidRevision"/> to compare.</param>
+            <returns><c>true</c> if <c>rev1</c> is greater than or equal to <c>rev2</c>; otherwise, <c>false</c>.</returns>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.AndroidSDKComponentInstallationResult.ToString">
+            <summary>
+            Use <see cref="M:Xamarin.Installer.AndroidSDK.AndroidSDKComponentInstallationResultExtensions.ToReadableString(Xamarin.Installer.AndroidSDK.AndroidSDKComponentInstallationResult)"/> instead if you need to handle null values
+            </summary>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.AndroidSDKComponentInstallationResultExtensions.ToReadableString(Xamarin.Installer.AndroidSDK.AndroidSDKComponentInstallationResult)">
+            <summary>
+            This method supports null input values
+            </summary>
+        </member>
+        <member name="T:Xamarin.Installer.AndroidSDK.AndroidSDKInstaller">
+            <summary>
+            Android SDK installer class is the class to be used by the client software to perform all the 
+            operations of updating or installing the SDK.
+            </summary>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.AndroidSDKInstaller.#ctor(Xamarin.Installer.Common.IHelpers,Xamarin.Installer.AndroidSDK.AndroidManifestType,System.Uri,System.Uri,System.Uri,System.Boolean,Xamarin.Installer.AndroidSDK.Common.ILicensesStorage)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Xamarin.Installer.AndroidSDK.AndroidSDKInstaller"/> class. The caller is
+            required to pass an instance of class that implements the <see cref="T:Xamarin.Installer.Common.IHelpers"/> interface.
+            </summary>
+            <param name="helpers">Instance of a class implementing the IHelpers interface</param>
+            <param name="manifestType"><c>AndroidManifestType.Xamarin</c> if the installer is to use the 
+            Xamarin Android SDK manifest, <c>AndroidManifestType.GoogleV1</c> or <c>AndroidManifestType.GoogleV2</c> 
+            to use the official Google Android SDK manifest</param>
+            <param name="manifestURL">URL of the repository manifest (optional)</param>
+            <param name="googleAddonsListURL">Google repository only: URL of the addon manifest (optional)</param>
+            <param name="googleRepositoryBaseURL">Google repository only: base URL of the repository</param>
+            <param name="useManifestCaching">If <c>true</c>, load local manifest when offline</param>
+        </member>
+        <member name="E:Xamarin.Installer.AndroidSDK.AndroidSDKInstaller.InstallationProgress">
+            <summary>
+            Raised whenever the installer wants to show a message to the user. Used only by the <code>Install*</code>
+            family of methods.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Installer.AndroidSDK.AndroidSDKInstaller.RepositoryManifestURL">
+            <summary>
+            Gets the repository manifest URL as detected and used by the current installer instance.
+            </summary>
+            <value>The repository manifest URL</value>
+        </member>
+        <member name="P:Xamarin.Installer.AndroidSDK.AndroidSDKInstaller.DiscoveredSdkInstances">
+            <summary>
+            After calling <see cref="M:Xamarin.Installer.AndroidSDK.AndroidSDKInstaller.Discover(System.Collections.Generic.List{System.String},System.Boolean,System.EventHandler{Xamarin.Installer.AndroidSDK.Common.AndroidComponentStatusChangeEventArgs})"/> this list will contain all the instances of Android SDK
+            detected on the system. Note that if there are no instances found a default one will be created
+            and stored in this list.
+            </summary>
+            <value>The discovered Android SDK instances.</value>
+        </member>
+        <member name="P:Xamarin.Installer.AndroidSDK.AndroidSDKInstaller.Channels">
+            <summary>
+            Gets list of all the channels retrieved from the various repository manifests. Currently all of the
+            Android SDK manifests defined the same 4 channels (<seealso cref="T:Channel"/>) but it is possible that
+            there might be differences between manifests in the future.
+            </summary>
+            <value>The channels.</value>
+        </member>
+        <member name="P:Xamarin.Installer.AndroidSDK.AndroidSDKInstaller.AndroidManifestType">
+            <summary>
+            Sets or gets the Android manifest type for this instance (see <see cref="P:Xamarin.Installer.AndroidSDK.AndroidSDKInstaller.AndroidManifestType"/>)
+            </summary>
+        </member>
+        <member name="P:Xamarin.Installer.AndroidSDK.AndroidSDKInstaller.IsOffline">
+            <summary>
+            Gets the repository state. If <c>true</c>, it is using local manifest,
+            and should be updated as soon as connection is established.
+            </summary>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.AndroidSDKInstaller.FindInstance(System.String)">
+            <summary>
+            Given a full filesystem path attempts to find and return a corresponding <see cref="T:Xamarin.Installer.AndroidSDK.AndroidSdkInstance"/> instance.
+            </summary>
+            <returns>The instance corresponding to the path.</returns>
+            <param name="forPath">Full path for which to find a corresponding SDK instance. If null, default path will be used.</param>
+        </member>
+        <!-- Badly formed XML comment ignored for member "M:Xamarin.Installer.AndroidSDK.AndroidSDKInstaller.RefreshState(Xamarin.Installer.AndroidSDK.AndroidSdkInstance,System.Boolean,System.Boolean)" -->
+        <member name="M:Xamarin.Installer.AndroidSDK.AndroidSDKInstaller.Discover(System.Collections.Generic.List{System.String},System.Boolean,System.EventHandler{Xamarin.Installer.AndroidSDK.Common.AndroidComponentStatusChangeEventArgs})">
+            <summary>
+            Downloads the current Android SDK repository manifest (<see cref="P:Xamarin.Installer.AndroidSDK.AndroidSDKInstaller.RepositoryManifestURL"/>) and uses it to disover/detect
+            all instances of Android SDK on the system. It uses the system-dependent default location as well as the locations stored
+            in <see cref="P:Xamarin.AndroidTools.AndroidSdk.AllAndroidSdkPaths"/>. Additionally, it can include extra paths passed in
+            the <paramref name="sdkLocations"/> list. If no Android SDK instance is detected on the system a default one will be created.
+            All the discovered instances are returned by the <see cref="P:Xamarin.Installer.AndroidSDK.AndroidSDKInstaller.DiscoveredSdkInstances"/> property.
+            
+            If <paramref name="fromScratch"/> is set to true (the default), the discovered instances replace the ones currently stored in
+            the list returned by the <see cref="P:Xamarin.Installer.AndroidSDK.AndroidSDKInstaller.DiscoveredSdkInstances"/> property. Otherwise the newly discovered instances are appended
+            to the list.
+            
+            The method returns <c>true</c> if detection was successful, <c>false</c> to indicate a "soft" error (one which lets the caller
+            retry the operation, most likely a networking issue) and it can throw exceptions for "hard" errors.
+            </summary>
+            <param name="sdkLocations">Custom Android SDK locations (optional).</param>
+            <param name="fromScratch">Perform detection from scratch if set to <c>true</c> (optional)</param>
+            <param name="instanceComponentStatusChangeHandler">Handler to be called whenever any component in the SDK instance changes its state</param>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.AndroidSDKInstaller.GetLicense(System.String)">
+            <summary>
+            Gets the license with the ID specified in <paramref name="licenseId"/>. The ID usually comes from
+            <see cref="F:IAndroidComponent.UsesLicense"/> 
+            </summary>
+            <returns>The license identified by <paramref name="licenseId"/> or an empty string if license with this ID is not found.</returns>
+            <param name="licenseId">License identifier. Required, must not be <c>null</c></param>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.AndroidSDKInstaller.GetLicenses(Xamarin.Installer.AndroidSDK.AndroidSdkInstance,System.Collections.Generic.IList{Xamarin.Installer.AndroidSDK.Common.IAndroidComponent})">
+            <summary>
+            Returns a list of licenses for all the components passed in the <paramref name="componentsToInstall"/>
+            parameter or, if it's <c>null</c> or empty, for all the outdated components in the specified
+            <paramref name="instance"/>.
+            </summary>
+            <returns>List of licenses or <c>null</c> if no licenses were available</returns>
+            <param name="instance">Android SDK instance.</param>
+            <param name="componentsToInstall">List of components to install (optional)</param>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.AndroidSDKInstaller.GetDownloadItems(System.Collections.Generic.IList{Xamarin.Installer.AndroidSDK.Common.IAndroidComponent})">
+            <summary>
+            Gets a list of download items for all of the components passed in the <paramref name="components"/> parameter. After a
+            successful download the calling party must set <see cref="m:Archive.DownloadedFilePath"/> to the on-disk path of the
+            downloaded file thus marking the <see cref="t:Archive"/> instance as installable.
+            </summary>
+            <returns>List of archives to download</returns>
+            <param name="components">List of components to get download items for</param>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.AndroidSDKInstaller.GetDownloadItems(Xamarin.Installer.AndroidSDK.AndroidSdkInstance,System.Boolean)">
+            <summary>
+            Gets a list of download items for all the outdated or missing components in the passed <paramref name="instance"/>. After a
+            successful download the calling party must set <see cref="m:Archive.DownloadedFilePath"/> to the on-disk path of the
+            downloaded file thus marking the <see cref="t:Archive"/> instance as installable. The method considers <see cref="P:Xamarin.Installer.AndroidSDK.AndroidSdkInstance.ComponentsForInstallation"/>
+            before <see cref="P:Xamarin.Installer.AndroidSDK.AndroidSdkInstance.Components"/>
+            </summary>
+            <returns>List of archives to download</returns>
+            <param name="instance">Android SDK instance</param>
+            <param name="includeMissing">If <c>true</c>, include missing components</param>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.AndroidSDKInstaller.GetInstallationSet(Xamarin.Installer.AndroidSDK.AndroidSdkInstance,System.Collections.Generic.IList{Xamarin.Installer.AndroidSDK.Common.IAndroidComponent},System.Collections.Generic.HashSet{Xamarin.Installer.AndroidSDK.Common.Channel})">
+            <summary>
+            <para>
+            Gets the set of components available for installation given the particular <paramref name="instance"/>.
+            If <paramref name="componentsToInstall"/> is <c>null</c> or empty, the outdated components from the
+            <paramref name="instance"/> will be considered for inclusion in the set. If the <paramref name="allowedChannels"/>
+            parameter is <c>null</c> or empty, only the default channel (stable) packages will be considered.
+            </para>
+            <para>
+            Each component's dependencies will be added to the resulting set. It is possible that certain components
+            (for instance build tools or emulators) will be found in the returned set more than once because they match
+            the criteria (e.g. all the included versions are higher than the one detected on the system) or because they
+            are dependent upon by one or more of the other components.
+            </para>
+            <para>
+            Caller must decide which packages to eventually install if there are duplicates in the returned set.
+            </para>
+            </summary>
+            <returns>List of components that are candidates for installation in the given SDK instance</returns>
+            <param name="instance">Android SDK instance</param>
+            <param name="componentsToInstall">Components to install.</param>
+            <param name="allowedChannels">Allowed channels.</param>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.AndroidSDKInstaller.Install(Xamarin.Installer.AndroidSDK.AndroidSdkInstance,System.Collections.Generic.IList{Xamarin.Installer.AndroidSDK.Common.IAndroidComponent},System.Boolean,Xamarin.Installer.AndroidSDK.Manager.IProgressMonitor)">
+            <summary>
+            Performs installation of all the components in the specified <paramref name="instance"/>. The <paramref name="componentsToInstall"/>
+            parameter must not be null or empty and it must contain all the components the hosting application needs to install - no dependency
+            checking is performed by this method. It is advised to call the <see cref="M:Xamarin.Installer.AndroidSDK.AndroidSDKInstaller.GetInstallationSet(Xamarin.Installer.AndroidSDK.AndroidSdkInstance,System.Collections.Generic.IList{Xamarin.Installer.AndroidSDK.Common.IAndroidComponent},System.Collections.Generic.HashSet{Xamarin.Installer.AndroidSDK.Common.Channel})"/> method prior to calling this one.
+            Before installing anything the method checks all the archives in all the passed components to make sure they are installable. 
+            If any invalid archive is found no installation is done. This is to prevent partially successful installations, potentially breaking the SDK
+            instance. If <paramref name="throwIfInvalidComponentsFound"/> is set to <c>true</c> and an invalid archive is found then the method
+            will throw an exception, otherwise it will silently return without performing installation. All the issues are logged.
+            </summary>
+            <param name="instance">Android SDK instance.</param>
+            <param name="componentsToInstall">Components to install</param>
+            <param name="throwIfInvalidComponentsFound">Throw an exception if any component with invalid archives is found, if set to <c>true</c></param>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.AndroidSDKInstaller.Remove(Xamarin.Installer.AndroidSDK.AndroidSdkInstance,System.Collections.Generic.IList{Xamarin.Installer.AndroidSDK.Common.IAndroidComponent})">
+            <summary>
+            Removes the components listed in <paramref name="componentsToRemove"/> from the specified <paramref name="instance"/>.
+            </summary>
+            <param name="instance">Android SDK instance.</param>
+            <param name="componentsToRemove">Components to remove</param>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.AndroidSDKInstaller.IsLicenseAccepted(Xamarin.Installer.AndroidSDK.AndroidSdkInstance,Xamarin.Installer.AndroidSDK.Common.License)">
+            <summary>
+            Returns if the license was accepted in this Android SDK
+            </summary>
+            <param name="instance">Android SDK instance.</param>
+            <param name="license">license to check</param>
+            <returns>true if the license is accepted, false otherwise</returns>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.AndroidSDKInstaller.AcceptLicensesAsync(Xamarin.Installer.AndroidSDK.AndroidSdkInstance,System.Collections.Generic.IEnumerable{Xamarin.Installer.AndroidSDK.Common.License},System.Threading.CancellationToken,System.String,System.String,System.Boolean)">
+            <summary>
+            Accept licenses
+            </summary>
+            <param name="instance">Android SDK instance.</param>
+            <param name="licenses">list of licenses to accept</param>
+            <param name="token">cancellation token</param>
+            <param name="logPath">log file path</param>
+        </member>
+        <member name="T:Xamarin.Installer.AndroidSDK.AndroidSdkInstance">
+            <summary>
+            Describes a single Android SDK instance on the user's machine
+            </summary>
+        </member>
+        <member name="E:Xamarin.Installer.AndroidSDK.AndroidSdkInstance.ComponentStatusChanged">
+            <summary>
+            Occurs when component status changes. <seealso cref="t:AndroidComponentStatus"/>
+            </summary>
+        </member>
+        <member name="P:Xamarin.Installer.AndroidSDK.AndroidSdkInstance.Components">
+            <summary>
+            List of all the components that can be or are installed in this SDK instance. 
+            The caller needs to determine whether or not they desire all of them to be actually installed.
+            </summary>
+            <value>List of all SDK components for this instance</value>
+        </member>
+        <member name="P:Xamarin.Installer.AndroidSDK.AndroidSdkInstance.ComponentsForInstallation">
+            <summary>
+            A convenience property to store only components selected for installation as opposed to
+            <see cref="P:Xamarin.Installer.AndroidSDK.AndroidSdkInstance.Components"/> which has all the components loaded from the manifest. This
+            property is used by the unified installer.
+            </summary>
+            <value>The components for installation.</value>
+        </member>
+        <member name="P:Xamarin.Installer.AndroidSDK.AndroidSdkInstance.IsDefault">
+            <summary>
+            Indicates whether this instance corresponds to the default Android SDK location
+            </summary>
+            <value><c>true</c> if this instance corresponds to the default Android SDK location; otherwise, <c>false</c>.</value>
+        </member>
+        <member name="P:Xamarin.Installer.AndroidSDK.AndroidSdkInstance.IsOfficial">
+            <summary>
+            Indicates whether this instance corresponds to the official Android SDK location. Official location is, in fact, found
+            only on Windows when the .exe Android SDK installer was used.
+            </summary>
+            <value><c>true</c> if this instance is official; otherwise, <c>false</c>.</value>
+        </member>
+        <member name="P:Xamarin.Installer.AndroidSDK.AndroidSdkInstance.IsUserLocation">
+            <summary>
+            Indicates whether this instance corresponds to a location specified by the user in the Unified Installer.
+            </summary>
+            <value><c>true</c> if this instance is user location; otherwise, <c>false</c>.</value>
+        </member>
+        <member name="P:Xamarin.Installer.AndroidSDK.AndroidSdkInstance.Path">
+            <summary>
+            Path to this instance's directory on disk. Note that the directory might not exist yet.
+            </summary>
+            <value>Instance directory path.</value>
+        </member>
+        <member name="P:Xamarin.Installer.AndroidSDK.AndroidSdkInstance.Selected">
+            <summary>
+            Indicates whether this instance has been selected as the one to install to. Used by the unified installer.
+            </summary>
+            <value><c>true</c> if selected; otherwise, <c>false</c>.</value>
+        </member>
+        <member name="P:Xamarin.Installer.AndroidSDK.AndroidSdkInstance.VersionString">
+            <summary>
+            Android SDK version in string (unparsed) form. It may include additional information in additon to the actual
+            revision/version number.
+            </summary>
+            <value>The version string.</value>
+        </member>
+        <member name="P:Xamarin.Installer.AndroidSDK.AndroidSdkInstance.Version">
+            <summary>
+            Parsed Android SDK version. This is parsed from <see cref="P:Xamarin.Installer.AndroidSDK.AndroidSdkInstance.VersionString"/> and includes only the numeric part.
+            </summary>
+            <value>The version.</value>
+        </member>
+        <member name="P:Xamarin.Installer.AndroidSDK.AndroidSdkInstance.NeedsUpdate">
+            <summary>
+            Gets a value indicating whether this <see cref="T:Xamarin.Installer.AndroidSDK.AndroidSdkInstance"/> needs any updates.
+            </summary>
+            <value><c>true</c> if needs update; otherwise, <c>false</c>.</value>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.AndroidSdkInstance.GetDownloadSize(System.Collections.Generic.IList{Xamarin.Installer.AndroidSDK.Common.IAndroidComponent},System.Boolean)">
+            <summary>
+            Computes the total download size of all components
+            passed in the <paramref name="componentsToInstall"/> parameter. If <paramref name="refresh"/> is <c>false</c>
+            (the default) a cached value will be returned for all calls following the first one. If <paramref name="componentsToInstall"/>
+            is null or empty, all the outdated components in this instance will be included in calculation.
+            </summary>
+            <returns>The total download size.</returns>
+            <param name="componentsToInstall">Components to install (optional)</param>
+            <param name="refresh">Use cached value of the download size if <c>true</c>.</param>
+        </member>
+        <member name="T:Xamarin.Installer.AndroidSDK.AndroidSystemImageAbi">
+            <summary>
+            Android SDK System Image ABI
+            </summary>
+        </member>
+        <member name="F:Xamarin.Installer.AndroidSDK.AndroidSystemImageAbi.X86">
+            <summary>
+            System Image for the x86 architecture
+            </summary>
+        </member>
+        <member name="F:Xamarin.Installer.AndroidSDK.AndroidSystemImageAbi.X86_64">
+            <summary>
+            System Image for the x86_64 architecture
+            </summary>
+        </member>
+        <member name="F:Xamarin.Installer.AndroidSDK.AndroidSystemImageAbi.Mips">
+            <summary>
+            System Image for the MIPS architecture
+            </summary>
+        </member>
+        <member name="F:Xamarin.Installer.AndroidSDK.AndroidSystemImageAbi.ARMV7a">
+            <summary>
+            System Image for the arm-v7a architecture
+            </summary>
+        </member>
+        <member name="F:Xamarin.Installer.AndroidSDK.AndroidSystemImageAbi.ARM64V8a">
+            <summary>
+            System Image for the arm64-v8a architecture
+            </summary>
+        </member>
+        <member name="F:Xamarin.Installer.AndroidSDK.AndroidSystemImageAbi.Any">
+            <summary>
+            Represents any ABI
+            </summary>
+        </member>
+        <member name="T:Xamarin.Installer.AndroidSDK.AndroidUtilities">
+            <summary>
+            A collection of Android SDK utilities
+            </summary>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.AndroidUtilities.ParseDirectoryWithSpecialFolderPlaceholders(System.String)">
+            <summary>
+            Parses a string with embedded placeholders to render a full directory path. Placeholders are
+            placed between pipe characters and their names come from members of the <see cref="T:System.Environment.SpecialFolder"/>
+            enumeration.
+            </summary>
+            <param name="dirPattern">pattern to parse</param>
+            <returns></returns>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.AndroidUtilities.ReadAndroidProperties(System.String)">
+            <summary>
+            Reads Java properties from the sepcified file
+            </summary>
+            <param name="sourcePropertiesPath">path to the properties file</param>
+            <returns>collection of properties, an instance of the <see cref="T:Kajabity.Tools.Java.JavaProperties"/> class.</returns>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.AndroidUtilities.InstallArchive(System.String,System.String,System.String,System.String[])">
+            <summary>
+            Installs (unpacks) the specified Android SDK ZIP archive (<paramref name="archivePath"/>) in the directory
+            specified in the <paramref name="targetBasePath"/> parameter. You can pass more path segments following the
+            <paramref name="targetBasePath"/> parameter, they will be used to construct the final path rooted at <paramref name="targetBasePath"/>
+            </summary>
+            <param name="name">name of the archive/component, for informational purposes</param>
+            <param name="archivePath">path to the ZIP archive</param>
+            <param name="targetBasePath">top directory in which to install the archive</param>
+            <param name="targetPaths">optional path segments to append to <paramref name="targetBasePath"/> to form the archive installation path</param>
+            <returns></returns>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.AndroidUtilities.InstallArchive(System.String,System.String,System.Boolean,System.String,System.String[])">
+            <summary>
+            Installs (unpacks) the specified Android SDK ZIP archive (<paramref name="archivePath"/>) in the directory
+            specified in the <paramref name="targetBasePath"/> parameter. You can pass more path segments following the
+            <paramref name="targetBasePath"/> parameter, they will be used to construct the final path rooted at <paramref name="targetBasePath"/> 
+            If <paramref name="mainArchive"/> is set to true, the archive is unzipped without first creating a backup of the possibly existing 
+            target directory. This is used to install the main (distribution) archive of the Android SDK.
+            </summary>
+            <param name="name">name of the archive/component, for informational purposes</param>
+            <param name="archivePath">path to the ZIP archive</param>
+            <param name="mainArchive">archive is the main/root archive of the Android SDK</param>
+            <param name="targetBasePath">top directory in which to install the archive</param>
+            <param name="targetPaths">optional path segments to append to <paramref name="targetBasePath"/> to form the archive installation path</param>
+            <returns></returns>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.AndroidUtilities.InstallArchive(System.String@,System.String,System.String,System.Boolean,System.Boolean,System.String,System.String[])">
+            <summary>
+            Installs (unpacks) the specified Android SDK ZIP archive (<paramref name="archivePath"/>) in the directory
+            specified in the <paramref name="targetBasePath"/> parameter. You can pass more path segments following the
+            <paramref name="targetBasePath"/> parameter, they will be used to construct the final path rooted at <paramref name="targetBasePath"/> 
+            If <paramref name="mainArchive"/> is set to true, the archive is unzipped without first creating a backup of the possibly existing 
+            target directory. This is used to install the main (distribution) archive of the Android SDK.
+            If <paramref name="includeZipRootInCopy"/> is <c>false</c> then the method copies only the contents of the toplevel directory of the archive, instead of the
+            entire contents of the archive. This is used with Android SDK archives who contain a single root directory and their target directory on disk is named differently.
+            </summary>
+            <param name="destinationDirectory">set to the destination directory on exit</param>
+            <param name="name">name of the archive/component, for informational purposes</param>
+            <param name="archivePath">path to the ZIP archive</param>
+            <param name="mainArchive">archive is the main/root archive of the Android SDK</param>
+            <param name="includeZipRootInCopy">include the archive's top-level directory in the copy if <c>true</c>, copy just its contents otherwise</param>
+            <param name="targetBasePath">top directory in which to install the archive</param>
+            <param name="targetPaths">optional path segments to append to <paramref name="targetBasePath"/> to form the archive installation path</param>
+            <returns><c>true</c> if copy was successful, <c>false</c> otherwise</returns>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.AndroidUtilities.ParseNDKVersionFromGoogleManifest(System.Xml.XmlElement,System.Xml.XmlNamespaceManager,System.Uri,System.String@,System.String@)">
+            <summary>
+            Utility method to work around Google's decision not to include NDK version in the Android SDK repository manifest v11. Parsing is
+            performed with the assumption that the NDK archive name follows a certain convention that matches the 
+            <code>android-ndk-r(?&lt;ver&gt;\d+)(?&lt;tag&gt;\w*)-\w*</code> regex.
+            </summary>
+            <param name="element">manifest XML element for the NDK node</param>
+            <param name="nsmgr">namespace manager initialized for the repository manifest</param>
+            <param name="baseURL">Base URL to use when the NDK element has only relative URLs</param>
+            <param name="release">receives the NDK release, if parse is successful (just the number)</param>
+            <param name="releaseTag">receives the NDK release tag, if parse is successful (just the trailing non-digit characters)</param>
+        </member>
+        <member name="T:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfo">
+            <summary>
+            Base class for all the types containing detailed information about specific component groups/kinds.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfo.Type">
+            <summary>
+            Gets the component type name. The name corresponds to the Google SDK remote package type, not the .NET one.
+            </summary>
+            <value>Type name</value>
+        </member>
+        <member name="P:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfo.DetailedDescription">
+            <summary>
+            Gets the printable detailed description of the package type.
+            </summary>
+            <value>Detailed type description</value>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfo.#ctor(System.String)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfo"/> class.
+            </summary>
+            <param name="type">Type name (required to be not null and not empty).</param>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfo.GetDetailedDescription">
+            <summary>
+            Builds and returns the detailed description of the component type. <seealso cref="P:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfo.DetailedDescription"/>
+            </summary>
+            <returns>Detailed type description</returns>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfo.WritePackageXmlVendor(System.Xml.XmlWriter,Xamarin.Installer.AndroidSDK.Common.PackageVendor)">
+            <summary>
+            Writes XML representation of the package vendor data.
+            </summary>
+            <param name="writer">XML writer</param>
+            <param name="vendor">Vendor data</param>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfo.WritePackageXmlTag(System.Xml.XmlWriter,Xamarin.Installer.AndroidSDK.Common.PackageTag)">
+            <summary>
+            Writes XML representation of the package tag data.
+            </summary>
+            <param name="writer">XML Writer</param>
+            <param name="tag">Tag data</param>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfo.Equals(Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfo)">
+            <summary>
+            Determines whether the specified <see cref="T:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfo"/> is equal
+            to the current <see cref="T:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfo"/>.
+            </summary>
+            <param name="other">The <see cref="T:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfo"/> to compare with the current <see cref="T:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfo"/>.</param>
+            <returns><c>true</c> if the specified <see cref="T:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfo"/> is equal to
+            the current <see cref="T:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfo"/>; otherwise, <c>false</c>.</returns>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfo.Equals(System.Object)">
+            <summary>
+            Determines whether the specified <see cref="T:System.Object"/> is equal to the current <see cref="T:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfo"/>.
+            </summary>
+            <param name="obj">The <see cref="T:System.Object"/> to compare with the current <see cref="T:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfo"/>.</param>
+            <returns><c>true</c> if the specified <see cref="T:System.Object"/> is equal to the current
+            <see cref="T:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfo"/>; otherwise, <c>false</c>.</returns>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfo.GetHashCode">
+            <summary>
+            Serves as a hash function for a <see cref="T:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfo"/> object.
+            </summary>
+            <returns>A hash code for this instance that is suitable for use in hashing algorithms and data structures such as a hash table.</returns>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfo.AreEqual(System.String,System.String)">
+            <summary>
+            A helper to compare two strings.
+            </summary>
+            <returns><c>true</c>, if strings are equal, <c>false</c> otherwise.</returns>
+            <param name="one">first string</param>
+            <param name="two">second string</param>
+        </member>
+        <member name="T:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfoAddon">
+            <summary>
+            Information about the addon Android component
+            </summary>
+        </member>
+        <member name="P:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfoAddon.ApiLevel">
+            <summary>
+            Gets the API level.
+            </summary>
+            <value>The API level.</value>
+        </member>
+        <member name="P:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfoAddon.CodeName">
+            <summary>
+            Gets the platform source code name.
+            </summary>
+            <value>Platfor code name</value>
+        </member>
+        <member name="P:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfoAddon.Tag">
+            <summary>
+            Gets the tag associated with the system image
+            </summary>
+            <value>Package tag</value>
+        </member>
+        <member name="P:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfoAddon.Vendor">
+            <summary>
+            Gets system image vendor information
+            </summary>
+            <value>System image vendor</value>
+        </member>
+        <member name="P:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfoAddon.Libraries">
+            <summary>
+            List of libraries shipped with this addon
+            </summary>
+            <value>Libraries shipped with this addon</value>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfoAddon.GetDetailedDescription">
+            <summary>
+            Gets the detailed description of the component
+            </summary>
+            <returns>Description</returns>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfoAddon.Equals(Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfoAddon)">
+            <summary>
+            Determines whether the specified <see cref="T:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfoAddon"/> is
+            equal to the current <see cref="T:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfoAddon"/>.
+            </summary>
+            <param name="other">The <see cref="T:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfoAddon"/> to compare with the current <see cref="T:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfoAddon"/>.</param>
+            <returns><c>true</c> if the specified <see cref="T:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfoAddon"/> is equal
+            to the current <see cref="T:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfoAddon"/>; otherwise, <c>false</c>.</returns>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfoAddon.Equals(System.Object)">
+            <summary>
+            Determines whether the specified <see cref="T:System.Object"/> is equal to the current <see cref="T:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfoAddon"/>.
+            </summary>
+            <param name="obj">The <see cref="T:System.Object"/> to compare with the current <see cref="T:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfoAddon"/>.</param>
+            <returns><c>true</c> if the specified <see cref="T:System.Object"/> is equal to the current
+            <see cref="T:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfoAddon"/>; otherwise, <c>false</c>.</returns>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfoAddon.GetHashCode">
+            <summary>
+            Serves as a hash function for a <see cref="T:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfoAddon"/> object.
+            </summary>
+            <returns>A hash code for this instance that is suitable for use in hashing algorithms and data structures such as a hash table.</returns>
+        </member>
+        <member name="T:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfoExtra">
+            <summary>
+            Information about the extra Android component
+            </summary>
+        </member>
+        <member name="P:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfoExtra.Vendor">
+            <summary>
+            Gets system image vendor information
+            </summary>
+            <value>System image vendor</value>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfoExtra.GetDetailedDescription">
+            <summary>
+            Gets the detailed description of the component
+            </summary>
+            <returns>Description</returns>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfoExtra.Equals(Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfoExtra)">
+            <summary>
+            Determines whether the specified <see cref="T:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfoExtra"/> is
+            equal to the current <see cref="T:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfoExtra"/>.
+            </summary>
+            <param name="other">The <see cref="T:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfoExtra"/> to compare with the current <see cref="T:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfoExtra"/>.</param>
+            <returns><c>true</c> if the specified <see cref="T:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfoExtra"/> is equal
+            to the current <see cref="T:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfoExtra"/>; otherwise, <c>false</c>.</returns>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfoExtra.Equals(System.Object)">
+            <summary>
+            Determines whether the specified <see cref="T:System.Object"/> is equal to the current <see cref="T:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfoExtra"/>.
+            </summary>
+            <param name="obj">The <see cref="T:System.Object"/> to compare with the current <see cref="T:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfoExtra"/>.</param>
+            <returns><c>true</c> if the specified <see cref="T:System.Object"/> is equal to the current
+            <see cref="T:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfoExtra"/>; otherwise, <c>false</c>.</returns>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfoExtra.GetHashCode">
+            <summary>
+            Serves as a hash function for a <see cref="T:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfoExtra"/> object.
+            </summary>
+            <returns>A hash code for this instance that is suitable for use in hashing algorithms and data structures such as a hash table.</returns>
+        </member>
+        <member name="T:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfoGeneric">
+            <summary>
+            Information about a generic component. <seealso cref="T:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfo"/>
+            </summary>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfoGeneric.GetDetailedDescription">
+            <summary>
+            Builds and returns the detailed description of the component type. <seealso cref="P:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfo.DetailedDescription"/>.
+            This override returns an empty string.
+            </summary>
+            <returns>Detailed type description</returns>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfoGeneric.Equals(Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfoGeneric)">
+            <summary>
+            Determines whether the specified <see cref="T:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfoGeneric"/> is
+            equal to the current <see cref="T:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfoGeneric"/>.
+            </summary>
+            <param name="other">The <see cref="T:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfoGeneric"/> to compare with the current <see cref="T:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfoGeneric"/>.</param>
+            <returns><c>true</c> if the specified <see cref="T:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfoGeneric"/> is
+            equal to the current <see cref="T:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfoGeneric"/>; otherwise, <c>false</c>.</returns>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfoGeneric.Equals(System.Object)">
+            <summary>
+            Determines whether the specified <see cref="T:System.Object"/> is equal to the current <see cref="T:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfoGeneric"/>.
+            </summary>
+            <param name="obj">The <see cref="T:System.Object"/> to compare with the current <see cref="T:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfoGeneric"/>.</param>
+            <returns><c>true</c> if the specified <see cref="T:System.Object"/> is equal to the current
+            <see cref="T:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfoGeneric"/>; otherwise, <c>false</c>.</returns>
+        </member>
+        <member name="T:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfoMaven">
+            <summary>
+            Information about the Maven Android component
+            </summary>
+        </member>
+        <member name="P:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfoMaven.Vendor">
+            <summary>
+            Gets system image vendor information
+            </summary>
+            <value>System image vendor</value>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfoMaven.GetDetailedDescription">
+            <summary>
+            Gets the detailed description of the component
+            </summary>
+            <returns>Description</returns>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfoMaven.Equals(Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfoMaven)">
+            <summary>
+            Determines whether the specified <see cref="T:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfoMaven"/> is
+            equal to the current <see cref="T:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfoMaven"/>.
+            </summary>
+            <param name="other">The <see cref="T:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfoMaven"/> to compare with the current <see cref="T:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfoMaven"/>.</param>
+            <returns><c>true</c> if the specified <see cref="T:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfoMaven"/> is equal
+            to the current <see cref="T:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfoMaven"/>; otherwise, <c>false</c>.</returns>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfoMaven.Equals(System.Object)">
+            <summary>
+            Determines whether the specified <see cref="T:System.Object"/> is equal to the current <see cref="T:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfoMaven"/>.
+            </summary>
+            <param name="obj">The <see cref="T:System.Object"/> to compare with the current <see cref="T:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfoMaven"/>.</param>
+            <returns><c>true</c> if the specified <see cref="T:System.Object"/> is equal to the current
+            <see cref="T:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfoMaven"/>; otherwise, <c>false</c>.</returns>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfoMaven.GetHashCode">
+            <summary>
+            Serves as a hash function for a <see cref="T:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfoMaven"/> object.
+            </summary>
+            <returns>A hash code for this instance that is suitable for use in hashing algorithms and data structures such as a hash table.</returns>
+        </member>
+        <member name="T:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfoPlatform">
+            <summary>
+            Information about the API level (platform) component
+            </summary>
+        </member>
+        <member name="P:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfoPlatform.ApiLevel">
+            <summary>
+            Gets the API level
+            </summary>
+            <value>The API level.</value>
+        </member>
+        <member name="P:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfoPlatform.CodeName">
+            <summary>
+            Gets the platform code name.
+            </summary>
+            <value>Platfor code name</value>
+        </member>
+        <member name="P:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfoPlatform.LayoutLibApi">
+            <summary>
+            Gets the layout library API version
+            </summary>
+            <value>Layout library API version</value>
+        </member>
+        <member name="P:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfoPlatform.Description">
+            <summary>
+            Description of the API level.
+            </summary>
+            <value>Platform description.</value>
+        </member>
+        <member name="P:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfoPlatform.Preview">
+            <summary>
+            Is the Platform API level a preview?
+            </summary>
+            <value><see langword="true"/> if the Platform is not API stable.</value>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfoPlatform.GetDetailedDescription">
+            <summary>
+            Gets the detailed description of the component
+            </summary>
+            <returns>Description</returns>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfoPlatform.Equals(Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfoPlatform)">
+            <summary>
+            Determines whether the specified <see cref="T:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfoPlatform"/> is
+            equal to the current <see cref="T:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfoPlatform"/>.
+            </summary>
+            <param name="other">The <see cref="T:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfoPlatform"/> to compare with the current <see cref="T:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfoPlatform"/>.</param>
+            <returns><c>true</c> if the specified <see cref="T:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfoPlatform"/> is
+            equal to the current <see cref="T:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfoPlatform"/>; otherwise, <c>false</c>.</returns>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfoPlatform.Equals(System.Object)">
+            <summary>
+            Determines whether the specified <see cref="T:System.Object"/> is equal to the current <see cref="T:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfoPlatform"/>.
+            </summary>
+            <param name="obj">The <see cref="T:System.Object"/> to compare with the current <see cref="T:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfoPlatform"/>.</param>
+            <returns><c>true</c> if the specified <see cref="T:System.Object"/> is equal to the current
+            <see cref="T:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfoPlatform"/>; otherwise, <c>false</c>.</returns>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfoPlatform.GetHashCode">
+            <summary>
+            Serves as a hash function for a <see cref="T:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfoPlatform"/> object.
+            </summary>
+            <returns>A hash code for this instance that is suitable for use in hashing algorithms and data structures such as a hash table.</returns>
+        </member>
+        <member name="T:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfoSource">
+            <summary>
+            Information about the platform source code Android component
+            </summary>
+        </member>
+        <member name="P:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfoSource.ApiLevel">
+            <summary>
+            Gets the API level
+            </summary>
+            <value>The API level.</value>
+        </member>
+        <member name="P:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfoSource.CodeName">
+            <summary>
+            Gets the platform source code name.
+            </summary>
+            <value>Platfor code name</value>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfoSource.GetDetailedDescription">
+            <summary>
+            Gets the detailed description of the component
+            </summary>
+            <returns>Description</returns>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfoSource.Equals(Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfoSource)">
+            <summary>
+            Determines whether the specified <see cref="T:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfoSource"/> is
+            equal to the current <see cref="T:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfoSource"/>.
+            </summary>
+            <param name="other">The <see cref="T:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfoSource"/> to compare with the current <see cref="T:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfoSource"/>.</param>
+            <returns><c>true</c> if the specified <see cref="T:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfoSource"/> is equal
+            to the current <see cref="T:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfoSource"/>; otherwise, <c>false</c>.</returns>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfoSource.Equals(System.Object)">
+            <summary>
+            Determines whether the specified <see cref="T:System.Object"/> is equal to the current <see cref="T:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfoSource"/>.
+            </summary>
+            <param name="obj">The <see cref="T:System.Object"/> to compare with the current <see cref="T:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfoSource"/>.</param>
+            <returns><c>true</c> if the specified <see cref="T:System.Object"/> is equal to the current
+            <see cref="T:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfoSource"/>; otherwise, <c>false</c>.</returns>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfoSource.GetHashCode">
+            <summary>
+            Serves as a hash function for a <see cref="T:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfoSource"/> object.
+            </summary>
+            <returns>A hash code for this instance that is suitable for use in hashing algorithms and data structures such as a hash table.</returns>
+        </member>
+        <member name="T:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfoSystemImage">
+            <summary>
+            Information about the system image Android component
+            </summary>
+        </member>
+        <member name="F:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfoSystemImage.DefaultAbi">
+            <summary>
+            The default architecture
+            </summary>
+        </member>
+        <member name="P:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfoSystemImage.Abi">
+            <summary>
+            System image ABI
+            </summary>
+            <value>System image ABI</value>
+        </member>
+        <member name="P:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfoSystemImage.AbiName">
+            <summary>
+            Gets the textual version of the system image ABI
+            </summary>
+            <value>Name of the ABI</value>
+        </member>
+        <member name="P:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfoSystemImage.ApiLevel">
+            <summary>
+            Gets the API level.
+            </summary>
+            <value>The API level.</value>
+        </member>
+        <member name="P:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfoSystemImage.CodeName">
+            <summary>
+            Gets the platform source code name.
+            </summary>
+            <value>Platfor code name</value>
+        </member>
+        <member name="P:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfoSystemImage.Tag">
+            <summary>
+            Gets the tag associated with the system image
+            </summary>
+            <value>Package tag</value>
+        </member>
+        <member name="P:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfoSystemImage.Vendor">
+            <summary>
+            Gets system image vendor information
+            </summary>
+            <value>System image vendor</value>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfoSystemImage.GetDetailedDescription">
+            <summary>
+            Gets the detailed description of the component
+            </summary>
+            <returns>Description</returns>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfoSystemImage.Equals(Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfoSystemImage)">
+            <summary>
+            Determines whether the specified <see cref="T:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfoSystemImage"/>
+            is equal to the current <see cref="T:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfoSystemImage"/>.
+            </summary>
+            <param name="other">The <see cref="T:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfoSystemImage"/> to compare with the current <see cref="T:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfoSystemImage"/>.</param>
+            <returns><c>true</c> if the specified <see cref="T:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfoSystemImage"/> is
+            equal to the current <see cref="T:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfoSystemImage"/>;
+            otherwise, <c>false</c>.</returns>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfoSystemImage.Equals(System.Object)">
+            <summary>
+            Determines whether the specified <see cref="T:System.Object"/> is equal to the current <see cref="T:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfoSystemImage"/>.
+            </summary>
+            <param name="obj">The <see cref="T:System.Object"/> to compare with the current <see cref="T:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfoSystemImage"/>.</param>
+            <returns><c>true</c> if the specified <see cref="T:System.Object"/> is equal to the current
+            <see cref="T:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfoSystemImage"/>; otherwise, <c>false</c>.</returns>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfoSystemImage.GetHashCode">
+            <summary>
+            Serves as a hash function for a
+            <see cref="T:Xamarin.Installer.AndroidSDK.Common.AndroidComponentInfoSystemImage"/> object.
+            </summary>
+            <returns>A hash code for this instance that is suitable for use in hashing algorithms and data structures such as a hash table.</returns>
+        </member>
+        <member name="T:Xamarin.Installer.AndroidSDK.Common.AndroidComponentStatus">
+            <summary>
+            Android component status. <seealso cref="E:Xamarin.Installer.AndroidSDK.AndroidSdkInstance.ComponentStatusChanged"/>,
+            <seealso cref="E:Xamarin.Installer.AndroidSDK.Common.IAndroidComponent.StatusChanged"/>
+            </summary>
+        </member>
+        <member name="F:Xamarin.Installer.AndroidSDK.Common.AndroidComponentStatus.DetectionStarted">
+            <summary>
+            Component detection started
+            </summary>
+        </member>
+        <member name="F:Xamarin.Installer.AndroidSDK.Common.AndroidComponentStatus.DetectionEnded">
+            <summary>
+            Component detection completed
+            </summary>
+        </member>
+        <member name="F:Xamarin.Installer.AndroidSDK.Common.AndroidComponentStatus.InstallationStarted">
+            <summary>
+            Component installation started
+            </summary>
+        </member>
+        <member name="F:Xamarin.Installer.AndroidSDK.Common.AndroidComponentStatus.InstallationEnded">
+            <summary>
+            Component installation ended
+            </summary>
+        </member>
+        <member name="F:Xamarin.Installer.AndroidSDK.Common.AndroidComponentStatus.UnpackingStarted">
+            <summary>
+            Component archive unpacking started
+            </summary>
+        </member>
+        <member name="F:Xamarin.Installer.AndroidSDK.Common.AndroidComponentStatus.UnpackingEnded">
+            <summary>
+            Component archive unpacking ended
+            </summary>
+        </member>
+        <member name="F:Xamarin.Installer.AndroidSDK.Common.AndroidComponentStatus.RemovalStarted">
+            <summary>
+            Component removal started
+            </summary>
+        </member>
+        <member name="F:Xamarin.Installer.AndroidSDK.Common.AndroidComponentStatus.RemovalEnded">
+            <summary>
+            Component removal ended
+            </summary>
+        </member>
+        <member name="F:Xamarin.Installer.AndroidSDK.Common.AndroidComponentStatus.VerificationStarted">
+            <summary>
+            Component verification started
+            </summary>
+        </member>
+        <member name="F:Xamarin.Installer.AndroidSDK.Common.AndroidComponentStatus.VerificationEnded">
+            <summary>
+            Component verification started
+            </summary>
+        </member>
+        <member name="F:Xamarin.Installer.AndroidSDK.Common.AndroidComponentStatus.MetadataUpdated">
+            <summary>
+            Component metadata (presence, version etc) changed
+            </summary>
+        </member>
+        <member name="T:Xamarin.Installer.AndroidSDK.Common.AndroidComponentStatusChangeEventArgs">
+            <summary>
+            Android component status change event arguments.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Installer.AndroidSDK.Common.AndroidComponentStatusChangeEventArgs.Status">
+            <summary>
+            Gets the new component status.
+            </summary>
+            <value>The status.</value>
+        </member>
+        <member name="P:Xamarin.Installer.AndroidSDK.Common.AndroidComponentStatusChangeEventArgs.Component">
+            <summary>
+            Gets the component whose status changed
+            </summary>
+            <value>The component.</value>
+        </member>
+        <member name="T:Xamarin.Installer.AndroidSDK.Common.AndroidLicensesStorage">
+            <summary>
+            AndroidLicensesStorage class has all the protocol to check if a License was accepted
+            </summary>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.Common.AndroidLicensesStorage.GetLicensesPath(System.String)">
+            <summary>
+            Returns the path where licenses acceptance are stored
+            </summary>
+            <param name="androidSdkPath">Android Sdk path</param>
+            <returns>Directory path where the licenses acceptance are stored</returns>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.Common.AndroidLicensesStorage.IsLicenseAccepted(System.String,Xamarin.Installer.AndroidSDK.Common.License)">
+            <summary>
+            Returns if the license was accepted in this Android SDK
+            </summary>
+            <param name="androidSdkPath">Android Sdk path</param>
+            <param name="license">license to check</param>
+            <returns>true if the license is accepted, false otherwise</returns>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.Common.AndroidLicensesStorage.AcceptLicensesAsync(System.String,System.String,System.String,System.Collections.Generic.IEnumerable{Xamarin.Installer.AndroidSDK.Common.License},System.Threading.CancellationToken,System.String,System.Boolean)">
+            <summary>
+            Accept licenses using local storage
+            </summary>
+            <param name="androidSdkPath">Android Sdk path</param>
+            <param name="javaSdkPath">Java Sdk path</param>
+            <param name="cmdLineToolsPath">specific cmdLine-tools path to use</param>
+            <param name="licenses">list of licenses to accept</param>
+            <param name="token">cancellation token</param>
+            <param name="logPath">log file path</param>
+        </member>
+        <member name="T:Xamarin.Installer.AndroidSDK.Common.Archive">
+            <summary>
+            Describes a single package archive
+            </summary>
+        </member>
+        <member name="P:Xamarin.Installer.AndroidSDK.Common.Archive.Patches">
+            <summary>
+            Gets the collection of patches for this archive. This library currently does not support applying these
+            patches, instead it always downloads the full archive from the specified <see cref="!:Url"/>
+            </summary>
+            <value>The list of patches (if any)</value>
+        </member>
+        <member name="P:Xamarin.Installer.AndroidSDK.Common.Archive.WasDownloaded">
+            <summary>
+            Gets a value indicating whether this <see cref="T:Xamarin.Installer.AndroidSDK.Common.Archive"/> was downloaded.
+            <c>true</c> will be returned only if <see cref="P:Xamarin.Installer.AndroidSDK.Common.Archive.DownloadedFilePath"/> is set and refers to an existing file.
+            Checksum is not verified when reading this property.
+            </summary>
+            <value><c>true</c> if archive was downloaded; otherwise, <c>false</c>.</value>
+        </member>
+        <member name="P:Xamarin.Installer.AndroidSDK.Common.Archive.DownloadedFilePath">
+            <summary>
+            Gets or sets the downloaded file path. The installer assembly resets this property to <c>null</c> when returning archive
+            instance from <see cref="m:AndroidSDKInstaller.GetDownloadItems"/> but otherwise it is responsibilty of the client code
+            to set the property to a valid path of a downloaded archive. <see cref="P:Xamarin.Installer.AndroidSDK.Common.Archive.WasDownloaded"/>
+            </summary>
+            <value>The downloaded file path.</value>
+        </member>
+        <member name="P:Xamarin.Installer.AndroidSDK.Common.Archive.Owner">
+            <summary>
+            Gets the Android component that owns this Archive, if any
+            </summary>
+            <value>The owner component.</value>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.Common.Archive.IsDownloadValid(System.Boolean)">
+            <summary>
+            Verifies whether the downloaded archive is indeed found on disk and whether it passes checksum verification
+            (if <paramref name="verifyChecksum"/> is <c>true</c>).
+            </summary>
+            <returns><c>true</c>, if downloaded archive is valid, <c>false</c> otherwise.</returns>
+            <param name="verifyChecksum">If set to <c>true</c> verify the archive checksum.</param>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.Common.Archive.IsInstallable(System.Boolean,System.Boolean)">
+            <summary>
+            Checks whether the downloaded archive is valid (verifying the checksum if <paramref name="verifyChecksum"/> is <c>true</c>) and
+            whether it can be installed on the current system. <seealso cref="M:Xamarin.Installer.AndroidSDK.Common.Archive.IsDownloadValid(System.Boolean)"/>
+            </summary>
+            <returns><c>true</c>, if the archive is installable on the current system, <c>false</c> otherwise.</returns>
+            <param name="verifyChecksum">If set to <c>true</c> verify checksum.</param>
+            <param name="checkPlatform">If set to <c>true</c> verify archive host os.</param>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.Common.Archive.IsValidForSystem">
+            <summary>
+            Checks whether archive's platform and host-arch are matching the current system.
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.Common.Archive.Equals(Xamarin.Installer.AndroidSDK.Common.Archive)">
+            <summary>
+            Determines whether the specified <see cref="t:Xamarin.Installer.AndroidSDK.Common.Archive"/> is equal to the current <see cref="T:Xamarin.Installer.AndroidSDK.Common.Archive"/>.
+            </summary>
+            <param name="other">The <see cref="t:Xamarin.Installer.AndroidSDK.Common.Archive"/> to compare with the current <see cref="T:Xamarin.Installer.AndroidSDK.Common.Archive"/>.</param>
+            <returns><c>true</c> if the specified <see cref="t:Xamarin.Installer.AndroidSDK.Common.Archive"/> is equal to the current
+            <see cref="T:Xamarin.Installer.AndroidSDK.Common.Archive"/>; otherwise, <c>false</c>.</returns>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.Common.Archive.Equals(System.Object)">
+            <summary>
+            Determines whether the specified <see cref="T:System.Object"/> is equal to the current <see cref="T:Xamarin.Installer.AndroidSDK.Common.Archive"/>.
+            </summary>
+            <param name="obj">The <see cref="T:System.Object"/> to compare with the current <see cref="T:Xamarin.Installer.AndroidSDK.Common.Archive"/>.</param>
+            <returns><c>true</c> if the specified <see cref="T:System.Object"/> is equal to the current
+            <see cref="T:Xamarin.Installer.AndroidSDK.Common.Archive"/>; otherwise, <c>false</c>.</returns>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.Common.Archive.GetHashCode">
+            <summary>
+            Serves as a hash function for a <see cref="T:Xamarin.Installer.AndroidSDK.Common.Archive"/> object.
+            </summary>
+            <returns>A hash code for this instance that is suitable for use in hashing algorithms and data structures such as a hash table.</returns>
+        </member>
+        <member name="T:Xamarin.Installer.AndroidSDK.Common.ArchiveBase">
+            <summary>
+            Describes a single package archive
+            </summary>
+        </member>
+        <member name="P:Xamarin.Installer.AndroidSDK.Common.ArchiveBase.Size">
+            <summary>
+            Gets the archive size
+            </summary>
+            <value>Archive size</value>
+        </member>
+        <member name="P:Xamarin.Installer.AndroidSDK.Common.ArchiveBase.Checksum">
+            <summary>
+            Gets the SHA1 checksum of the archive
+            </summary>
+            <value>SHA1 checksum</value>
+        </member>
+        <member name="P:Xamarin.Installer.AndroidSDK.Common.ArchiveBase.Url">
+            <summary>
+            Gets the archive URL
+            </summary>
+            <value>Archive URL</value>
+        </member>
+        <member name="P:Xamarin.Installer.AndroidSDK.Common.ArchiveBase.HostOS">
+            <summary>
+            Gets the target (host) operating system of the archive (if any)
+            </summary>
+            <value>Host operating system</value>
+        </member>
+        <member name="P:Xamarin.Installer.AndroidSDK.Common.ArchiveBase.Platform">
+            <summary>
+            Mapping of <see cref="P:Xamarin.Installer.AndroidSDK.Common.ArchiveBase.HostOS"/> into one of the <see cref="T:Xamarin.Installer.AndroidSDK.AndroidSDKPlatform"/> enumeration members
+            </summary>
+            <value>Archive platform.</value>
+        </member>
+        <member name="P:Xamarin.Installer.AndroidSDK.Common.ArchiveBase.HostBits">
+            <summary>
+            Native word size of the host operating system.
+            </summary>
+            <value>Host operating system word size</value>
+        </member>
+        <member name="P:Xamarin.Installer.AndroidSDK.Common.ArchiveBase.HostArch">
+            <summary>
+            CPU Architecture of the host operating system.
+            </summary>
+            <value>Host operating CPU architecture</value>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.Common.ArchiveBase.IsValidForSystem">
+            <summary>
+            Checks whether archive's platform and host-arch are matching the current system.
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.Common.ArchiveBase.IsPlatformValid">
+            <summary>
+            Checks whether archive's platform is matching the current system.
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.Common.ArchiveBase.IsHostArchValid">
+            <summary>
+            Checks whether archive's host-arch is matching the current system.
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.Common.ArchiveBase.Equals(Xamarin.Installer.AndroidSDK.Common.IArchive)">
+            <summary>
+            Determines whether the specified <see cref="t:Xamarin.Installer.AndroidSDK.Common.Archive"/> is equal to the current <see cref="T:Xamarin.Installer.AndroidSDK.Common.Archive"/>.
+            </summary>
+            <param name="other">The <see cref="t:Xamarin.Installer.AndroidSDK.Common.Archive"/> to compare with the current <see cref="T:Xamarin.Installer.AndroidSDK.Common.Archive"/>.</param>
+            <returns><c>true</c> if the specified <see cref="t:Xamarin.Installer.AndroidSDK.Common.Archive"/> is equal to the current
+            <see cref="T:Xamarin.Installer.AndroidSDK.Common.Archive"/>; otherwise, <c>false</c>.</returns>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.Common.ArchiveBase.GetHashCode">
+            <summary>
+            Serves as a hash function for a <see cref="T:Xamarin.Installer.AndroidSDK.Common.Archive"/> object.
+            </summary>
+            <returns>A hash code for this instance that is suitable for use in hashing algorithms and data structures such as a hash table.</returns>
+        </member>
+        <member name="T:Xamarin.Installer.AndroidSDK.Common.ArchivePatch">
+            <summary>
+            Represents a single archive patch instance. <seealso cref="P:Xamarin.Installer.AndroidSDK.Common.Archive.Patches"/>
+            </summary>
+        </member>
+        <member name="P:Xamarin.Installer.AndroidSDK.Common.ArchivePatch.BasedOn">
+            <summary>
+            Gets the revision of the parent archive this patch must be applied to.
+            </summary>
+            <value>Base archive revision</value>
+        </member>
+        <member name="P:Xamarin.Installer.AndroidSDK.Common.ArchivePatch.Size">
+            <summary>
+            Gets the patch download size
+            </summary>
+            <value>The size.</value>
+        </member>
+        <member name="P:Xamarin.Installer.AndroidSDK.Common.ArchivePatch.Checksum">
+            <summary>
+            Gets the SHA1 checksum of the archive
+            </summary>
+            <value>SHA1 checksum</value>
+        </member>
+        <member name="P:Xamarin.Installer.AndroidSDK.Common.ArchivePatch.Url">
+            <summary>
+            Gets the patch URL
+            </summary>
+            <value>Archive URL</value>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.Common.ArchivePatch.Equals(Xamarin.Installer.AndroidSDK.Common.ArchivePatch)">
+            <summary>
+            Determines whether the specified <see cref="t:Xamarin.Installer.AndroidSDK.Common.ArchivePatch"/> is equal to the
+            current <see cref="T:Xamarin.Installer.AndroidSDK.Common.ArchivePatch"/>.
+            </summary>
+            <param name="other">The <see cref="t:Xamarin.Installer.AndroidSDK.Common.ArchivePatch"/> to compare with the current <see cref="T:Xamarin.Installer.AndroidSDK.Common.ArchivePatch"/>.</param>
+            <returns><c>true</c> if the specified <see cref="t:Xamarin.Installer.AndroidSDK.Common.ArchivePatch"/> is equal to the
+            current <see cref="T:Xamarin.Installer.AndroidSDK.Common.ArchivePatch"/>; otherwise, <c>false</c>.</returns>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.Common.ArchivePatch.Equals(System.Object)">
+            <summary>
+            Determines whether the specified <see cref="T:System.Object"/> is equal to the current <see cref="T:Xamarin.Installer.AndroidSDK.Common.ArchivePatch"/>.
+            </summary>
+            <param name="obj">The <see cref="T:System.Object"/> to compare with the current <see cref="T:Xamarin.Installer.AndroidSDK.Common.ArchivePatch"/>.</param>
+            <returns><c>true</c> if the specified <see cref="T:System.Object"/> is equal to the current
+            <see cref="T:Xamarin.Installer.AndroidSDK.Common.ArchivePatch"/>; otherwise, <c>false</c>.</returns>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.Common.ArchivePatch.GetHashCode">
+            <summary>
+            Serves as a hash function for a <see cref="T:Xamarin.Installer.AndroidSDK.Common.ArchivePatch"/> object.
+            </summary>
+            <returns>A hash code for this instance that is suitable for use in hashing algorithms and data structures such as a hash table.</returns>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.Common.BasePackage.ExcludePlatform(Xamarin.Installer.AndroidSDK.AndroidSDKPlatform)">
+            <summary>
+            NOTE: Using in ManifestGenerator only.
+            </summary>
+            <param name="platform"></param>
+        </member>
+        <member name="T:Xamarin.Installer.AndroidSDK.Common.Channel">
+            <summary>
+            Describes a single Android SDK channel. Google currently define 4 channels:
+            <list type="bullet">
+            <item>
+            <term>stable</term><description></description>
+            </item>
+            <item>
+            <term>beta</term><description></description>
+            </item>
+            <item>
+            <term>dev</term><description></description>
+            </item>
+            <item>
+            <term>canary</term><description></description>
+            </item>
+            </list>
+            Note however that the list is defined directly in the Android SDK manifest document and may be 
+            changed by Google at any time.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Installer.AndroidSDK.Common.Channel.Name">
+            <summary>
+            Gets the channel name
+            </summary>
+            <value>Channel name</value>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.Common.Channel.#ctor(System.String,System.String)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Xamarin.Installer.AndroidSDK.Common.Channel"/> class.
+            </summary>
+            <param name="id">Identifier.</param>
+            <param name="name">Name.</param>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.Common.Channel.Equals(Xamarin.Installer.AndroidSDK.Common.Channel)">
+            <summary>
+            Determines whether the specified <see cref="T:Xamarin.Installer.AndroidSDK.Common.Channel"/> is equal to the current <see cref="T:Xamarin.Installer.AndroidSDK.Common.Channel"/>.
+            </summary>
+            <param name="other">The <see cref="T:Xamarin.Installer.AndroidSDK.Common.Channel"/> to compare with the current <see cref="T:Xamarin.Installer.AndroidSDK.Common.Channel"/>.</param>
+            <returns><c>true</c> if the specified <see cref="T:amarin.Installer.AndroidSDK.Common.Channel"/> is equal to the current
+            <see cref="T:Xamarin.Installer.AndroidSDK.Common.Channel"/>; otherwise, <c>false</c>.</returns>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.Common.Channel.Equals(System.Object)">
+            <summary>
+            Determines whether the specified <see cref="T:System.Object"/> is equal to the current <see cref="T:Xamarin.Installer.AndroidSDK.Common.Channel"/>.
+            </summary>
+            <param name="obj">The <see cref="T:System.Object"/> to compare with the current <see cref="T:Xamarin.Installer.AndroidSDK.Common.Channel"/>.</param>
+            <returns><c>true</c> if the specified <see cref="T:System.Object"/> is equal to the current
+            <see cref="T:Xamarin.Installer.AndroidSDK.Common.Channel"/>; otherwise, <c>false</c>.</returns>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.Common.Channel.GetHashCode">
+            <summary>
+            Serves as a hash function for a <see cref="T:Xamarin.Installer.AndroidSDK.Common.Channel"/> object.
+            </summary>
+            <returns>A hash code for this instance that is suitable for use in hashing algorithms and data structures such as a hash table.</returns>
+        </member>
+        <member name="T:Xamarin.Installer.AndroidSDK.Common.Dependency">
+            <summary>
+            Describes a single package dependency
+            </summary>
+        </member>
+        <member name="P:Xamarin.Installer.AndroidSDK.Common.Dependency.Path">
+            <summary>
+            Manifest path to the dependency
+            </summary>
+            <value>Dependency path</value>
+        </member>
+        <member name="P:Xamarin.Installer.AndroidSDK.Common.Dependency.MinRevision">
+            <summary>
+            Gets the minimum revision of the dependency package
+            </summary>
+            <value>The minimum revision.</value>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.Common.Dependency.Equals(Xamarin.Installer.AndroidSDK.Common.Dependency)">
+            <summary>
+            Determines whether the specified <see cref="t:Xamarin.Installer.AndroidSDK.Common.Dependency"/> is equal to the
+            current <see cref="T:Xamarin.Installer.AndroidSDK.Common.Dependency"/>.
+            </summary>
+            <param name="other">The <see cref="t:Xamarin.Installer.AndroidSDK.Common.Dependency"/> to compare with the current <see cref="T:Xamarin.Installer.AndroidSDK.Common.Dependency"/>.</param>
+            <returns><c>true</c> if the specified <see cref="t:Xamarin.Installer.AndroidSDK.Common.Dependency"/> is equal to the current
+            <see cref="T:Xamarin.Installer.AndroidSDK.Common.Dependency"/>; otherwise, <c>false</c>.</returns>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.Common.Dependency.Equals(System.Object)">
+            <summary>
+            Determines whether the specified <see cref="T:System.Object"/> is equal to the current <see cref="T:Xamarin.Installer.AndroidSDK.Common.Dependency"/>.
+            </summary>
+            <param name="obj">The <see cref="T:System.Object"/> to compare with the current <see cref="T:Xamarin.Installer.AndroidSDK.Common.Dependency"/>.</param>
+            <returns><c>true</c> if the specified <see cref="T:System.Object"/> is equal to the current
+            <see cref="T:Xamarin.Installer.AndroidSDK.Common.Dependency"/>; otherwise, <c>false</c>.</returns>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.Common.Dependency.GetHashCode">
+            <summary>
+            Serves as a hash function for a <see cref="T:Xamarin.Installer.AndroidSDK.Common.Dependency"/> object.
+            </summary>
+            <returns>A hash code for this instance that is suitable for use in hashing algorithms and data structures such as a hash table.</returns>
+        </member>
+        <member name="T:Xamarin.Installer.AndroidSDK.Common.IAndroidApiLevel">
+            <summary>
+            Helper interface representing a component's API level
+            </summary>
+        </member>
+        <member name="P:Xamarin.Installer.AndroidSDK.Common.IAndroidApiLevel.ApiLevel">
+            <summary>
+            Gets the API level.
+            </summary>
+            <value>The API level.</value>
+        </member>
+        <member name="T:Xamarin.Installer.AndroidSDK.Common.IAndroidComponent">
+            <summary>
+            Interface fully describing a single Android component
+            </summary>
+        </member>
+        <member name="E:Xamarin.Installer.AndroidSDK.Common.IAndroidComponent.StatusChanged">
+            <summary>
+            Occurs when status changes. <seealso cref="t:AndroidComponentStatus"/>
+            </summary>
+        </member>
+        <member name="P:Xamarin.Installer.AndroidSDK.Common.IAndroidComponent.IsEssential">
+            <summary>
+            <c>true</c> if this component is required for an instance of Android SDK to work properly
+            </summary>
+        </member>
+        <member name="P:Xamarin.Installer.AndroidSDK.Common.IAndroidComponent.IgnoreFailure">
+            <summary>
+            Gets a value indicating whether this component ignores installation failures.
+            </summary>
+            <value><c>true</c> if installation failure is ignored; otherwise, <c>false</c>.</value>
+        </member>
+        <member name="P:Xamarin.Installer.AndroidSDK.Common.IAndroidComponent.Present">
+            <summary>
+            Gets or sets a value indicating whether the component is present in the given Android SDK instance on disk.
+            </summary>
+            <value><c>true</c> if present; otherwise, <c>false</c>.</value>
+        </member>
+        <member name="P:Xamarin.Installer.AndroidSDK.Common.IAndroidComponent.NeedsUpdate">
+            <summary>
+            Gets or sets a value indicating whether this component has to be
+            updated. It will be set to <c>true</c> also of <see cref="P:Xamarin.Installer.AndroidSDK.Common.IAndroidComponent.Present"/> is <c>false</c>
+            </summary>
+            <value><c>true</c> if needs update; otherwise, <c>false</c>.</value>
+        </member>
+        <member name="P:Xamarin.Installer.AndroidSDK.Common.IAndroidComponent.ComponentType">
+            <summary>
+            Type of the component. This is a map from the textual type name in the repository manifest into an
+            enumeration for easier searching and component identification
+            </summary>
+            <value>The type of the component.</value>
+        </member>
+        <member name="P:Xamarin.Installer.AndroidSDK.Common.IAndroidComponent.UniqueID">
+            <summary>
+            Gets the unique identifier of this particular instance. The ID is not persistent, it is valid only within
+            a single installer session and used to retrieve download information from the hosting application.
+            <seealso cref="F:Xamarin.Installer.Common.IHelpers.GetPathForDownloadId(Guid id)"/>
+            </summary>
+            <value>The unique identifier.</value>
+        </member>
+        <member name="P:Xamarin.Installer.AndroidSDK.Common.IAndroidComponent.Path">
+            <summary>
+            Gets package path as found in the SDK repository manifest. Note that paths aren't necessarily unique, there
+            may exist several packages with the same path but different version.
+            </summary>
+            <value>The manifest path.</value>
+        </member>
+        <member name="P:Xamarin.Installer.AndroidSDK.Common.IAndroidComponent.FileSystemPath">
+            <summary>
+            Gets the file system path where the package is (or will be) found, relative to the given Android SDK root
+            directory. This is, essentially, value of the <see cref="P:Xamarin.Installer.AndroidSDK.Common.IAndroidComponent.Path"/> property converted to the proper path
+            representation for the current operating system.
+            </summary>
+            <value>The file system path.</value>
+        </member>
+        <member name="P:Xamarin.Installer.AndroidSDK.Common.IAndroidComponent.Obsolete">
+            <summary>
+            Gets a value indicating whether this <see cref="T:Xamarin.Installer.AndroidSDK.Common.IAndroidComponent"/> is obsolete.
+            </summary>
+            <value><c>true</c> if obsolete; otherwise, <c>false</c>.</value>
+        </member>
+        <member name="P:Xamarin.Installer.AndroidSDK.Common.IAndroidComponent.Info">
+            <summary>
+            Type-specific information about this component
+            </summary>
+            <value>Component type-specific information</value>
+        </member>
+        <member name="P:Xamarin.Installer.AndroidSDK.Common.IAndroidComponent.Revision">
+            <summary>
+            Gets the available component revision. <seealso cref="P:Xamarin.Installer.AndroidSDK.Common.IAndroidComponent.InstalledRevision"/>
+            </summary>
+            <value>Component revision.</value>
+        </member>
+        <member name="P:Xamarin.Installer.AndroidSDK.Common.IAndroidComponent.InstalledRevision">
+            <summary>
+            Gets the revision of the component as found in the given Android SDK root, if any. <seealso cref="P:Xamarin.Installer.AndroidSDK.Common.IAndroidComponent.Revision"/>
+            </summary>
+            <value>Revision of the installed component</value>
+        </member>
+        <member name="P:Xamarin.Installer.AndroidSDK.Common.IAndroidComponent.DisplayName">
+            <summary>
+            Gets the display name of the component
+            </summary>
+            <value>Component display name</value>
+        </member>
+        <member name="P:Xamarin.Installer.AndroidSDK.Common.IAndroidComponent.DetailedDescription">
+            <summary>
+            Gets the detailed description of the component
+            </summary>
+            <value>Detailed description of the component</value>
+        </member>
+        <member name="P:Xamarin.Installer.AndroidSDK.Common.IAndroidComponent.Dependencies">
+            <summary>
+            Gets the component dependencies, if any.
+            </summary>
+            <value>Component dependencies</value>
+        </member>
+        <member name="P:Xamarin.Installer.AndroidSDK.Common.IAndroidComponent.Channel">
+            <summary>
+            Gets the component channel.
+            </summary>
+            <value>Component channel</value>
+        </member>
+        <member name="P:Xamarin.Installer.AndroidSDK.Common.IAndroidComponent.Archives">
+            <summary>
+            Gets the component archives. Only archives valid for the current operating system will be found here.
+            </summary>
+            <value>Component archives</value>
+        </member>
+        <member name="P:Xamarin.Installer.AndroidSDK.Common.IAndroidComponent.License">
+            <summary>
+            Gets the component license.
+            </summary>
+            <value>Component license</value>
+        </member>
+        <member name="P:Xamarin.Installer.AndroidSDK.Common.IAndroidComponent.ManifestURL">
+            <summary>
+            Gets the URL of the manifest from which the component description was loaded.
+            </summary>
+            <value>The manifest URL.</value>
+        </member>
+        <member name="P:Xamarin.Installer.AndroidSDK.Common.IAndroidComponent.ForceInstallation">
+            <summary>
+            Hosting application can set this to <c>true</c> if it wants the installer to ignore value of the <see cref="P:Xamarin.Installer.AndroidSDK.Common.IAndroidComponent.NeedsUpdate"/>
+            property and force (re)installation of the component. This property must be set before the component is passed to the
+            <see cref="M:Xamarin.Installer.AndroidSDK.AndroidSDKInstaller.Install(Xamarin.Installer.AndroidSDK.AndroidSdkInstance,System.Collections.Generic.IList{Xamarin.Installer.AndroidSDK.Common.IAndroidComponent},System.Boolean,Xamarin.Installer.AndroidSDK.Manager.IProgressMonitor)"/> method.
+            </summary>
+            <value><c>true</c> to force installation; otherwise, <c>false</c>.</value>
+        </member>
+        <member name="P:Xamarin.Installer.AndroidSDK.Common.IAndroidComponent.LicenseID">
+            <summary>
+            ID of the license the component uses
+            </summary>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.Common.IAndroidComponent.MatchesTo(Xamarin.Installer.AndroidSDK.Common.IAndroidComponent)">
+            <summary>
+            Compares properties related to Path and Revision,
+            and returns True, if they are same for the matching components.
+            </summary>
+            <param name="other">Component to compare with</param>
+            <returns></returns>
+        </member>
+        <member name="P:Xamarin.Installer.AndroidSDK.Common.IArchive.Size">
+            <summary>
+            Gets the archive size
+            </summary>
+            <value>Archive size</value>
+        </member>
+        <member name="P:Xamarin.Installer.AndroidSDK.Common.IArchive.Checksum">
+            <summary>
+            Gets the SHA1 checksum of the archive
+            </summary>
+            <value>SHA1 checksum</value>
+        </member>
+        <member name="P:Xamarin.Installer.AndroidSDK.Common.IArchive.Url">
+            <summary>
+            Gets the archive URL
+            </summary>
+            <value>Archive URL</value>
+        </member>
+        <member name="P:Xamarin.Installer.AndroidSDK.Common.IArchive.HostOS">
+            <summary>
+            Gets the target (host) operating system of the archive (if any)
+            </summary>
+            <value>Host operating system</value>
+        </member>
+        <member name="P:Xamarin.Installer.AndroidSDK.Common.IArchive.Platform">
+            <summary>
+            Mapping of <see cref="P:Xamarin.Installer.AndroidSDK.Common.IArchive.HostOS"/> into one of the <see cref="T:Xamarin.Installer.AndroidSDK.AndroidSDKPlatform"/> enumeration members
+            </summary>
+            <value>Archive platform.</value>
+        </member>
+        <member name="P:Xamarin.Installer.AndroidSDK.Common.IArchive.HostBits">
+            <summary>
+            Native word size of the host operating system.
+            </summary>
+            <value>Host operating system word size</value>
+        </member>
+        <member name="P:Xamarin.Installer.AndroidSDK.Common.IArchive.HostArch">
+            <summary>
+            CPU Architecture of the host operating system.
+            </summary>
+            <value>Host operating CPU architecture</value>
+        </member>
+        <member name="P:Xamarin.Installer.AndroidSDK.Common.IJdkComponent.Archives">
+            <summary>
+            Gets the component archives
+            </summary>
+            <value>Component archives</value>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.Common.ILicensesStorage.IsLicenseAccepted(System.String,Xamarin.Installer.AndroidSDK.Common.License)">
+            <summary>
+            Returns if the license was accepted in this Android SDK
+            </summary>
+            <param name="androidSdkPath">Android Sdk path</param>
+            <param name="license">license to check</param>
+            <returns>true if the license is accepted, false otherwise</returns>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.Common.ILicensesStorage.AcceptLicensesAsync(System.String,System.String,System.String,System.Collections.Generic.IEnumerable{Xamarin.Installer.AndroidSDK.Common.License},System.Threading.CancellationToken,System.String,System.Boolean)">
+            <summary>
+            Accept licenses
+            </summary>
+            <param name="androidSdkPath">Android Sdk path</param>
+            <param name="javaSdkPath">Java Sdk path</param>
+            <param name="cmdLineToolsPath">specific cmdLine-tools path to use</param>
+            <param name="licenses">list of licenses to accept</param>
+            <param name="token">cancellation token</param>
+            <param name="logPath">log file path</param>
+            <param name="throwsErrorIfValidationFailed">throw exception with arguments validation error</param>
+        </member>
+        <member name="T:Xamarin.Installer.AndroidSDK.Common.ItemWithID">
+            <summary>
+            Base class for all types with a string identifier
+            </summary>
+        </member>
+        <member name="P:Xamarin.Installer.AndroidSDK.Common.ItemWithID.ID">
+            <summary>
+            Gets the identifier string.
+            </summary>
+            <value>The identifier string</value>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.Common.ItemWithID.#ctor(System.String)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Xamarin.Installer.AndroidSDK.Common.ItemWithID"/> class.
+            </summary>
+            <param name="id">Identifier (required)</param>
+        </member>
+        <member name="T:Xamarin.Installer.AndroidSDK.Common.ItemWithIDAndDisplay">
+            <summary>
+            Abstract base class for all the clases that have some sort of identifier and a display name.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Installer.AndroidSDK.Common.ItemWithIDAndDisplay.Display">
+            <summary>
+            Gets the display name of the item
+            </summary>
+            <value>Item display name</value>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.Common.ItemWithIDAndDisplay.#ctor(System.String,System.String)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Xamarin.Installer.AndroidSDK.Common.ItemWithIDAndDisplay"/> class.
+            </summary>
+            <param name="id">Identifier.</param>
+            <param name="display">Display.</param>
+        </member>
+        <member name="P:Xamarin.Installer.AndroidSDK.Common.JdkArchive.ChecksumType">
+            <summary>
+            Gets the checksumType of the archive, for example sha1,sha256
+            </summary>
+            <value>checksumType</value>
+        </member>
+        <member name="T:Xamarin.Installer.AndroidSDK.Common.License">
+            <summary>
+            Represents component License
+            </summary>
+        </member>
+        <member name="P:Xamarin.Installer.AndroidSDK.Common.License.Type">
+            <summary>
+            Content type. Currently only <c>text</c> is defined.
+            </summary>
+            <value>Content type.</value>
+        </member>
+        <member name="P:Xamarin.Installer.AndroidSDK.Common.License.Text">
+            <summary>
+            Gets text of the license.
+            </summary>
+            <value>License text</value>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.Common.License.Equals(Xamarin.Installer.AndroidSDK.Common.License)">
+            <summary>
+            Determines whether the specified <see cref="T:Xamarin.Installer.AndroidSDK.Common.License"/> is equal to the current <see cref="T:Xamarin.Installer.AndroidSDK.Common.License"/>.
+            </summary>
+            <param name="other">The <see cref="T:Xamarin.Installer.AndroidSDK.Common.License"/> to compare with the current <see cref="T:Xamarin.Installer.AndroidSDK.Common.License"/>.</param>
+            <returns><c>true</c> if the specified <see cref="T:Xamarin.Installer.AndroidSDK.Common.License"/> is equal to the current
+            <see cref="T:Xamarin.Installer.AndroidSDK.Common.License"/>; otherwise, <c>false</c>.</returns>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.Common.License.Equals(System.Object)">
+            <summary>
+            Determines whether the specified <see cref="T:System.Object"/> is equal to the current <see cref="T:Xamarin.Installer.AndroidSDK.Common.License"/>.
+            </summary>
+            <param name="obj">The <see cref="T:System.Object"/> to compare with the current <see cref="T:Xamarin.Installer.AndroidSDK.Common.License"/>.</param>
+            <returns><c>true</c> if the specified <see cref="T:System.Object"/> is equal to the current
+            <see cref="T:Xamarin.Installer.AndroidSDK.Common.License"/>; otherwise, <c>false</c>.</returns>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.Common.License.GetHashCode">
+            <summary>
+            Serves as a hash function for a <see cref="T:Xamarin.Installer.AndroidSDK.Common.License"/> object.
+            </summary>
+            <returns>A hash code for this instance that is suitable for use in hashing algorithms and data structures such as a hash table.</returns>
+        </member>
+        <member name="T:Xamarin.Installer.AndroidSDK.Common.PackageLibrary">
+            <summary>
+            Describes a single library contained in a package
+            </summary>
+        </member>
+        <member name="P:Xamarin.Installer.AndroidSDK.Common.PackageLibrary.LocalJarPath">
+            <summary>
+            Gets the local path of the library JAR archive.
+            </summary>
+            <value>Path to the JAR archive</value>
+        </member>
+        <member name="P:Xamarin.Installer.AndroidSDK.Common.PackageLibrary.Name">
+            <summary>
+            Gets the library name
+            </summary>
+            <value>Library name</value>
+        </member>
+        <member name="P:Xamarin.Installer.AndroidSDK.Common.PackageLibrary.Description">
+            <summary>
+            Gets the library description.
+            </summary>
+            <value>The description.</value>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.Common.PackageLibrary.Equals(Xamarin.Installer.AndroidSDK.Common.PackageLibrary)">
+            <summary>
+            Determines whether the specified <see cref="T:Xamarin.Installer.AndroidSDK.Common.PackageLibrary"/> is equal to the
+            current <see cref="T:Xamarin.Installer.AndroidSDK.Common.PackageLibrary"/>.
+            </summary>
+            <param name="other">The <see cref="T:Xamarin.Installer.AndroidSDK.Common.PackageLibrary"/> to compare with the current <see cref="T:Xamarin.Installer.AndroidSDK.Common.PackageLibrary"/>.</param>
+            <returns><c>true</c> if the specified <see cref="T:Xamarin.Installer.AndroidSDK.Common.PackageLibrary"/> is equal to the
+            current <see cref="T:Xamarin.Installer.AndroidSDK.Common.PackageLibrary"/>; otherwise, <c>false</c>.</returns>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.Common.PackageLibrary.Equals(System.Object)">
+            <summary>
+            Determines whether the specified <see cref="T:System.Object"/> is equal to the current <see cref="T:Xamarin.Installer.AndroidSDK.Common.PackageLibrary"/>.
+            </summary>
+            <param name="obj">The <see cref="T:System.Object"/> to compare with the current <see cref="T:Xamarin.Installer.AndroidSDK.Common.PackageLibrary"/>.</param>
+            <returns><c>true</c> if the specified <see cref="T:System.Object"/> is equal to the current
+            <see cref="T:Xamarin.Installer.AndroidSDK.Common.PackageLibrary"/>; otherwise, <c>false</c>.</returns>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.Common.PackageLibrary.GetHashCode">
+            <summary>
+            Serves as a hash function for a <see cref="T:Xamarin.Installer.AndroidSDK.Common.PackageLibrary"/> object.
+            </summary>
+            <returns>A hash code for this instance that is suitable for use in hashing algorithms and data structures such as a hash table.</returns>
+        </member>
+        <member name="T:Xamarin.Installer.AndroidSDK.Common.PackageTag">
+            <summary>
+            Describes a package tag.
+            </summary>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.Common.PackageTag.Equals(Xamarin.Installer.AndroidSDK.Common.PackageTag)">
+            <summary>
+            Determines whether the specified <see cref="T:Xamarin.Installer.AndroidSDK.Common.PackageTag"/> is equal to the
+            current <see cref="T:Xamarin.Installer.AndroidSDK.Common.PackageTag"/>.
+            </summary>
+            <param name="other">The <see cref="T:Xamarin.Installer.AndroidSDK.Common.PackageTag"/> to compare with the current <see cref="T:Xamarin.Installer.AndroidSDK.Common.PackageTag"/>.</param>
+            <returns><c>true</c> if the specified <see cref="T:Xamarin.Installer.AndroidSDK.Common.PackageTag"/> is equal to the current
+            <see cref="T:Xamarin.Installer.AndroidSDK.Common.PackageTag"/>; otherwise, <c>false</c>.</returns>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.Common.PackageTag.Equals(System.Object)">
+            <summary>
+            Determines whether the specified <see cref="T:System.Object"/> is equal to the current <see cref="T:Xamarin.Installer.AndroidSDK.Common.PackageTag"/>.
+            </summary>
+            <param name="obj">The <see cref="T:System.Object"/> to compare with the current <see cref="T:Xamarin.Installer.AndroidSDK.Common.PackageTag"/>.</param>
+            <returns><c>true</c> if the specified <see cref="T:System.Object"/> is equal to the current
+            <see cref="T:Xamarin.Installer.AndroidSDK.Common.PackageTag"/>; otherwise, <c>false</c>.</returns>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.Common.PackageTag.GetHashCode">
+            <summary>
+            Serves as a hash function for a <see cref="T:Xamarin.Installer.AndroidSDK.Common.PackageTag"/> object.
+            </summary>
+            <returns>A hash code for this instance that is suitable for use in hashing algorithms and data structures such as a hash table.</returns>
+        </member>
+        <member name="T:Xamarin.Installer.AndroidSDK.Common.PackageVendor">
+            <summary>
+            Describes a package vendor
+            </summary>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.Common.PackageVendor.Equals(Xamarin.Installer.AndroidSDK.Common.PackageVendor)">
+            <summary>
+            Determines whether the specified <see cref="T:Xamarin.Installer.AndroidSDK.Common.PackageVendor"/> is equal to the
+            current <see cref="T:Xamarin.Installer.AndroidSDK.Common.PackageVendor"/>.
+            </summary>
+            <param name="other">The <see cref="T:Xamarin.Installer.AndroidSDK.Common.PackageVendor"/> to compare with the current <see cref="T:Xamarin.Installer.AndroidSDK.Common.PackageVendor"/>.</param>
+            <returns><c>true</c> if the specified <see cref="T:Xamarin.Installer.AndroidSDK.Common.PackageVendor"/> is equal to the
+            current <see cref="T:Xamarin.Installer.AndroidSDK.Common.PackageVendor"/>; otherwise, <c>false</c>.</returns>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.Common.PackageVendor.Equals(System.Object)">
+            <summary>
+            Determines whether the specified <see cref="T:System.Object"/> is equal to the current <see cref="T:Xamarin.Installer.AndroidSDK.Common.PackageVendor"/>.
+            </summary>
+            <param name="obj">The <see cref="T:System.Object"/> to compare with the current <see cref="T:Xamarin.Installer.AndroidSDK.Common.PackageVendor"/>.</param>
+            <returns><c>true</c> if the specified <see cref="T:System.Object"/> is equal to the current
+            <see cref="T:Xamarin.Installer.AndroidSDK.Common.PackageVendor"/>; otherwise, <c>false</c>.</returns>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.Common.PackageVendor.GetHashCode">
+            <summary>
+            Serves as a hash function for a <see cref="T:Xamarin.Installer.AndroidSDK.Common.PackageVendor"/> object.
+            </summary>
+            <returns>A hash code for this instance that is suitable for use in hashing algorithms and data structures such as a hash table.</returns>
+        </member>
+        <member name="P:Xamarin.Installer.AndroidSDK.Manager.ConfigManager.ConfigFolder">
+            <summary>
+            SDK Manager configuration folder path
+            </summary>
+            <value></value>
+        </member>
+        <member name="T:Xamarin.Installer.AndroidSDK.Manager.HttpClientProvider">
+            <summary>
+            Creates a HttpClient.
+            </summary>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.Manager.HttpClientProvider.SetHttpClientFactory(System.Func{System.Uri,System.Net.Http.HttpClient})">
+            <summary>
+            Allows the default HttpClient creation to be overridden.
+            </summary>
+            <param name="factory">Factory method used to create the HttpClient.</param>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.Manager.HttpClientProvider.CreateHttpClient(System.Uri,System.Net.CookieContainer,System.Net.DecompressionMethods)">
+            <summary>
+            Creates a new HttpClient.
+            </summary>
+            <returns>The HttpClient.</returns>
+            <param name="uri">The request url.</param>
+        </member>
+        <member name="T:Xamarin.Installer.AndroidSDK.Manager.IProgressMonitorFactory">
+            <summary>
+            The Progress monitor factory interface is used by <see cref="T:Xamarin.Installer.AndroidSDK.Manager.AndroidSDKManager"/> to
+            create installation progress monitors on demand.
+            </summary>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.Manager.IProgressMonitorFactory.CreateProgressMonitor">
+            <summary>
+            Creates a progress monitor to observe the SDK Manager installation progress.
+            </summary>
+            <returns>The progress monitor.</returns>
+            <remarks>The SDK Manager will create a new progress monitor for each installation process.</remarks>
+        </member>
+        <member name="T:Xamarin.Installer.AndroidSDK.Manager.ICancellableProgressMonitor">
+            <summary>
+            The cancellable progress monitor can cancel a running operation.
+            </summary>
+            <remarks>
+            Implement this interface to be able tonotify the SDK Manager that the running operation should
+            be canceled.
+            </remarks>
+        </member>
+        <member name="P:Xamarin.Installer.AndroidSDK.Manager.ICancellableProgressMonitor.CancellationToken">
+            <summary>
+            Gets the cancellation token.
+            </summary>
+            <value>The cancellation token.</value>
+        </member>
+        <member name="P:Xamarin.Installer.AndroidSDK.Manager.ICancellableProgressMonitor.DisposeOnFinish">
+            <summary>
+            Gets a value indicating whether this
+            <see cref="T:Xamarin.Installer.AndroidSDK.Manager.ICancellableProgressMonitor"/> should be disposed after the work is done.
+            </summary>
+            <value><c>true</c> to dispose when finished; otherwise, <c>false</c>.</value>
+        </member>
+        <member name="T:Xamarin.Installer.AndroidSDK.Manager.IProgressMonitorWithTotalProgress">
+            <summary>
+            A progress monitor with total progress will be notified by the SDK Manager with overall progress of installation steps
+            </summary>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.Manager.IProgressMonitorWithTotalProgress.ReportTotalProgress(System.Double,System.Int32,System.Int32,System.Int32,System.Int32)">
+            <summary>
+            Reports the total progress of all the download and installation steps
+            </summary>
+            <param name="loadPercentage">Overall progress percentage from 0.0 to 1.0</param>
+        </member>
+        <member name="T:Xamarin.Installer.AndroidSDK.Manager.IProgressMonitor">
+            <summary>
+            A progress monitor will be notified by the SDK Manager of all installation steps.
+            </summary>
+            <remarks>
+            Implement this interface to observe all installation steps and progress updates.
+            </remarks>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.Manager.IProgressMonitor.BeginStep(System.String)">
+            <summary>
+            Begin a new step.
+            </summary>
+            <param name="step"> The translated message associated with the step to be presented to the user.</param>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.Manager.IProgressMonitor.BeginStep(System.String,System.Int64)">
+            <summary>
+            Begin a new step with progress notification.
+            </summary>
+            <param name="step"> The translated message associated with the step to be presented to the user.</param>
+            <param name="totalWork"> The total length of the progress to be done in this step. </param>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.Manager.IProgressMonitor.EndStep(Xamarin.Installer.AndroidSDK.AndroidSDKComponentInstallationResult)">
+            <summary>
+            End the last step started with BeginStep ()
+            </summary>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.Manager.IProgressMonitor.ReportProgress(System.Int64)">
+            <summary>
+            Reports the progress of the currently running step.
+            </summary>
+            <param name="work"> The current step progress. </param>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.Manager.IProgressMonitor.ReportMessage(System.String)">
+            <summary>
+            Show a message to the user.
+            </summary>
+            <param name="message"> The message to be shown.</param>
+            <remarks> Messages provide additional status information for the currently running step. </remarks>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.Manager.IProgressMonitor.ReportError(System.String,System.Exception)">
+            <summary>
+            Notify the user when an error occured.
+            </summary>
+            <param name="message"> The error message. </param>
+            <param name="ex"> The exception </param>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.DirectorySizeMonitoringTimer.CalculateMoveProgressSplit(System.String)">
+            <summary>
+            Move operation will take different time depending on number of files in an archive
+            so we split the 100% installation progress according these values (unzip + move = 100%)
+            </summary>
+            <param name="zipFile"></param>
+            <returns>Amount of percents for the Move part of the installation</returns>
+        </member>
+        <member name="T:Xamarin.Installer.AndroidSDK.PublicExtensions">
+            <summary>
+            Extensions to make it easier to select components from a full component set.
+            </summary>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.PublicExtensions.AnyOutdated(System.Collections.Generic.IList{Xamarin.Installer.AndroidSDK.Common.IAndroidComponent})">
+            <summary>
+            Checks whether any components in the passed set are outdated.
+            </summary>
+            <returns><c>true</c>, if outdated components were found, <c>false</c> otherwise.</returns>
+            <param name="components">Components.</param>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.PublicExtensions.AnyNotInstalled(System.Collections.Generic.IList{Xamarin.Installer.AndroidSDK.Common.IAndroidComponent})">
+            <summary>
+            Checks whether any components in the set aren't preset on the system
+            </summary>
+            <returns><c>true</c>, if there are any missing components, <c>false</c> otherwise.</returns>
+            <param name="components">Components.</param>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.PublicExtensions.AllOutdatedOrMissing(System.Collections.Generic.IList{Xamarin.Installer.AndroidSDK.Common.IAndroidComponent},System.Func{Xamarin.Installer.AndroidSDK.Common.IAndroidComponent,System.Boolean})">
+            <summary>
+            Returns a list of all outdated or missing components from the passed set/
+            </summary>
+            <returns>The outdated or missing components.</returns>
+            <param name="components">Components.</param>
+            <param name="shouldInclude">An optional delegate which decides whether or not to include the component passed to it</param>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.PublicExtensions.AllOutdated(System.Collections.Generic.IList{Xamarin.Installer.AndroidSDK.Common.IAndroidComponent},System.Func{Xamarin.Installer.AndroidSDK.Common.IAndroidComponent,System.Boolean})">
+            <summary>
+            Gets all outdated components from the passed set. The returned list contains outdated components from all
+            channels.
+            </summary>
+            <returns>List of all the outdated components</returns>
+            <param name="components">Aource list of components</param>
+            <param name="shouldInclude">An optional delegate which decides whether or not to include the component passed to it</param>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.PublicExtensions.AllInstalled(System.Collections.Generic.IList{Xamarin.Installer.AndroidSDK.Common.IAndroidComponent},System.Boolean,System.Func{Xamarin.Installer.AndroidSDK.Common.IAndroidComponent,System.Boolean})">
+            <summary>
+            Gets all installed components from the passed set. The returned list contains components from all channels
+            </summary>
+            <returns>List of all installed components</returns>
+            <param name="components">Source list of components</param>
+            <param name="includeOutdated">If set to <c>true</c> include outdated components.</param>
+            <param name="shouldInclude">An optional delegate which decides whether or not to include the component passed to it</param>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.PublicExtensions.AllNotInstalled(System.Collections.Generic.IList{Xamarin.Installer.AndroidSDK.Common.IAndroidComponent},System.Boolean,System.Func{Xamarin.Installer.AndroidSDK.Common.IAndroidComponent,System.Boolean})">
+            <summary>
+            Gets all components that aren't installed from the passed set. The returned list contains components from all channels
+            </summary>
+            <returns>List of or components that aren't installed</returns>
+            <param name="components">Source list of components</param>
+            <param name="includeObsolete">If set to <c>true</c> include obsolete components.</param>
+            <param name="shouldInclude">An optional delegate which decides whether or not to include the component passed to it</param>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.PublicExtensions.AllOfType(System.Collections.Generic.IList{Xamarin.Installer.AndroidSDK.Common.IAndroidComponent},Xamarin.Installer.AndroidSDK.AndroidComponentType,System.Func{Xamarin.Installer.AndroidSDK.Common.IAndroidComponent,System.Boolean})">
+            <summary>
+            Gets all the components of the specified type from the passed set. The returned list contains components from all channels
+            </summary>
+            <returns>List of components of the specified type</returns>
+            <param name="components">Source list of components</param>
+            <param name="type">Component type</param>
+            <param name="shouldInclude">An optional delegate which decides whether or not to include the component passed to it</param>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.PublicExtensions.AllPlatforms(System.Collections.Generic.IList{Xamarin.Installer.AndroidSDK.Common.IAndroidComponent},System.Func{Xamarin.Installer.AndroidSDK.Common.IAndroidComponent,System.Boolean})">
+            <summary>
+            Gets all the platform components from the passed set.
+            </summary>
+            <returns>List of platform components</returns>
+            <param name="components">Source list of components</param>
+            <param name="shouldInclude">An optional delegate which decides whether or not to include the component passed to it</param>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.PublicExtensions.AllSystemImages(System.Collections.Generic.IList{Xamarin.Installer.AndroidSDK.Common.IAndroidComponent},Xamarin.Installer.AndroidSDK.AndroidSystemImageAbi,System.Func{Xamarin.Installer.AndroidSDK.Common.IAndroidComponent,System.Boolean})">
+            <summary>
+            Gets all the system image components from the passed set. The returned list contains components from all channels
+            </summary>
+            <returns>List of system image components.</returns>
+            <param name="components">Source list of components</param>
+            <param name="forABI">Select only components that use this ABI</param>
+            <param name="shouldInclude">An optional delegate which decides whether or not to include the component passed to it</param>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.PublicExtensions.AllApiLevel(System.Collections.Generic.IList{Xamarin.Installer.AndroidSDK.Common.IAndroidComponent},System.String,System.Func{Xamarin.Installer.AndroidSDK.Common.IAndroidComponent,System.Boolean})">
+            <summary>
+            Gets all the components that use the specified API level (platform). The returned list contains components from all channels
+            </summary>
+            <returns>List of components using the specified API level</returns>
+            <param name="components">Source list of components</param>
+            <param name="apiLevel">API level to match.</param>
+            <param name="shouldInclude">An optional delegate which decides whether or not to include the component passed to it</param>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.PublicExtensions.AllWithPath(System.Collections.Generic.IList{Xamarin.Installer.AndroidSDK.Common.IAndroidComponent},System.String,Xamarin.Installer.AndroidSDK.AndroidRevision,System.Func{Xamarin.Installer.AndroidSDK.Common.IAndroidComponent,System.Boolean},System.Boolean)">
+            <summary>
+            Gets all the components with a matching path. The returned list contains components from all channels
+            </summary>
+            <returns>List of components with a matching path</returns>
+            <param name="components">Source list of components</param>
+            <param name="path">Path.</param>
+            <param name="minimumRevision">Minimum revision of the components.</param>
+            <param name="shouldInclude">An optional delegate which decides whether or not to include the component passed to it</param>
+            <param name="matchPathStartOnly">If <c>true</c> it will check whether the component path starts with the specified one.</param>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.PublicExtensions.AllBuildTools(System.Collections.Generic.IList{Xamarin.Installer.AndroidSDK.Common.IAndroidComponent},Xamarin.Installer.AndroidSDK.AndroidRevision,System.Func{Xamarin.Installer.AndroidSDK.Common.IAndroidComponent,System.Boolean})">
+            <summary>
+            Get all of the Build Tools components. The returned list contains components from all channels
+            </summary>
+            <returns>List of the Build Tools components</returns>
+            <param name="components">Source list of components</param>
+            <param name="minimumRevision">Minimum revision of the components.</param>
+            <param name="shouldInclude">An optional delegate which decides whether or not to include the component passed to it</param>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.PublicExtensions.AllTools(System.Collections.Generic.IList{Xamarin.Installer.AndroidSDK.Common.IAndroidComponent},Xamarin.Installer.AndroidSDK.AndroidRevision,System.Func{Xamarin.Installer.AndroidSDK.Common.IAndroidComponent,System.Boolean})">
+            <summary>
+            Get all of the Tools components. The returned list contains components from all channels
+            </summary>
+            <returns>List of the Tools components</returns>
+            <param name="components">Source list of components</param>
+            <param name="minimumRevision">Minimum revision of the components.</param>
+            <param name="shouldInclude">An optional delegate which decides whether or not to include the component passed to it</param>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.PublicExtensions.AllPlatformTools(System.Collections.Generic.IList{Xamarin.Installer.AndroidSDK.Common.IAndroidComponent},Xamarin.Installer.AndroidSDK.AndroidRevision,System.Func{Xamarin.Installer.AndroidSDK.Common.IAndroidComponent,System.Boolean})">
+            <summary>
+            Get all of the Platform Tools components. The returned list contains components from all channels
+            </summary>
+            <returns>List of the Platform Tools components</returns>
+            <param name="components">Source list of components</param>
+            <param name="minimumRevision">Minimum revision of the components.</param>
+            <param name="shouldInclude">An optional delegate which decides whether or not to include the component passed to it</param>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.PublicExtensions.AllEmulators(System.Collections.Generic.IList{Xamarin.Installer.AndroidSDK.Common.IAndroidComponent},Xamarin.Installer.AndroidSDK.AndroidRevision,System.Func{Xamarin.Installer.AndroidSDK.Common.IAndroidComponent,System.Boolean})">
+            <summary>
+            Get all of the Emulator components. The returned list contains components from all channels
+            </summary>
+            <returns>List of the Emulator components</returns>
+            <param name="components">Source list of components</param>
+            <param name="minimumRevision">Minimum revision of the components.</param>
+            <param name="shouldInclude">An optional delegate which decides whether or not to include the component passed to it</param>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.PublicExtensions.AllCMake(System.Collections.Generic.IList{Xamarin.Installer.AndroidSDK.Common.IAndroidComponent},Xamarin.Installer.AndroidSDK.AndroidRevision,System.Func{Xamarin.Installer.AndroidSDK.Common.IAndroidComponent,System.Boolean})">
+            <summary>
+            Get all of the CMake components. The returned list contains components from all channels
+            </summary>
+            <returns>List of the CMake components</returns>
+            <param name="components">Source list of components</param>
+            <param name="minimumRevision">Minimum revision of the components.</param>
+            <param name="shouldInclude">An optional delegate which decides whether or not to include the component passed to it</param>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.PublicExtensions.AllLLDB(System.Collections.Generic.IList{Xamarin.Installer.AndroidSDK.Common.IAndroidComponent},Xamarin.Installer.AndroidSDK.AndroidRevision,System.Func{Xamarin.Installer.AndroidSDK.Common.IAndroidComponent,System.Boolean})">
+            <summary>
+            Get all of the LLDB components. The returned list contains components from all channels
+            </summary>
+            <returns>List of the LLDB components</returns>
+            <param name="components">Source list of components</param>
+            <param name="minimumRevision">Minimum revision of the components.</param>
+            <param name="shouldInclude">An optional delegate which decides whether or not to include the component passed to it</param>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.PublicExtensions.AllNDK(System.Collections.Generic.IList{Xamarin.Installer.AndroidSDK.Common.IAndroidComponent},Xamarin.Installer.AndroidSDK.AndroidRevision,System.Func{Xamarin.Installer.AndroidSDK.Common.IAndroidComponent,System.Boolean})">
+            <summary>
+            Get all of the NDK components. The returned list contains components from all channels
+            </summary>
+            <returns>List of the Emulator components</returns>
+            <param name="components">Source list of components</param>
+            <param name="minimumRevision">Minimum revision of the components.</param>
+            <param name="shouldInclude">An optional delegate which decides whether or not to include the component passed to it</param>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.GoogleV2.Parsing.ParserContext.#ctor(Xamarin.Installer.AndroidSDK.GoogleV2.IParserErrorHandler,System.Uri,System.Uri,System.IO.Stream,System.Uri,System.IO.Stream)">
+            <summary>
+            Parse Context
+            </summary>
+            <param name="errorHandler"></param>
+            <param name="baseURL"></param>
+            <param name="repositoryManifestURL"></param>
+            <param name="repositoryManifest"></param>
+            <param name="addonsListManifestURL"></param>
+            <param name="addonsListManifest">If <c>null</c>, addons are not available</param>
+        </member>
+        <member name="T:Xamarin.Installer.AndroidSDK.ParserErrorLevel">
+            <summary>
+            Parser error level.
+            </summary>
+        </member>
+        <member name="F:Xamarin.Installer.AndroidSDK.ParserErrorLevel.Debug">
+            <summary>
+            Debug
+            </summary>
+        </member>
+        <member name="F:Xamarin.Installer.AndroidSDK.ParserErrorLevel.Info">
+            <summary>
+            Info
+            </summary>
+        </member>
+        <member name="F:Xamarin.Installer.AndroidSDK.ParserErrorLevel.Warning">
+            <summary>
+            Warning
+            </summary>
+        </member>
+        <member name="F:Xamarin.Installer.AndroidSDK.ParserErrorLevel.Error">
+            <summary>
+            Error
+            </summary>
+        </member>
+        <member name="P:Xamarin.Installer.AndroidSDK.Repository.IsOffline">
+            <summary>
+            The repository is considered Offline if manifest failed to download.
+            </summary>
+            <value></value>
+        </member>
+        <member name="P:Xamarin.Installer.AndroidSDK.Repository.ManifestCacher">
+            <summary>
+            Used to cache and retrieve cached manifest.
+            </summary>
+            <value></value>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.Repository.LoadManifest">
+            <summary>
+            Loads online manifest using <c>ManifestURL</c>;
+            If it fails, tries to load local cached manifest;
+            If local manifest is loaded, sets <c>IsOffline</c> to <c>true</c> and returns it.
+            </summary>
+            <param name="useManifestCaching"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.Repository.ParseManifest(System.String,System.String)">
+            <summary>
+            Parses manifest xml string into XDocument;
+            Re-throws if XDocument.Load throws;
+            Logs manfiest if the parsing failes.
+            </summary>
+            <param name="manifestName"></param>
+            <param name="manifest"></param>
+            <returns>Returns XDocument</returns>
+        </member>
+        <member name="M:Xamarin.Installer.AndroidSDK.Repository.ParseManifest(System.String,System.IO.Stream,System.Xml.Linq.LoadOptions)">
+            <summary>
+            Parses manifest xml stream into XDocument;
+            Re-throws if XDocument.Load throws;
+            Logs manfiest if the parsing failes.
+            </summary>
+            <param name="manifestName"></param>
+            <param name="manifestStream"></param>
+            <param name="loadOptions"></param>
+            <returns>Returns XDocument</returns>
+        </member>
+        <member name="T:Xamarin.Installer.AndroidSDK.SystemImageSpec">
+            <summary>
+            Specification of a single Android SDK System Image
+            </summary>
+        </member>
+        <member name="P:Xamarin.Installer.AndroidSDK.SystemImageSpec.ABI">
+            <summary>
+            ABI of the system image
+            </summary>
+        </member>
+        <member name="P:Xamarin.Installer.AndroidSDK.SystemImageSpec.Tag">
+            <summary>
+            Tag (flavor) of the System Image (e.g. 'default', 'google_apis' etc - the list is
+            not defined anywhere, the only source of information is the Android SDK itself, namely
+            the 'system-images' directory off the Android SDK installation root. Subdirectories of
+            that directory correspond to the Android SDK platforms and their subdirectories, in turn,
+            are the names of the tags you can use here.
+            </summary>
+        </member>
+        <member name="T:Kajabity.Tools.Java.JavaProperties">
+            <summary>
+            Hold Java style properties as key-value pairs and allow them to be loaded from or
+            saved to a ".properties" file. The file is stored with character set ISO-8859-1 which extends US-ASCII
+            (the characters 0-127 are the same) and forms the first part of the Unicode character set.  Within the
+            application <see cref="T:System.String"/> are Unicode - but all values outside the basic US-ASCII set are escaped.
+            </summary>
+        </member>
+        <member name="P:Kajabity.Tools.Java.JavaProperties.DefaultEncoding">
+            <summary>
+            Gets a reference to the ISO-8859-1 encoding (code page 28592). This is the Java standard for .properties files.
+            </summary>
+        </member>
+        <member name="F:Kajabity.Tools.Java.JavaProperties.defaults">
+            <summary>
+            A reference to an optional set of default properties - these values are returned
+            if the value has not been loaded from a ".properties" file or set programatically.
+            </summary>
+        </member>
+        <member name="M:Kajabity.Tools.Java.JavaProperties.#ctor">
+            <summary>
+            An empty constructor that doesn't set the defaults.
+            </summary>
+        </member>
+        <member name="M:Kajabity.Tools.Java.JavaProperties.#ctor(System.Collections.Hashtable)">
+            <summary>
+            Use this constructor to provide a set of default values.  The default values are kept separate
+            to the ones in this instant.
+            </summary>
+            <param name="defaults">A Hashtable that holds a set of defafult key value pairs to
+            return when the requested key has not been set.</param>
+        </member>
+        <member name="M:Kajabity.Tools.Java.JavaProperties.Load(System.IO.Stream)">
+            <summary>
+            Load Java Properties from a stream expecting the format as described in <see cref="T:Kajabity.Tools.Java.JavaPropertyReader"/>.
+            </summary>
+            <param name="streamIn">An input stream to read properties from.</param>
+            <exception cref="T:Kajabity.Tools.Java.ParseException">If the stream source is invalid.</exception>
+        </member>
+        <member name="M:Kajabity.Tools.Java.JavaProperties.Load(System.IO.Stream,System.Text.Encoding)">
+            <summary>
+            Load Java Properties from a stream with the specified encoding and 
+            expecting the format as described in <see cref="T:Kajabity.Tools.Java.JavaPropertyReader"/>.
+            </summary>
+            <param name="streamIn">An input stream to read properties from.</param>
+            <param name="encoding">The stream's encoding.</param>
+        </member>
+        <member name="M:Kajabity.Tools.Java.JavaProperties.Store(System.IO.Stream,System.String)">
+            <summary>
+            Store the contents of this collection of properties to the stream in the format
+            used for Java ".properties" files using an instance of <see cref="T:Kajabity.Tools.Java.JavaPropertyWriter"/>.
+            The keys and values will be minimally escaped to ensure special characters are read back
+            in properly.  Keys are not sorted.  The file will begin with a comment identifying the
+            date - and an additional comment may be included.
+            </summary>
+            <param name="streamOut">An output stream to write the properties to.</param>
+            <param name="comments">Optional additional comment to include at the head of the output.</param>
+        </member>
+        <member name="M:Kajabity.Tools.Java.JavaProperties.GetProperty(System.String)">
+            <summary>
+            Get the value for the specified key value.  If the key is not found, then return the
+            default value - and if still not found, return null.
+            </summary>
+            <param name="key">The key whose value should be returned.</param>
+            <returns>The value corresponding to the key - or null if not found.</returns>
+        </member>
+        <member name="M:Kajabity.Tools.Java.JavaProperties.GetProperty(System.String,System.String)">
+            <summary>
+            Get the value for the specified key value.  If the key is not found, then return the
+            default value - and if still not found, return <c>defaultValue</c>.
+            </summary>
+            <param name="key">The key whose value should be returned.</param>
+            <param name="defaultValue">The default value if the key is not found.</param>
+            <returns>The value corresponding to the key - or null if not found.</returns>
+        </member>
+        <member name="M:Kajabity.Tools.Java.JavaProperties.SetProperty(System.String,System.String)">
+            <summary>
+            Set the value for a property key.  The old value is returned - if any.
+            </summary>
+            <param name="key">The key whose value is to be set.</param>
+            <param name="newValue">The new value off the key.</param>
+            <returns>The original value of the key - as a string.</returns>
+        </member>
+        <member name="M:Kajabity.Tools.Java.JavaProperties.PropertyNames">
+            <summary>
+            Returns an enumerator of all the properties available in this instance - including the
+            defaults.
+            </summary>
+            <returns>An enumarator for all of the keys including defaults.</returns>
+        </member>
+        <member name="M:Kajabity.Tools.Java.JavaProperties.AsString(System.Object)">
+            <summary>
+            A utility method to safely convert an <c>Object</c> to a <c>string</c>.
+            </summary>
+            <param name="o">An Object or null to be returned as a string.</param>
+            <returns>string value of the object - or null.</returns>
+        </member>
+        <member name="T:Kajabity.Tools.Java.JavaPropertyReader">
+            <summary>
+            This class reads Java style properties from an input stream.  
+            </summary>
+        </member>
+        <member name="M:Kajabity.Tools.Java.JavaPropertyReader.#ctor(System.Collections.Hashtable)">
+            <summary>
+            Construct a reader passing a reference to a Hashtable (or JavaProperties) instance
+            where the keys are to be stored.
+            </summary>
+            <param name="hashtable">A reference to a hashtable where the key-value pairs can be stored.</param>
+        </member>
+        <member name="M:Kajabity.Tools.Java.JavaPropertyReader.Parse(System.IO.Stream)">
+            <summary>
+            <para>Load key value pairs (properties) from an input Stream expected to have ISO-8859-1 encoding (code page 28592).  
+            The input stream (usually reading from a ".properties" file) consists of a series of lines (terminated 
+            by \r, \n or \r\n) each a key value pair, a comment or a blank line.</para>
+            
+            <para>Leading whitespace (spaces, tabs, formfeeds) are ignored at the start of any line - and a line that is empty or 
+            contains only whitespace is blank and ignored.</para>
+            
+            <para>A line with the first non-whitespace character is a '#' or '!' is a comment line and the rest of the line is 
+            ignored.</para>
+            
+            <para>If the first non-whitespace character is not '#' or '!' then it is the start of a key.  A key is all the
+            characters up to the first whitespace or a key/value separator - '=' or ':'.</para>
+            
+            <para>The separator is optional.  Any whitespace after the key or after the separator (if present) is ignored.</para>
+            
+            <para>The first non-whitespace character after the separator (or after the key if no separator) begins the value.  
+            The value may include whitespace, separators, or comment characters.</para>
+            
+            <para>Any unicode character may be included in either key or value by using escapes preceded by the escape 
+            character '\'.</para>
+            
+            <para>The following special cases are defined:</para>
+            <code>
+            	'\t' - horizontal tab.
+            	'\f' - form feed.
+            	'\r' - return
+            	'\n' - new line
+            	'\\' - add escape character.
+            
+            	'\ ' - add space in a key or at the start of a value.
+            	'\!', '\#' - add comment markers at the start of a key.
+            	'\=', '\:' - add a separator in a key.
+            </code>
+            
+            <para>Any unicode character using the following escape:</para>
+            <code>
+            	'\uXXXX' - where XXXX represents the unicode character code as 4 hexadecimal digits.
+            </code>
+            
+            <para>Finally, longer lines can be broken by putting an escape at the very end of the line.  Any leading space
+            (unless escaped) is skipped at the beginning of the following line.</para>
+            
+            Examples
+            <code>
+            	a-key = a-value
+            	a-key : a-value
+            	a-key=a-value
+            	a-key a-value
+            </code>
+            
+            <code>
+            	! comment...
+            	# another comment...
+            </code>
+            
+            <para>The above are two examples of comments.</para>
+            <code>
+            	Honk\ Kong = Near China
+            </code>
+            
+            <para>The above shows how to embed a space in a key - key is "Hong Kong", value is "Near China".</para>
+            <code>
+            	a-longer-key-example = a really long value that is \
+            			split over two lines.
+            </code>
+            
+            <para>An example of a long line split into two.</para>
+            </summary>
+            <param name="stream">The input stream that the properties are read from.</param>
+        </member>
+        <member name="M:Kajabity.Tools.Java.JavaPropertyReader.Parse(System.IO.Stream,System.Text.Encoding)">
+            <summary>
+            <para>Load key value pairs (properties) from an input Stream expected to have ISO-8859-1 encoding (code page 28592).  
+            The input stream (usually reading from a ".properties" file) consists of a series of lines (terminated 
+            by \r, \n or \r\n) each a key value pair, a comment or a blank line.</para>
+            
+            <para>Leading whitespace (spaces, tabs, formfeeds) are ignored at the start of any line - and a line that is empty or 
+            contains only whitespace is blank and ignored.</para>
+            
+            <para>A line with the first non-whitespace character is a '#' or '!' is a comment line and the rest of the line is 
+            ignored.</para>
+            
+            <para>If the first non-whitespace character is not '#' or '!' then it is the start of a key.  A key is all the
+            characters up to the first whitespace or a key/value separator - '=' or ':'.</para>
+            
+            <para>The separator is optional.  Any whitespace after the key or after the separator (if present) is ignored.</para>
+            
+            <para>The first non-whitespace character after the separator (or after the key if no separator) begins the value.  
+            The value may include whitespace, separators, or comment characters.</para>
+            
+            <para>Any unicode character may be included in either key or value by using escapes preceded by the escape 
+            character '\'.</para>
+            
+            <para>The following special cases are defined:</para>
+            <code>
+            	'\t' - horizontal tab.
+            	'\f' - form feed.
+            	'\r' - return
+            	'\n' - new line
+            	'\\' - add escape character.
+            
+            	'\ ' - add space in a key or at the start of a value.
+            	'\!', '\#' - add comment markers at the start of a key.
+            	'\=', '\:' - add a separator in a key.
+            </code>
+            
+            <para>Any unicode character using the following escape:</para>
+            <code>
+            	'\uXXXX' - where XXXX represents the unicode character code as 4 hexadecimal digits.
+            </code>
+            
+            <para>Finally, longer lines can be broken by putting an escape at the very end of the line.  Any leading space
+            (unless escaped) is skipped at the beginning of the following line.</para>
+            
+            Examples
+            <code>
+            	a-key = a-value
+            	a-key : a-value
+            	a-key=a-value
+            	a-key a-value
+            </code>
+            
+            <code>
+            	! comment...
+            	# another comment...
+            </code>
+            
+            <para>The above are two examples of comments.</para>
+            <code>
+            	Honk\ Kong = Near China
+            </code>
+            
+            <para>The above shows how to embed a space in a key - key is "Hong Kong", value is "Near China".</para>
+            <code>
+            	a-longer-key-example = a really long value that is \
+            			split over two lines.
+            </code>
+            
+            <para>An example of a long line split into two.</para>
+            </summary>
+            <param name="stream">The input stream that the properties are read from.</param>
+            <param name="encoding">The <see cref="T:System.Text.Encoding">encoding</see> that is used to read the properies file stream.</param>
+        </member>
+        <member name="M:Kajabity.Tools.Java.JavaPropertyReader.ReadCharSafe">
+            <summary>
+            A method to substitute calls to <c>stream.ReadByte()</c>.
+            The <see cref="T:Kajabity.Tools.Java.JavaPropertyReader" /> now uses a <see cref="T:System.IO.BinaryReader"/> to read properties.
+            Unlike a plain stream, the <see cref="T:System.IO.BinaryReader"/> will not return -1 when the stream end is reached,
+            instead an <see cref="T:System.IO.IOException" /> is to be thrown. 
+            <para>
+            In this method we perform a check if the stream is already processed to the end, and return <c>-1</c>.
+            </para>
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="T:Kajabity.Tools.Java.JavaPropertyWriter">
+            <summary>
+            Use this class for writing a set of key value pair strings to an
+            output stream using the Java properties format.
+            </summary>
+        </member>
+        <member name="M:Kajabity.Tools.Java.JavaPropertyWriter.#ctor(System.Collections.Hashtable)">
+            <summary>
+            Construct an instance of this class.
+            </summary>
+            <param name="hashtable">The Hashtable (or JavaProperties) instance
+            whose values are to be written.</param>
+        </member>
+        <member name="M:Kajabity.Tools.Java.JavaPropertyWriter.Write(System.IO.Stream,System.String)">
+            <summary>
+            Write the properties to the output stream.
+            </summary>
+            <param name="stream">The output stream where the properties are written.</param>
+            <param name="comments">Optional comments that are placed at the beginning of the output.</param>
+        </member>
+        <member name="M:Kajabity.Tools.Java.JavaPropertyWriter.escapeKey(System.String)">
+            <summary>
+            Escape the string as a Key with character set ISO-8859-1 -
+            the characters 0-127 are US-ASCII and we will escape any others.  The passed string is Unicode which extends
+            ISO-8859-1 - so all is well.
+            </summary>
+            <param name="s"></param>
+            <returns></returns>
+        </member>
+        <member name="T:Kajabity.Tools.Java.ParseException">
+            <summary>
+            An exception thrown by <see cref="T:Kajabity.Tools.Java.JavaPropertyReader"/> when parsing
+            a properties stream.
+            </summary>
+        </member>
+        <member name="M:Kajabity.Tools.Java.ParseException.#ctor(System.String)">
+            <summary>
+            Construct an exception with an error message.
+            </summary>
+            <param name="message">A descriptive message for the exception</param>
+        </member>
+        <member name="T:ThisAssembly">
+            <summary>Provides access to the current assembly information.</summary>
+        </member>
+        <member name="T:ThisAssembly.Git">
+            <summary>Provides access to the git information for the current assembly.</summary>
+        </member>
+        <member name="F:ThisAssembly.Git.IsDirty">
+            <summary>IsDirty: false</summary>
+        </member>
+        <member name="F:ThisAssembly.Git.IsDirtyString">
+            <summary>IsDirtyString: false</summary>
+        </member>
+        <member name="F:ThisAssembly.Git.RepositoryUrl">
+            <summary>Repository URL: https://devdiv.visualstudio.com/DefaultCollection/DevDiv/_git/android-platform-support</summary>
+        </member>
+        <member name="F:ThisAssembly.Git.Branch">
+            <summary>Branch: d18.0</summary>
+        </member>
+        <member name="F:ThisAssembly.Git.Commit">
+            <summary>Commit: aeacafaea</summary>
+        </member>
+        <member name="F:ThisAssembly.Git.Sha">
+            <summary>Sha: aeacafaea686d3c1d99d6ff9c4232d0a77b69f5c</summary>
+        </member>
+        <member name="F:ThisAssembly.Git.CommitDate">
+            <summary>Commit date: 2025-11-24T14:43:51Z</summary>
+        </member>
+        <member name="F:ThisAssembly.Git.Commits">
+            <summary>Commits on top of base version: 0</summary>
+        </member>
+        <member name="F:ThisAssembly.Git.Tag">
+            <summary>Tag: </summary>
+        </member>
+        <member name="F:ThisAssembly.Git.BaseTag">
+            <summary>Base tag: </summary>
+        </member>
+        <member name="T:ThisAssembly.Git.BaseVersion">
+            <summary>Provides access to the base version information used to determine the <see cref="T:ThisAssembly.Git.SemVer" />.</summary>      
+        </member>
+        <member name="F:ThisAssembly.Git.BaseVersion.Major">
+            <summary>Major: 18</summary>
+        </member>
+        <member name="F:ThisAssembly.Git.BaseVersion.Minor">
+            <summary>Minor: 0</summary>
+        </member>
+        <member name="F:ThisAssembly.Git.BaseVersion.Patch">
+            <summary>Patch: 0</summary>
+        </member>
+        <member name="T:ThisAssembly.Git.SemVer">
+            <summary>Provides access to SemVer information for the current assembly.</summary>
+        </member>
+        <member name="F:ThisAssembly.Git.SemVer.Major">
+            <summary>Major: 18</summary>
+        </member>
+        <member name="F:ThisAssembly.Git.SemVer.Minor">
+            <summary>Minor: 0</summary>
+        </member>
+        <member name="F:ThisAssembly.Git.SemVer.Patch">
+            <summary>Patch: 0</summary>
+        </member>
+        <member name="F:ThisAssembly.Git.SemVer.Label">
+            <summary>Label: </summary>
+        </member>
+        <member name="F:ThisAssembly.Git.SemVer.DashLabel">
+            <summary>Label with dash prefix: </summary>
+        </member>
+        <member name="F:ThisAssembly.Git.SemVer.Source">
+            <summary>Source: Branch</summary>
+        </member>
+    </members>
+</doc>

@@ -1,0 +1,90 @@
+﻿* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    line-height: 20px;
+}
+
+/* button styles are from https://www.figma.com/design/QpHlZj3bX7yVSCpuO4yC0e/Fluent-Visual-Studio-UI-Kit--Dev18-?node-id=5-6733&m=dev*/
+button,
+input[type="button"],
+input[type="submit"],
+input[type="reset"] {
+  color: var(--plugin-color, rgba(0, 0, 0, 0.90));
+  border-radius: var(--M, 4px);
+  padding: var(--PrimitiveXXS, 2px) var(--PrimitiveS, 8px);
+  justify-content: center;
+  align-items: center;
+  gap: var(--PrimitiveXS, 4px);
+  background: var(--Fluent-Shell-Fill-Control-Default, rgba(255, 255, 255, 0.70));
+  stroke-width: 1px;
+  border: 1px solid var(--Fluent-Shell-Stroke-Control-Default, rgba(0, 0, 0, 0.06));
+  cursor: pointer;
+  /* Reset the injected min-width from daytona. Despite the CSS spec saying the value should be 'initial', only 'auto' works for our purposes. */
+  min-width: auto;
+}
+
+button:focus,
+input[type="button"]:focus,
+input[type="submit"]:focus,
+input[type="reset"]:focus {
+  background: var(--Fluent-Shell-Fill-Control-Default, rgba(255, 255, 255, 0.70));
+  border: 1px solid var(--Fluent-Shell-Stroke-Control-Default, rgba(0, 0, 0, 0.06));
+}
+
+button:hover,
+input[type="button"]:hover,
+input[type="submit"]:hover,
+input[type="reset"]:hover {
+  background: var(--Fluent-Shell-Fill-Control-Secondary, rgba(249, 249, 249, 0.50));
+  border: 1px solid var(--Fluent-Shell-Stroke-Control-Default, rgba(0, 0, 0, 0.06));
+}
+
+button:active,
+input[type="button"]:active,
+input[type="submit"]:active,
+input[type="reset"]:active {
+  background: var(--Fluent-Shell-Fill-Control-Tertiary, rgba(249, 249, 249, 0.30));
+  border: 1px solid var(--Fluent-Shell-Stroke-Control-Default, rgba(0, 0, 0, 0.06));
+}
+
+button[disabled],
+input[type="button"][disabled],
+input[type="reset"][disabled],
+input[type="submit"][disabled] {
+  background: var(--Fluent-Shell-Fill-Control-Disabled, rgba(249, 249, 249, 0.30));
+  color: var(--Fluent-Shell-Fill-Text-Disabled, rgba(0, 0, 0, 0.36));
+  border: 1px solid var(--Fluent-Shell-Stroke-Control-Default, rgba(0, 0, 0, 0.06));
+  cursor: default;
+}
+
+/* global constants variable for Fluent UI. */
+:root {
+    /* Corner Radius. VS file: https://devdiv.visualstudio.com/DevDiv/_git/VS?path=/src/env/shell/VSStyles/CornerRadii.cs */
+    --M: 4px;
+    --L: 6px;
+
+    /* Spacing. VS file: https://devdiv.visualstudio.com/DevDiv/_git/VS?path=/src/env/shell/VSStyles/Spacings.cs */
+    --PrimitiveSNudge: 6px;
+    --PrimitiveMNudge: 10px;
+    --PrimitiveXXXS: 1px;
+    --PrimitiveXXS: 2px;
+    --PrimitiveXS: 4px;
+    --PrimitiveS: 8px;
+    --PrimitiveM: 12px;
+    --PrimitiveL: 16px;
+
+    /* Stroke width. VS file: https://devdiv.visualstudio.com/DevDiv/_git/VS?path=/src/env/shell/VSStyles/StrokeWidths.cs */
+    --Thin: 1px;
+    --Thick: 2px;
+
+    /*Sizes. VS file: https://devdiv.visualstudio.com/DevDiv/_git/VS?path=/src/env/shell/VSStyles/Sizes.cs */
+    --ControlMinWidth: 24px;
+    --ControlMinHeight: 24px;
+    --IconS: 16px;
+    --NonClientControlHeight: 30px;
+    --Menu-Item-Min-Width: 180px;
+
+    /* Constants. VS file: https://devdiv.visualstudio.com/DevDiv/_git/VS?path=/src/env/shell/VSStyles/ShellConstants.cs */
+    --Flyout-Margin: 3px;
+}

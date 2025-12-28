@@ -1,0 +1,8 @@
+{
+  "host": "dotnet",
+  "version": "1.0",
+  "entryPoint": {
+    "assemblyPath": "Microsoft.VisualStudio.Copilot.Service.dll",
+    "fullClassName": "Microsoft.VisualStudio.Conversations.Service.Mcp.McpServiceFactory"
+  }
+}

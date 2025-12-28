@@ -1,0 +1,45 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ImageManifest xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns="http://schemas.microsoft.com/VisualStudio/ImageManifestSchema/2014">
+  <Symbols>
+    <String Name="Resources" Value="/Microsoft.UpgradeAssistant.Agents.VS;Component/Resources" />
+    <Guid Name="ModernizationMonikers" Value="{8BE31547-4AF4-4386-9379-87B47917D75A}" />
+    <ID Name="MigrateAzure" Value="1" />
+    <ID Name="UpdateDotNet" Value="2" />
+    <ID Name="UpgradeCpp" Value="3" />
+    <ID Name="UpgradeTypeScript" Value="4" />
+    <ID Name="GitHubCopilotAppModernization" Value="5" />
+  </Symbols>
+  <Images>
+    <Image Guid="$(ModernizationMonikers)" ID="$(MigrateAzure)">
+      <Source Uri="$(Resources)/Migrate_Azure.png">
+        <Size Value="16" />
+      </Source>
+      <Source Uri="$(Resources)/Migrate_Azure.xaml" />
+    </Image>
+    <Image Guid="$(ModernizationMonikers)" ID="$(UpdateDotNet)">
+      <Source Uri="$(Resources)/Update_DotNET.png">
+        <Size Value="16" />
+      </Source>
+      <Source Uri="$(Resources)/Update_DotNET.xaml" />
+    </Image>
+    <Image Guid="$(ModernizationMonikers)" ID="$(UpgradeCpp)">
+      <Source Uri="$(Resources)/Upgrade_CPP.png">
+        <Size Value="16" />
+      </Source>
+      <Source Uri="$(Resources)/Upgrade_CPP.xaml" />
+    </Image>
+    <Image Guid="$(ModernizationMonikers)" ID="$(UpgradeTypeScript)">
+      <Source Uri="$(Resources)/Upgrade_TypeScript.png">
+        <Size Value="16" />
+      </Source>
+      <Source Uri="$(Resources)/Upgrade_TypeScript.xaml" />
+    </Image>
+    <Image Guid="$(ModernizationMonikers)" ID="$(GitHubCopilotAppModernization)">
+      <Source Uri="$(Resources)/GitHubCopilotAppModernization.16.16.png">
+        <Size Value="16" />
+      </Source>
+      <Source Uri="$(Resources)/GitHubCopilotAppModernization.xaml" />
+    </Image>
+  </Images>
+  <ImageLists />
+</ImageManifest>

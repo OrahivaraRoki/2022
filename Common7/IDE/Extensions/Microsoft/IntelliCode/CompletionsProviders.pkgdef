@@ -1,0 +1,6 @@
+﻿[$RootKey$\CodeCompletionsSettings\SuggestionProviders\IntelliCode]
+"ID"="intellicode"
+"OnByDefault"=dword:00000001
+"Name"="@CodeCompletionsProvidersIntelliCodeEnumLabel;{237bde42-2754-4b15-adbd-0b6cece84300}"
+"Order"=dword:00000003
+"LegacySettingsStoreMoniker"="Microsoft.VisualStudio.IntelliCode.ShowIntellicodeCompletions"

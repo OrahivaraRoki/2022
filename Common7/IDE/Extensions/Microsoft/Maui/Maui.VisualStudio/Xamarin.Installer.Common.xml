@@ -1,0 +1,275 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Xamarin.Installer.Common</name>
+    </assembly>
+    <members>
+        <member name="T:Xamarin.Installer.Common.Properties.Resources">
+            <summary>
+              A strongly-typed resource class, for looking up localized strings, etc.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Installer.Common.Properties.Resources.ResourceManager">
+            <summary>
+              Returns the cached ResourceManager instance used by this class.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Installer.Common.Properties.Resources.Culture">
+            <summary>
+              Overrides the current thread's CurrentUICulture property for all
+              resource lookups using this strongly typed resource class.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Installer.Common.Properties.Resources.UnableToDownloadUpdate">
+            <summary>
+              Looks up a localized string similar to Unable to download update..
+            </summary>
+        </member>
+        <member name="P:Xamarin.Installer.Common.Properties.Resources.UrlFormatInvalid">
+            <summary>
+              Looks up a localized string similar to URL format of the update is invalid..
+            </summary>
+        </member>
+        <member name="P:Xamarin.Installer.Common.Properties.Resources.UrlSchemeNotSupported">
+            <summary>
+              Looks up a localized string similar to URL scheme of the update is not supported..
+            </summary>
+        </member>
+        <member name="T:Xamarin.Installer.Common.IHelpers">
+            <summary>
+            Interface to be implemented by the client code to help the installer perform certain tasks that
+            may be implemented differently in different environments (e.g. Unified Installer vs IDE vs MSBuild
+            targets in Xamarin.Android)
+            </summary>
+        </member>
+        <member name="P:Xamarin.Installer.Common.IHelpers.IsArm64">
+            <summary>
+            Returns <c>true</c> if the app is running on ARM64 machine
+            </summary>
+        </member>
+        <member name="P:Xamarin.Installer.Common.IHelpers.Is64BitOS">
+            <summary>
+            Returns <c>true</c> if the current OS is a 64-bit one
+            </summary>
+        </member>
+        <member name="P:Xamarin.Installer.Common.IHelpers.HomeDirectory">
+            <summary>
+            Gets the home directory of the current user.
+            </summary>
+            <value>Home directory of the current user</value>
+        </member>
+        <member name="P:Xamarin.Installer.Common.IHelpers.UserName">
+            <summary>
+            Gets the name of the current user.
+            </summary>
+            <value>The name of the current user.</value>
+        </member>
+        <member name="P:Xamarin.Installer.Common.IHelpers.IsCaseSensitiveFileSystem">
+            <summary>
+            Gets a value indicating the current OS has case-sensitive (or case-aware) file systems
+            </summary>
+            <value><c>true</c> if the current OS has case sensitive file systems; otherwise, <c>false</c>.</value>
+        </member>
+        <member name="M:Xamarin.Installer.Common.IHelpers.IsSpecialFile(System.String)">
+            <summary>
+            Determine whether the file at <paramref name="filePath"/> exists and is a special file
+            (e.g. a paging file on Windows or a character device on Unix)
+            </summary>
+            <param name="filePath">Path to the file</param>
+            <returns><c>true</c> if file is a special one, <c>false</c> otherwise</returns>
+        </member>
+        <member name="M:Xamarin.Installer.Common.IHelpers.CopySpecialFile(System.String,System.String)">
+            <summary>
+            Copy a special file (such as Windows paging file or Unix character device) from
+            <paramref name="source"/> to <paramref name="target"/>
+            </summary>
+            <param name="source">Source file</param>
+            <param name="target">Destination file</param>
+        </member>
+        <member name="M:Xamarin.Installer.Common.IHelpers.GetUrlContentLength(System.Uri)">
+            <summary>
+            Attempt to determine the content length of the resource at the <paramref name="url"/> URL.
+            </summary>
+            <param name="url">URL to obtain content length of</param>
+            <returns>The resource's content length. 0 should be returned if an error accessing the URL occurs.</returns>
+        </member>
+        <member name="M:Xamarin.Installer.Common.IHelpers.Unzip(System.String,System.String,System.String)">
+            <summary>
+            Unzip the archive found at the path pointed to by <paramref name="archivePath"/> placing its contents in the
+            directory indicated by <paramref name="baseDirectory"/>. If <paramref name="fileOwnerName"/> is specified, the
+            extracted files will be owned by that user.
+            </summary>
+            <remarks>The <paramref name="archivePath"/> archive is will contain a single top-level directory which should be located by
+            the unzipper and used, in combination with <paramref name="baseDirectory"/>, as the return value of this method.</remarks>
+            <param name="baseDirectory">Top-level directory in which to unpack the archive</param>
+            <param name="archivePath">Path to the compressed archive</param>
+            <param name="fileOwnerName">Owner of the unpacked content</param>
+            <returns>Path to the root directory of the *unpacked* content</returns>
+        </member>
+        <member name="M:Xamarin.Installer.Common.IHelpers.Unzip(System.String,System.String,System.String,Xamarin.Installer.Common.InstallationProgressEventArgs.InstallationProgressActionDelegate)">
+            <summary>
+            Unzip the archive found at the path pointed to by <paramref name="archivePath"/> placing its contents in the
+            directory indicated by <paramref name="baseDirectory"/>. If <paramref name="fileOwnerName"/> is specified, the
+            extracted files will be owned by that user.
+            </summary>
+            <remarks>The <paramref name="archivePath"/> archive is will contain a single top-level directory which should be located by
+            the unzipper and used, in combination with <paramref name="baseDirectory"/>, as the return value of this method.</remarks>
+            <param name="baseDirectory">Top-level directory in which to unpack the archive</param>
+            <param name="archivePath">Path to the compressed archive</param>
+            <param name="fileOwnerName">Owner of the unpacked content</param>
+            <param name="progressCallback"></param>
+            <returns>Path to the root directory of the *unpacked* content</returns>
+        </member>
+        <member name="M:Xamarin.Installer.Common.IHelpers.DownloadToString(System.Uri,System.String@)">
+            <summary>
+            Download contents of the given <paramref name="url"/> and place it in the <paramref name="output"/> string
+            </summary>
+            <returns><c>true</c>, if download was successful, <c>false</c> otherwise.</returns>
+            <param name="url">URL to download from</param>
+            <param name="output">Output string</param>
+        </member>
+        <member name="M:Xamarin.Installer.Common.IHelpers.URLExists(System.Uri)">
+            <summary>
+            Checks whether web resource pointed to by <paramref name="url"/> exists.
+            </summary>
+            <returns><c>true</c>, if URL exists, <c>false</c> otherwise.</returns>
+            <param name="url">URL to check the existence of</param>
+        </member>
+        <member name="M:Xamarin.Installer.Common.IHelpers.GetRegistryKeyValue(System.String,System.String,System.Boolean)">
+            <summary>
+            Gets the registry key value. On platforms other than Windows it should return an empty string.
+            </summary>
+            <returns>The registry key value or empty string on platforms other than Windows.</returns>
+            <param name="subKeyPath">Sub key path.</param>
+            <param name="keyName">Key name.</param>
+            <param name="check64Node">If set to <c>true</c> check the 32-bit registry hive on 64-bit windows.</param>
+        </member>
+        <member name="M:Xamarin.Installer.Common.IHelpers.GetString(System.String)">
+            <summary>
+            Look up translation of the provided string.
+            </summary>
+            <returns>Translated string</returns>
+            <param name="s">String to look up translation of</param>
+        </member>
+        <member name="M:Xamarin.Installer.Common.IHelpers.GetPluralString(System.String,System.String,System.Int32)">
+            <summary>
+            Look up translation of the provided string, for strings which include numerals.
+            </summary>
+            <returns>Translated string</returns>
+            <param name="s">String to look up translation of, singular form</param>
+            <param name="p">String to look up translation of, plural form</param>
+            <param name="n">integer used to select plural or singular form of the string</param>
+        </member>
+        <member name="M:Xamarin.Installer.Common.IHelpers.GetProperty(System.String,System.String)">
+            <summary>
+            Gets existing property value by its key
+            </summary>
+            <param name="key">Property key</param>
+            <param name="defaultValue">Default value</param>
+            <returns>Property value or <c>defaultValue</c></returns>
+        </member>
+        <member name="M:Xamarin.Installer.Common.IHelpers.SetProperty(System.String,System.String)">
+            <summary>
+            Sets a new property or updates an existing one
+            </summary>
+            <param name="key">Property key</param>
+            <param name="value">Property value</param>
+        </member>
+        <member name="T:Xamarin.Installer.Common.InstallationProgressEventArgs">
+            <summary>
+            Passed as the argument to the the <see cref="!:AndroidSDKInstaller.InstallationProgress"/> event
+            handler.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Installer.Common.InstallationProgressEventArgs.Message">
+            <summary>
+            Installation progress message
+            </summary>
+        </member>
+        <member name="P:Xamarin.Installer.Common.InstallationProgressEventArgs.Progress">
+            <summary>
+            Progress is in range 0f .. 100f
+            </summary>
+        </member>
+        <member name="P:Xamarin.Installer.Common.InstallationProgressEventArgs.IsInitialEvent">
+            <summary>
+            This is True for the very start of a component installation
+            </summary>
+        </member>
+        <member name="T:Xamarin.Installer.Common.InstallationProgressEventArgs.InstallationProgressActionDelegate">
+            <summary>
+            Definition for progress callback
+            </summary>
+            <param name="progress"></param>
+        </member>
+        <member name="T:ThisAssembly">
+            <summary>Provides access to the current assembly information.</summary>
+        </member>
+        <member name="T:ThisAssembly.Git">
+            <summary>Provides access to the git information for the current assembly.</summary>
+        </member>
+        <member name="F:ThisAssembly.Git.IsDirty">
+            <summary>IsDirty: false</summary>
+        </member>
+        <member name="F:ThisAssembly.Git.IsDirtyString">
+            <summary>IsDirtyString: false</summary>
+        </member>
+        <member name="F:ThisAssembly.Git.RepositoryUrl">
+            <summary>Repository URL: https://devdiv.visualstudio.com/DefaultCollection/DevDiv/_git/android-platform-support</summary>
+        </member>
+        <member name="F:ThisAssembly.Git.Branch">
+            <summary>Branch: d18.0</summary>
+        </member>
+        <member name="F:ThisAssembly.Git.Commit">
+            <summary>Commit: aeacafaea</summary>
+        </member>
+        <member name="F:ThisAssembly.Git.Sha">
+            <summary>Sha: aeacafaea686d3c1d99d6ff9c4232d0a77b69f5c</summary>
+        </member>
+        <member name="F:ThisAssembly.Git.CommitDate">
+            <summary>Commit date: 2025-11-24T14:43:51Z</summary>
+        </member>
+        <member name="F:ThisAssembly.Git.Commits">
+            <summary>Commits on top of base version: 0</summary>
+        </member>
+        <member name="F:ThisAssembly.Git.Tag">
+            <summary>Tag: </summary>
+        </member>
+        <member name="F:ThisAssembly.Git.BaseTag">
+            <summary>Base tag: </summary>
+        </member>
+        <member name="T:ThisAssembly.Git.BaseVersion">
+            <summary>Provides access to the base version information used to determine the <see cref="T:ThisAssembly.Git.SemVer" />.</summary>      
+        </member>
+        <member name="F:ThisAssembly.Git.BaseVersion.Major">
+            <summary>Major: 18</summary>
+        </member>
+        <member name="F:ThisAssembly.Git.BaseVersion.Minor">
+            <summary>Minor: 0</summary>
+        </member>
+        <member name="F:ThisAssembly.Git.BaseVersion.Patch">
+            <summary>Patch: 0</summary>
+        </member>
+        <member name="T:ThisAssembly.Git.SemVer">
+            <summary>Provides access to SemVer information for the current assembly.</summary>
+        </member>
+        <member name="F:ThisAssembly.Git.SemVer.Major">
+            <summary>Major: 18</summary>
+        </member>
+        <member name="F:ThisAssembly.Git.SemVer.Minor">
+            <summary>Minor: 0</summary>
+        </member>
+        <member name="F:ThisAssembly.Git.SemVer.Patch">
+            <summary>Patch: 0</summary>
+        </member>
+        <member name="F:ThisAssembly.Git.SemVer.Label">
+            <summary>Label: </summary>
+        </member>
+        <member name="F:ThisAssembly.Git.SemVer.DashLabel">
+            <summary>Label with dash prefix: </summary>
+        </member>
+        <member name="F:ThisAssembly.Git.SemVer.Source">
+            <summary>Source: Branch</summary>
+        </member>
+    </members>
+</doc>

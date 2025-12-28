@@ -1,0 +1,8 @@
+﻿{
+  "host": "dotnet",
+  "entryPoint": {
+    "assemblyPath": "Microsoft.VisualStudio.CoverageServices.dll",
+    "fullClassName": "Microsoft.VisualStudio.CoverageServices.CollectionServiceFactory"
+  },
+  "versionRange": "[1.0, 3.0]"
+}

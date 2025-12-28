@@ -1,0 +1,52 @@
+/* Figma for combo box: https://www.figma.com/design/QpHlZj3bX7yVSCpuO4yC0e/Fluent-Visual-Studio-UI-Kit--Dev18-?node-id=11518-70678&m=dev */
+
+#dropdown-button {
+    position: relative;
+    padding-left: 6px;
+    display: flex;
+    align-items: center;
+    gap: var(--PrimitiveXS, 4px);
+    border-radius: var(--M, 4px);
+    color: var(--Fluent-Shell-Fill-Text-Disabled, rgba(0, 0, 0, 0.36));
+    background: var(--Fluent-Shell-Fill-Control-Default, rgba(249, 249, 249, 0.50));
+    border: 1px solid var(--Fluent-Shell-Stroke-Control-Default, rgba(0, 0, 0, 0.06));
+}
+
+#dropdown-button:enabled {
+        color: var(--plugin-color, rgba(0, 0, 0, 0.90));
+    }
+
+        #dropdown-button:enabled:hover {
+            background: var(--Fluent-Shell-Fill-Control-Secondary, rgba(249, 249, 249, 0.50));
+            border: 1px solid var(--Fluent-Shell-Stroke-Control-Default, rgba(0, 0, 0, 0.06));
+            color: var(--plugin-color, rgba(0, 0, 0, 0.90));
+        }
+
+        #dropdown-button:enabled:active {
+            color: var(--Fluent-Shell-Fill-Text-Secondary, rgba(0, 0, 0, 0.62));
+            background: var(--Fluent-Shell-Fill-Control-Tertiary, rgba(249, 249, 249, 0.30));
+            border: 1px solid var(--Fluent-Shell-Stroke-Control-Default, rgba(0, 0, 0, 0.06));
+        }
+
+        #dropdown-button:enabled.notDefault {
+            border: var(--Thin, 1px) solid var(--Fluent-Shell-Fill-Accent-Default, #5649B0);
+        }
+
+#dropdown-button > #dropDownButtonImage {
+    width: var(--IconS, 16px);
+    height: var(--IconS, 16px);
+    background-repeat: no-repeat;
+    flex-shrink: 0;
+}
+
+#dropdown-button:disabled > #dropDownButtonImage {
+    opacity: 0.25;
+}
+
+#dropdown-button > .icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--IconS, 16px);
+    height: var(--IconS, 16px);
+}

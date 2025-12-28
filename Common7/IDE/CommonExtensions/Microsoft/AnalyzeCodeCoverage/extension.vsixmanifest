@@ -1,0 +1,22 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<PackageManifest Version="2.0.0" xmlns="http://schemas.microsoft.com/developer/vsx-schema/2011" xmlns:d="http://schemas.microsoft.com/developer/vsx-schema-design/2011">
+  <Metadata>
+    <Identity Id="CodeCoverage.Microsoft.f47a268a-bba9-442d-ac61-eef97f906458" Version="1.0" Language="en-US" Publisher="Microsoft" />
+    <DisplayName>Analyze Code Coverage</DisplayName>
+    <Description>Analyze Code Coverage.</Description>
+    <AllowClientRole>true</AllowClientRole>
+  </Metadata>
+  <Installation SystemComponent="true">
+    <InstallationTarget Id="Microsoft.VisualStudio.Enterprise" Version="[18.0, 19.0)" />
+  </Installation>
+  <Prerequisites>
+    <Prerequisite Id="Microsoft.VisualStudio.Component.CoreEditor" Version="[18.0,19.0)" DisplayName="Visual Studio core editor" />
+  </Prerequisites>
+  <Assets>
+    <Asset Type="Microsoft.VisualStudio.VsPackage" Path="Microsoft.VisualStudio.TestWindow.CodeCoverage.pkgdef" />
+    <Asset Type="Microsoft.VisualStudio.MefComponent" Path="Microsoft.VisualStudio.TestWindow.CodeCoverage.dll" />
+    <Asset Type="Microsoft.VisualStudio.MefComponent" Path="Microsoft.CodeCoverage.VisualStudio.Extension.dll" />
+    <Asset Type="Microsoft.ServiceHub.Service" Path="Services\Microsoft.VisualStudio.CollectionService.ServiceHub.Service.json" />
+    <Asset Type="Microsoft.ServiceHub.Service" Path="Services\Microsoft.VisualStudio.ReportService.ServiceHub.Service.json" />
+  </Assets>
+</PackageManifest>

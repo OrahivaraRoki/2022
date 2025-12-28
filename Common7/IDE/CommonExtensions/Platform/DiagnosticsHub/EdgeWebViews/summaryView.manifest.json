@@ -1,0 +1,58 @@
+﻿{
+  "start_url": "CommonExtensions\\Platform\\DiagnosticsHub\\EdgeWebViews\\summaryView.html",
+  "domain": "http://microsoft.com",
+  "name": "SummaryView",
+  "browserHostVersion": "2.0",
+  "use_css_variables": true,
+  "resource_aliases": {
+  },
+  "vs": {
+    "theme_token_aliases": {
+      "Fluent-Shell-Stroke-Control-Transparent": {
+        "category": "73708ded-2d56-4aad-b8eb-73b20d3f4bff",
+        "key_type": "BackgroundColor",
+        "name": "ControlStrokeTransparent"
+      },
+      "Fluent-Shell-Stroke-Divider-Default": {
+        "category": "73708ded-2d56-4aad-b8eb-73b20d3f4bff",
+        "key_type": "BackgroundColor",
+        "name": "DividerStrokeDefault"
+      },
+      "Fluent-Shell-Fill-Subtle-Secondary": {
+        "category": "73708ded-2d56-4aad-b8eb-73b20d3f4bff",
+        "key_type": "BackgroundColor",
+        "name": "SubtleFillSecondary"
+      },
+      "Fluent-Shell-Fill-Subtle-Tertiary": {
+        "category": "73708ded-2d56-4aad-b8eb-73b20d3f4bff",
+        "key_type": "BackgroundColor",
+        "name": "SubtleFillTertiary"
+      },
+      "Fluent-Shell-Fill-Accent-Default": {
+        "category": "73708ded-2d56-4aad-b8eb-73b20d3f4bff",
+        "key_type": "BackgroundColor",
+        "name": "AccentFillDefault"
+      },
+      "Fluent-Shell-Fill-Text-Disabled": {
+        "category": "73708ded-2d56-4aad-b8eb-73b20d3f4bff",
+        "key_type": "BackgroundColor",
+        "name": "TextFillDisabled"
+      },
+      "Fluent-Shell-Fill-Text-Secondary": {
+        "category": "73708ded-2d56-4aad-b8eb-73b20d3f4bff",
+        "key_type": "BackgroundColor",
+        "name": "TextFillSecondary"
+      },
+      "Fluent-Shell-Stroke-Control-Default": {
+        "category": "73708ded-2d56-4aad-b8eb-73b20d3f4bff",
+        "key_type": "BackgroundColor",
+        "name": "ControlStrokeDefault"
+      },
+      "Fluent-Shell-Fill-Control-Default": {
+        "category": "73708ded-2d56-4aad-b8eb-73b20d3f4bff",
+        "key_type": "BackgroundColor",
+        "name": "ControlFillDefault"
+      }
+    }
+  }
+}

@@ -1,0 +1,11 @@
+﻿[$RootKey$\CodeCompletionsSettings\SuggestionProviders\CopilotNES]
+"ID"="copilot-nes"
+"OnByDefault"=dword:00000000
+"Name"="@CodeCompletionsProviderEnumLabelCopilotNES;{b1b98b90-307b-42ec-8931-03d92f5e13cd}"
+"Order"=dword:00000002
+[$RootKey$\CodeCompletionsSettings\SuggestionProviders\CopilotCompletions]
+"ID"="copilot-completions"
+"OnByDefault"=dword:00000001
+"Name"="@CodeCompletionsProviderEnumLabelCopilotCompletions;{b1b98b90-307b-42ec-8931-03d92f5e13cd}"
+"Order"=dword:00000001
+"LegacySettingsStoreMoniker"="Microsoft.VisualStudio.Conversations.AreCopilotCompletionsEnabled"

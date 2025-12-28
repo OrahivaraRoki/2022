@@ -1,0 +1,31 @@
+<PackageManifest Version="2.0.0" xmlns="http://schemas.microsoft.com/developer/vsx-schema/2011">
+  <Metadata>
+    <Identity Id="Microsoft.Modernization.UpgradeAssistant" Version="1.0.785.44033" Language="en-US" Publisher="Microsoft" />
+    <DisplayName>.NET Upgrade Assistant</DisplayName>
+    <Description xml:space="preserve">.NET Upgrade Assistant is a tool that is designed to assist users with modernizing .NET applications.</Description>
+    <License>LICENSE.md</License>
+    <Icon>dotnet-logo.png</Icon>
+    <PreviewImage>dotnet-logo.png</PreviewImage>
+    <Tags>Upgrade;Assistant;Web;Migrations;ASP.NET;ASP.NET Core;.NET</Tags>
+  </Metadata>
+  <Installation InstalledByMsi="false" AllUsers="false" SystemComponent="true" Experimental="false">
+    <InstallationTarget Id="Microsoft.VisualStudio.Community" Version="[17.3, 18.0)">
+      <ProductArchitecture>amd64</ProductArchitecture>
+    </InstallationTarget>
+    <InstallationTarget Id="Microsoft.VisualStudio.Community" Version="[17.3, 18.0)">
+      <ProductArchitecture>arm64</ProductArchitecture>
+    </InstallationTarget>
+  </Installation>
+  <Prerequisites>
+    <Prerequisite Id="Microsoft.VisualStudio.Component.CoreEditor" Version="[17.0,18.0)" DisplayName="Visual Studio core editor" />
+  </Prerequisites>
+  <Assets>
+    <Asset Type="Microsoft.VisualStudio.MefComponent" Path="Microsoft.UpgradeAssistant.dll" />
+    <Asset Type="Microsoft.VisualStudio.MefComponent" Path="Microsoft.UpgradeAssistant.Impl.dll" />
+    <Asset Type="Microsoft.VisualStudio.MefComponent" Path="Microsoft.UpgradeAssistant.VS.dll" />
+    <Asset Type="Microsoft.VisualStudio.MefComponent" Path="Microsoft.IntelliCode.Transformations.Upgrade.dll" />
+    <Asset Type="Microsoft.VisualStudio.VsPackage" Path="Microsoft.UpgradeAssistant.VS.pkgdef" />
+    <Asset Type="Microsoft.ServiceHub.Service" Path="ServiceHub\Services\Microsoft.UpgradeAssistant.NuGetClientService.ServiceHub.Service.json" />
+    <Asset Type="Microsoft.VisualStudio.VsPackage" Path="ServiceHub\Services\Microsoft.UpgradeAssistant.VS.Services.pkgdef" />
+  </Assets>
+</PackageManifest>

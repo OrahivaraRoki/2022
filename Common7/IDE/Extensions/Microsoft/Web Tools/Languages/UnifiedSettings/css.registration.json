@@ -1,0 +1,249 @@
+﻿// Comments are allowed in this file, both // style and /* */ style
+// Update "CacheTag" in src\Languages\html\VS\Microsoft.WebTools.Languages.Html.VS.pkgdef if this file is modified,
+{
+  "properties": {
+    "languages.css.advanced.formatting.colorPickerFormat": {
+      "type": "string",
+      "title": "@Settings_ColorPickerFormat;{CF49EC7D-92B1-4BBD-9254-9CC13978E82E}",
+      "default": "rgb-hex6",
+      "enum": [
+        "rgb",
+        "rgb-hex6",
+        "rgb-hex3",
+        "hsl",
+        "rgba-hex8",
+        "rgba-hex4",
+        "rgb-whitespace",
+        "hsl-whitespace"
+      ],
+      "enumItemLabels": [
+        "@Settings_ColorFormatRgb;{CF49EC7D-92B1-4BBD-9254-9CC13978E82E}",
+        "@Settings_ColorFormatRgbHex6;{CF49EC7D-92B1-4BBD-9254-9CC13978E82E}",
+        "@Settings_ColorFormatRgbHex3;{CF49EC7D-92B1-4BBD-9254-9CC13978E82E}",
+        "@Settings_ColorFormatHsl;{CF49EC7D-92B1-4BBD-9254-9CC13978E82E}",
+        "@Settings_ColorFormatRgbaHex8;{CF49EC7D-92B1-4BBD-9254-9CC13978E82E}",
+        "@Settings_ColorFormatRgbaHex4;{CF49EC7D-92B1-4BBD-9254-9CC13978E82E}",
+        "@Settings_ColorFormatRgbWhitespace;{CF49EC7D-92B1-4BBD-9254-9CC13978E82E}",
+        "@Settings_ColorFormatHslWhitespace;{CF49EC7D-92B1-4BBD-9254-9CC13978E82E}"
+      ],
+      "description": "@Settings_ColorPickerFormat_Description;{CF49EC7D-92B1-4BBD-9254-9CC13978E82E}",
+      "migration": {
+        "enumIntegerToString": {
+          "input": {
+            "store": "SettingsManager",
+            "path": "TextEditor.CSS.Specific.ColorPickerFormatInternal"
+          },
+          // Some of these are not showed to the users but are used internally (Unknown, Hsb, Name),
+          "map": [
+            {
+              "result": "Unknown",
+              "match": 0
+            },
+            {
+              "result": "rgb",
+              "match": 1
+            },
+            {
+              "result": "rgb-hex6",
+              "match": 2
+            },
+            {
+              "result": "rgb-hex3",
+              "match": 3
+            },
+            {
+              "result": "Hsb",
+              "match": 4
+            },
+            {
+              "result": "hsl",
+              "match": 5
+            },
+            {
+              "result": "Name",
+              "match": 6
+            },
+            {
+              "result": "rgba-hex8",
+              "match": 7
+            },
+            {
+              "result": "rgba-hex4",
+              "match": 8
+            },
+            {
+              "result": "rgb-whitespace",
+              "match": 9
+            },
+            {
+              "result": "hsl-whitespace",
+              "match": 10
+            }
+          ]
+        }
+      }
+    },
+    "languages.css.advanced.formatting.bracePositionStyle": {
+      "type": "string",
+      "title": "@Settings_BracePositionStyle;{CF49EC7D-92B1-4BBD-9254-9CC13978E82E}",
+      "default": "semi-expanded",
+      "enum": ["compact", "semi-expanded", "expanded"],
+      "enumItemLabels": [
+        "@Settings_BracePositionCompact;{CF49EC7D-92B1-4BBD-9254-9CC13978E82E}",
+        "@Settings_BracePositionSemiExpanded;{CF49EC7D-92B1-4BBD-9254-9CC13978E82E}",
+        "@Settings_BracePositionExpanded;{CF49EC7D-92B1-4BBD-9254-9CC13978E82E}"
+      ],
+      "description": "@Settings_BracePositionStyle_Description;{CF49EC7D-92B1-4BBD-9254-9CC13978E82E}",
+      "migration": {
+        "enumIntegerToString": {
+          "input": {
+            "store": "SettingsManager",
+            "path": "TextEditor.CSS.Specific.BracePositionStyleInternal"
+          },
+          "map": [
+            {
+              "result": "compact",
+              "match": 0
+            },
+            {
+              "result": "semi-expanded",
+              "match": 1
+            },
+            {
+              "result": "expanded",
+              "match": 2
+            }
+          ]
+        }
+      }
+    },
+    "languages.css.advanced.formatting.hierarchicalIndent": {
+      "type": "boolean",
+      "title": "@Settings_HierarchicalIndent;{CF49EC7D-92B1-4BBD-9254-9CC13978E82E}",
+      "default": true,
+      "description": "@Settings_HierarchicalIndent_Descriptions;{CF49EC7D-92B1-4BBD-9254-9CC13978E82E}",
+      "migration": {
+        "pass": {
+          "input": {
+            "store": "SettingsManager",
+            "path": "TextEditor.CSS.Specific.HierarchicalIndentInternal"
+          }
+        }
+      }
+    },
+    "languages.css.advanced.formatting.autoFormat": {
+      "type": "boolean",
+      "title": "@Settings_AutoFormat;{CF49EC7D-92B1-4BBD-9254-9CC13978E82E}",
+      "default": true,
+      "description": "@Settings_AutoFormat_Description;{CF49EC7D-92B1-4BBD-9254-9CC13978E82E}",
+      "migration": {
+        "pass": {
+          "input": {
+            "store": "SettingsManager",
+            "path": "TextEditor.CSS.Specific.AutoFormatInternal"
+          }
+        }
+      }
+    },
+    "languages.css.advanced.formatting.formatOnPaste": {
+      "type": "boolean",
+      "title": "@Settings_FormatOnPaste;{CF49EC7D-92B1-4BBD-9254-9CC13978E82E}",
+      "default": true,
+      "description": "@Settings_FormatOnPaste_Description;{CF49EC7D-92B1-4BBD-9254-9CC13978E82E}",
+      "migration": {
+        "pass": {
+          "input": {
+            "store": "SettingsManager",
+            "path": "TextEditor.CSS.Specific.FormatOnPasteInternal"
+          }
+        }
+      }
+    },
+    "languages.css.advanced.validation.enableValidation": {
+      "type": "boolean",
+      "title": "@Settings_EnableValidation;{CF49EC7D-92B1-4BBD-9254-9CC13978E82E}",
+      "default": true,
+      "description": "@Settings_EnableValidation_Description;{CF49EC7D-92B1-4BBD-9254-9CC13978E82E}",
+      "migration": {
+        "pass": {
+          "input": {
+            "store": "SettingsManager",
+            "path": "TextEditor.CSS.Specific.EnableValidation"
+          }
+        }
+      }
+    },
+    "languages.css.advanced.validation.errorsAsWarnings": {
+      "type": "boolean",
+      "title": "@Settings_ShowErrorsAsWarnings;{CF49EC7D-92B1-4BBD-9254-9CC13978E82E}",
+      "default": true,
+      "description": "@Settings_ShowErrorsAsWarnings_Description;{CF49EC7D-92B1-4BBD-9254-9CC13978E82E}",
+      "enableWhen": "${config:languages.css.advanced.validation.enableValidation}=='true'",
+      "migration": {
+        "pass": {
+          "input": {
+            "store": "SettingsManager",
+            "path": "TextEditor.CSS.Specific.ShowErrorsAsWarnings"
+          }
+        }
+      }
+    },
+    "languages.css.advanced.validation.detectUnknownProperties": {
+      "type": "boolean",
+      "title": "@Settings_Css_DetectUnknownProperties;{CF49EC7D-92B1-4BBD-9254-9CC13978E82E}",
+      "description": "@Settings_Css_DetectUnknownProperties_Description;{CF49EC7D-92B1-4BBD-9254-9CC13978E82E}",
+      "default": true,
+      "enableWhen": "${config:languages.css.advanced.validation.enableValidation}=='true'",
+      "migration": {
+        "pass": {
+          "input": {
+            "store": "SettingsManager",
+            "path": "TextEditor.CSS.Specific.DetectUnknownProperties"
+          }
+        }
+      }
+    },
+    "languages.css.advanced.validation.detectInvalidValues": {
+      "type": "boolean",
+      "title": "@Settings_Css_DetectInvalidValues;{CF49EC7D-92B1-4BBD-9254-9CC13978E82E}",
+      "default": true,
+      "description": "@Settings_Css_DetectInvalidValues_Description;{CF49EC7D-92B1-4BBD-9254-9CC13978E82E}",
+      "enableWhen": "${config:languages.css.advanced.validation.enableValidation}=='true'",
+      "migration": {
+        "pass": {
+          "input": {
+            "store": "SettingsManager",
+            "path": "TextEditor.CSS.Specific.DetectInvalidValues"
+          }
+        }
+      }
+    },
+    "languages.css.advanced.validation.detectInvalidVendorSpecificItems": {
+      "type": "boolean",
+      "title": "@Settings_Css_DetectInvalidVendorSpecificItems;{CF49EC7D-92B1-4BBD-9254-9CC13978E82E}",
+      "default": true,
+      "description": "@Settings_Css_DetectInvalidVendorSpecificItems_Description;{CF49EC7D-92B1-4BBD-9254-9CC13978E82E}",
+      "enableWhen": "${config:languages.css.advanced.validation.enableValidation}=='true'",
+      "migration": {
+        "pass": {
+          "input": {
+            "store": "SettingsManager",
+            "path": "TextEditor.CSS.Specific.DetectInvalidVendorSpecificItems"
+          }
+        }
+      }
+    }
+  },
+  "categories": {
+    "languages.css.advanced": {
+      "title": "@Settings_Category_Advanced;{CF49EC7D-92B1-4BBD-9254-9CC13978E82E}",
+      "legacyOptionPageId": "978DF9F7-5F7C-46C1-AFE6-3E4335E93514"
+    },
+    "languages.css.advanced.formatting": {
+      "title": "@Settings_Category_Formatting;{CF49EC7D-92B1-4BBD-9254-9CC13978E82E}"
+    },
+    "languages.css.advanced.validation": {
+      "title": "@Settings_Category_Validation;{CF49EC7D-92B1-4BBD-9254-9CC13978E82E}"
+    }
+  }
+}

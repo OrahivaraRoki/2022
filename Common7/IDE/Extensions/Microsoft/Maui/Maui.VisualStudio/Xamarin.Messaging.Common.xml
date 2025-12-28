@@ -1,0 +1,1866 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Xamarin.Messaging.Common</name>
+    </assembly>
+    <members>
+        <member name="T:Xamarin.Messaging.AgentInfo">
+            <summary>
+            Declares the available information of an agent
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.AgentInfo.#ctor(System.String)">
+            <summary>
+            Creates a new instance of <see cref="T:Xamarin.Messaging.AgentInfo"/>
+            </summary>
+            <param name="name">Name of the agent</param>
+        </member>
+        <member name="M:Xamarin.Messaging.AgentInfo.#ctor(System.String,System.String)">
+            <summary>
+            Creates a new instance of <see cref="T:Xamarin.Messaging.AgentInfo"/>
+            </summary>
+            <param name="name">Name of the agent</param>
+            <param name="version">Version of the agent</param>
+        </member>
+        <member name="M:Xamarin.Messaging.AgentInfo.#ctor(System.String,System.String,System.String)">
+            <summary>
+            Creates a new instance of <see cref="T:Xamarin.Messaging.AgentInfo"/>
+            </summary>
+            <param name="name">Name of the agent</param>
+            <param name="version">Version of the agent</param>
+            <param name="instanceId">Unique identifier of the agent instance</param>
+        </member>
+        <member name="P:Xamarin.Messaging.AgentInfo.Type">
+            <summary>
+            Gets the type of the agent. See <see cref="T:Xamarin.Messaging.AgentType"/> for all the possible values
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.AgentInfo.Startable">
+            <summary>
+            Gets or sets a value that indicates if the agent can be started as a process
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.AgentInfo.DisplayName">
+            <summary>
+            Gets the display name of the agent, which contains its name and version
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.AgentInfo.Name">
+            <summary>
+            Gets the name of the agent
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.AgentInfo.ClientId">
+            <summary>
+            Gets the unique identifier of the agent
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.AgentInfo.InstanceId">
+            <summary>
+            Gets the unique identifier of the agent instance
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.AgentInfo.Version">
+            <summary>
+            Gets the version of the agent
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.AgentInfo.ZipPath">
+            <summary>
+            Gets or sets a custom path to the zip file containing the agent (an empty value means the default path will be used)
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.AgentInfo.ExecutableSubPath">
+            <summary>
+            Gets a value indicating the sub path where the Agent executable is located (an empty value means the executable is located at the root of the Agent folder)
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.AgentInfo.Dependencies">
+            <summary>
+            Gets or sets the list of agents that this agent needs up and running to function properly
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.AgentInfo.Equals(System.Object)">
+            <summary>
+            Checks the equality of the agent against another instance
+            </summary>
+            <param name="obj">Agent instance to check the equality against</param>
+            <returns>A value indicating if the agent instances are equal</returns>
+        </member>
+        <member name="M:Xamarin.Messaging.AgentInfo.GetHashCode">
+            <summary>
+            Returns the hash code of the agent instance
+            </summary>
+            <returns>The integer hash code</returns>
+        </member>
+        <member name="M:Xamarin.Messaging.AgentInfo.GetExtension">
+            <summary>
+            Returns the file extension of the agent
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Xamarin.Messaging.AgentInfo.Sanitize(System.String)">
+            <summary>
+            Sanitize a value by using only letter or digits, usually needed by the MQTT protocol
+            </summary>
+            <param name="value">Value to sanitize</param>
+            <returns>The sanitized value</returns>
+        </member>
+        <member name="T:Xamarin.Messaging.AgentType">
+            <summary>
+            Possible values for agent types
+            </summary>
+        </member>
+        <member name="F:Xamarin.Messaging.AgentType.Library">
+            <summary>
+            Represents a compiled library (.dll)
+            </summary>
+        </member>
+        <member name="F:Xamarin.Messaging.AgentType.Application">
+            <summary>
+            Represents a compiled application (.app)
+            </summary>
+        </member>
+        <member name="T:Xamarin.Messaging.Analytics.IMessagingAnalyticsAction">
+            <summary>
+            Contract that defines a possible telemetry-related action
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Analytics.IMessagingAnalyticsAction.Source">
+            <summary>
+            Source type name of the action
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Analytics.IMessagingAnalyticsAction.AddRetry">
+            <summary>
+            Adds a new retry to the count
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Analytics.IMessagingAnalyticsAction.Failed(System.String,System.Exception)">
+            <summary>
+            Register the action as failed
+            </summary>
+            <param name="message">Error message</param>
+            <param name="ex">Exception that caused the failure, if any</param>
+        </member>
+        <member name="T:Xamarin.Messaging.Analytics.IMessagingAnalyticsAggregator">
+            <summary>
+            Contract that defines a possible telemetry-related data aggregator
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Analytics.IMessagingAnalyticsAggregator.Aggregate(System.String,System.Object)">
+            <summary>
+            Aggregates telemetry-related data
+            </summary>
+            <param name="property">Property name</param>
+            <param name="data">Property value</param>
+        </member>
+        <member name="T:Xamarin.Messaging.Analytics.IMessagingAnalyticsConnection">
+            <summary>
+            Contract that defines the behavior of a telemetry-related connection event
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Analytics.IMessagingAnalyticsConnection.Begin(System.Boolean,System.Boolean,System.Boolean,System.Boolean,System.Boolean,System.Boolean)">
+            <summary>
+            Registers the telemetry information for the connection start
+            </summary>
+            <param name="silent">A value that indicates if it is a silent connection</param>
+            <param name="manual">A value that indicates if it is a manual connection</param>
+            <param name="knownServer">A value that indicates if the remote server is known</param>
+            <param name="localServer">A value that indicates if the remote server is in the local network</param>
+            <param name="isReachabilityCheckEnabled">A value that indicates if the reachability check is enabled</param>
+            <param name="isDnsLookupEnabled">A value that indicates if the DNS lookup is enabled</param>
+        </member>
+        <member name="M:Xamarin.Messaging.Analytics.IMessagingAnalyticsConnection.StepFailed(System.String,System.String,System.String,System.Exception)">
+            <summary>
+            Registers the telemetry information for a connection step failure
+            </summary>
+            <param name="step">Connection step that failed</param>
+            <param name="reason">Failure reason</param>
+            <param name="message">Error message</param>
+            <param name="ex">Exception that caused the connection step error, if any</param>
+        </member>
+        <member name="M:Xamarin.Messaging.Analytics.IMessagingAnalyticsConnection.Failed(System.String,System.Exception)">
+            <summary>
+            Registers the telemetry information for a connection failure
+            </summary>
+            <param name="message">Error message</param>
+            <param name="ex">Exception that caused the connection error, if any</param>
+        </member>
+        <member name="M:Xamarin.Messaging.Analytics.IMessagingAnalyticsConnection.Cancelled">
+            <summary>
+            Flags the connection telemetry event as cancelled
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Analytics.IMessagingAnalyticsConnection.Succeeded">
+            <summary>
+            Flags the connection telemetry event as succeeded
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Analytics.IMessagingAnalyticsConnection.End(Merq.IEventStream)">
+            <summary>
+            Finalizes the telemetry connection event and publish it
+            </summary>
+            <param name="eventStream">Event stream to publish the connection telemetry event</param>
+        </member>
+        <member name="T:Xamarin.Messaging.Analytics.IMessagingAnalyticsDisconnection">
+            <summary>
+            Contract that defines the behavior of a telemetry-related disconnection event
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Analytics.IMessagingAnalyticsDisconnection.Report(System.String,Merq.IEventStream)">
+            <summary>
+            Registers the information for a disconnection telemetry event
+            </summary>
+            <param name="reason">Reason of the disconnection</param>
+            <param name="eventStream">Event stream to publish the disconnection telemetry event</param>
+        </member>
+        <member name="T:Xamarin.Messaging.Analytics.IMessagingAnalyticsProvider">
+            <summary>
+            Contract that defines a provider for connection related telemetry events
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Analytics.IMessagingAnalyticsProvider.Connection">
+            <summary>
+            Gets the connection telemetry information handler
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Analytics.IMessagingAnalyticsProvider.Reconnection">
+            <summary>
+            Gets the reconnection telemetry information handler
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Analytics.IMessagingAnalyticsProvider.Disconnection">
+            <summary>
+            Gets the disconnection telemetry information handler
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Analytics.IMessagingAnalyticsProvider.GetAction(Merq.IEventStream)">
+            <summary>
+            Gets the connection-related action telemetry information handler
+            </summary>
+        </member>
+        <member name="T:Xamarin.Messaging.Analytics.IMessagingAnalyticsReconnection">
+            <summary>
+            Contract that defines the behavior of a telemetry-related reconnection event
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Analytics.IMessagingAnalyticsReconnection.Report(System.Boolean,Merq.IEventStream)">
+            <summary>
+            Registers the information for a reconnection telemetry event
+            </summary>
+            <param name="succeeded">A value that indicates if the reconnection succeeded</param>
+            <param name="eventStream">Event stream to publish the reconnection telemetry event</param>
+        </member>
+        <member name="T:Xamarin.Messaging.Analytics.MessagingAnalyticsEvent">
+            <summary>
+            Represents a telemetry event for Messaging related actions
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Analytics.MessagingAnalyticsEvent.#ctor(System.String,System.String)">
+            <summary>
+            Creates a new instance of <see cref="T:Xamarin.Messaging.Analytics.MessagingAnalyticsEvent"/>
+            </summary>
+            <param name="name">Name of the telemetry event</param>
+            <param name="nameSpace">Namespace of the telemetry event</param>
+        </member>
+        <member name="P:Xamarin.Messaging.Analytics.MessagingAnalyticsEvent.Name">
+            <summary>
+            Gets the name of the telemetry event
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Analytics.MessagingAnalyticsEvent.Id">
+            <summary>
+            Gets the unique identifier of the telemetry event
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Analytics.MessagingAnalyticsEvent.Namespace">
+            <summary>
+            Gets the namespace of the telemetry event
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Analytics.MessagingAnalyticsEvent.Data">
+            <summary>
+            Gets the collection of properties associated to the telemetry event
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Analytics.MessagingAnalyticsEvent.Fault">
+            <summary>
+            Gets the exception, if any, associated to the telemetry event, to treat as a related fault event
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Analytics.MessagingAnalyticsEvent.AddData(System.String,System.Object)">
+            <summary>
+            Adds a new property to the telemetry event
+            </summary>
+            <param name="property">Property name</param>
+            <param name="data">Property value</param>
+        </member>
+        <member name="T:Xamarin.Messaging.AsyncLock">
+            <summary>
+            Represents a lock object that can be used in async methods and easily released using the dispose pattern
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.AsyncLock.#ctor">
+            <summary>
+            Creates a new instance of <see cref="T:Xamarin.Messaging.AsyncLock"/>
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.AsyncLock.LockAsync">
+            <summary>
+            Asynchronously lock the instance until released
+            </summary>
+            <returns>A disposable that must be used to release the lock</returns>
+        </member>
+        <member name="M:Xamarin.Messaging.AsyncLock.Lock">
+            <summary>
+            Synchronously lock the instance until released
+            </summary>
+            <returns>A disposable that must be used to release the lock</returns>
+        </member>
+        <member name="T:Xamarin.Messaging.AsyncManualResetEvent">
+            <summary>
+            A flavor of <see cref="T:System.Threading.ManualResetEvent"/> that can be asynchronously awaited on
+            Inspired by the Microsoft.VisualStudio.Threading.AsyncManualResetEvent
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.AsyncManualResetEvent.#ctor(System.Boolean)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Xamarin.Messaging.AsyncManualResetEvent"/> class
+            </summary>
+            <param name="initialState">A value indicating whether the event should be initially signaled</param>
+        </member>
+        <member name="P:Xamarin.Messaging.AsyncManualResetEvent.IsSet">
+            <summary>
+            Gets a value indicating whether the event is currently in a signaled state
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.AsyncManualResetEvent.WaitAsync">
+            <summary>
+            Returns a task that will be completed when this event is set
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.AsyncManualResetEvent.WaitAsync(System.Threading.CancellationToken)">
+            <summary>
+            Returns a task that will be completed when this event is set
+            </summary>
+            <param name="cancellationToken">A cancellation token</param>
+        </member>
+        <member name="M:Xamarin.Messaging.AsyncManualResetEvent.Set">
+            <summary>
+            Sets this event to unblock callers of <see cref="M:Xamarin.Messaging.AsyncManualResetEvent.WaitAsync"/>.
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.AsyncManualResetEvent.Reset">
+            <summary>
+            Resets this event to a state that will block callers of <see cref="M:Xamarin.Messaging.AsyncManualResetEvent.WaitAsync"/>.
+            </summary>
+        </member>
+        <member name="T:Xamarin.Messaging.BrokerInfo">
+            <summary>
+             Declares the available information of a broker agent
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.BrokerInfo.#ctor">
+            <summary>
+            Creates an instance of <see cref="T:Xamarin.Messaging.BrokerInfo"/>
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.BrokerInfo.Instance">
+            <summary>
+            Gets the default instance
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.BrokerInfo.ClientId">
+            <summary>
+            Gets the unique identifier of the broker
+            </summary>
+        </member>
+        <member name="T:Xamarin.Messaging.ClientEventArgs">
+            <summary>
+            Represents the event arguments of a client related event
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.ClientEventArgs.ClientId">
+            <summary>
+            Unique identifier of the client that participated in the event
+            </summary>
+        </member>
+        <member name="T:Xamarin.Messaging.Exceptions.ClientDisconnectedException">
+            <summary>
+            Represents an exception for client disconnection errors
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Exceptions.ClientDisconnectedException.#ctor">
+            <summary>
+            Creates a new instance of <see cref="T:Xamarin.Messaging.Exceptions.ClientDisconnectedException"/>
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Exceptions.ClientDisconnectedException.#ctor(System.String)">
+            <summary>
+            Creates a new instance of <see cref="T:Xamarin.Messaging.Exceptions.ClientDisconnectedException"/>
+            </summary>
+            <param name="message">Exception message</param>
+        </member>
+        <member name="M:Xamarin.Messaging.Exceptions.ClientDisconnectedException.#ctor(System.String,System.Exception)">
+            <summary>
+            Creates a new instance of <see cref="T:Xamarin.Messaging.Exceptions.ClientDisconnectedException"/>
+            </summary>
+            <param name="message">Exception message</param>
+            <param name="innerException">Inner exception that caused the current exception</param>
+        </member>
+        <member name="T:Xamarin.Messaging.Exceptions.ExceptionSerializableProperty">
+            <summary>
+            Represents custom properties of an exception that can be serialized and deserialized
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Exceptions.ExceptionSerializableProperty.Name">
+            <summary>
+            Gets or sets the name of the property to serialize/deserialize
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Exceptions.ExceptionSerializableProperty.Value">
+            <summary>
+            Gets or sets the value of the property to serialize/deserialize
+            </summary>
+        </member>
+        <member name="T:Xamarin.Messaging.Exceptions.ISerializableException">
+            <summary>
+            Contract to allow an exception to register additional properties for serialization and deserialization
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Exceptions.ISerializableException.GetSerializableProperties">
+            <summary>
+            Gets the list of additional properties of the exception to serialize and deserialize
+            </summary>
+            <returns>The list of additional properties to serialize and deserialize</returns>
+        </member>
+        <member name="T:Xamarin.Messaging.Exceptions.MessagingException">
+            <summary>
+            Represents a generic exception for Messaging related errors
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Exceptions.MessagingException.#ctor">
+            <summary>
+            Creates a new instance of <see cref="T:Xamarin.Messaging.Exceptions.MessagingException"/>
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Exceptions.MessagingException.#ctor(System.String)">
+            <summary>
+            Creates a new instance of <see cref="T:Xamarin.Messaging.Exceptions.MessagingException"/>
+            </summary>
+            <param name="message">Exception message</param>
+        </member>
+        <member name="M:Xamarin.Messaging.Exceptions.MessagingException.#ctor(System.String,System.Exception)">
+            <summary>
+            Creates a new instance of <see cref="T:Xamarin.Messaging.Exceptions.MessagingException"/>
+            </summary>
+            <param name="message">Exception message</param>
+            <param name="innerException">Inner exception that caused the current exception</param>
+        </member>
+        <member name="M:Xamarin.Messaging.Exceptions.MessagingException.GetSerializableProperties">
+            <summary>
+            Gets the list of additional properties of the exception to serialize and deserialize
+            </summary>
+            <returns>The list of additional properties to serialize and deserialize</returns>
+        </member>
+        <member name="T:Xamarin.Messaging.Exceptions.MessagingRemoteException">
+            <summary>
+            Represents an exception occurred on a remote client or agent
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Exceptions.MessagingRemoteException.#ctor">
+            <summary>
+            Creates a new instance of <see cref="T:Xamarin.Messaging.Exceptions.MessagingRemoteException"/>
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Exceptions.MessagingRemoteException.#ctor(System.String)">
+            <summary>
+            Creates a new instance of <see cref="T:Xamarin.Messaging.Exceptions.MessagingRemoteException"/>
+            </summary>
+            <param name="message">Exception message</param>
+        </member>
+        <member name="M:Xamarin.Messaging.Exceptions.MessagingRemoteException.#ctor(System.String,System.Exception)">
+            <summary>
+            Creates a new instance of <see cref="T:Xamarin.Messaging.Exceptions.MessagingRemoteException"/>
+            </summary>
+            <param name="message">Exception message</param>
+            <param name="innerException">Inner exception that caused the current exception</param>
+        </member>
+        <member name="P:Xamarin.Messaging.Exceptions.MessagingRemoteException.RemoteMessage">
+            <summary>
+            Gets or sets the message of the remote exception
+            This is needed for remote serialization purposes
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Exceptions.MessagingRemoteException.InnerExceptionInformation">
+            <summary>
+            Gets or sets information about the inner exception
+            This is needed for remote serialization purposes
+            </summary>
+        </member>
+        <member name="T:Xamarin.Messaging.Exceptions.MessagingRemoteSerializationInformation">
+            <summary>
+            Contains information about a remote exception
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Exceptions.MessagingRemoteSerializationInformation.TypeName">
+            <summary>
+            Gets or sets the type name of the original exception
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Exceptions.MessagingRemoteSerializationInformation.Message">
+            <summary>
+            Gets or sets the error message of the original exception
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Exceptions.MessagingRemoteSerializationInformation.SerializableProperties">
+            <summary>
+            Gets or sets the list of serializable properties of the original original
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Exceptions.MessagingRemoteSerializationInformation.InnerExceptionInformation">
+            <summary>
+            Gets or sets the information about the inner exception of the original original
+            </summary>
+        </member>
+        <member name="T:Xamarin.Messaging.Exceptions.ReceiverNotFoundException">
+            <summary>
+            Represents an exception for messages that were not forwarded because no subscriber was found
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Exceptions.ReceiverNotFoundException.#ctor">
+            <summary>
+            Creates a new instance of <see cref="T:Xamarin.Messaging.Exceptions.ReceiverNotFoundException"/>
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Exceptions.ReceiverNotFoundException.#ctor(System.String)">
+            <summary>
+            Creates a new instance of <see cref="T:Xamarin.Messaging.Exceptions.ReceiverNotFoundException"/>
+            </summary>
+            <param name="message">Exception message</param>
+        </member>
+        <member name="P:Xamarin.Messaging.Exceptions.ReceiverNotFoundException.Topic">
+            <summary>
+            Gets or sets the topic of the undelivered message
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Exceptions.ReceiverNotFoundException.GetSerializableProperties">
+            <summary>
+            Gets the list of additional properties of the exception to serialize and deserialize
+            </summary>
+            <returns>The list of additional properties to serialize and deserialize</returns>
+        </member>
+        <member name="T:Xamarin.Messaging.MessageTypeExtensions">
+            <summary>
+            Extension methods over <see cref="T:System.Type"/> to get information about message topics and priority
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.MessageTypeExtensions.GetSubscribeTopic(System.Type)">
+            <summary>
+            Gets the subscription topic of a given type
+            For this to work, the given type must declare the <see cref="T:Xamarin.Messaging.TopicAttribute"/>
+            </summary>
+            <param name="contractType">Type of contract/message to get the topic</param>
+            <returns>The subscription topic</returns>
+        </member>
+        <member name="M:Xamarin.Messaging.MessageTypeExtensions.GetPublishTopic(System.Type)">
+            <summary>
+            Gets the publish topic of a given type
+            For this to work, the given type must declare the <see cref="T:Xamarin.Messaging.TopicAttribute"/>
+            </summary>
+            <param name="contractType">Type of contract/message to get the topic</param>
+            <returns>The publish topic</returns>
+        </member>
+        <member name="M:Xamarin.Messaging.MessageTypeExtensions.GetSubscribePriority(System.Type)">
+            <summary>
+            Gets the subscription priority of a given type
+            For this to work, the given type must declare the <see cref="T:Xamarin.Messaging.TopicAttribute"/>
+            </summary>
+            <param name="contractType">Type of contract/message to get the priority</param>
+            <returns>The subscription priority</returns>
+        </member>
+        <member name="M:Xamarin.Messaging.MessageTypeExtensions.GetPublishPriority(System.Type)">
+            <summary>
+            Gets the publish priority of a given type
+            For this to work, the given type must declare the <see cref="T:Xamarin.Messaging.TopicAttribute"/>
+            </summary>
+            <param name="contractType">Type of contract/message to get the priority</param>
+            <returns>The publish priority</returns>
+        </member>
+        <member name="T:Xamarin.Messaging.Diagnostics.SystemTraceExtensions">
+            <summary>
+            Provides additional tracing extensions for issuing system-visible
+            traces.
+            </summary>
+            <devdoc>
+            The system-visible traces are always done prepending the
+            "$" character to denote that it's a message for the system traces.
+            The corresponding trace listeners (i.e. the one that outputs to the
+            output window) will filter all traces and only output those that
+            start with that character.
+            </devdoc>
+        </member>
+        <member name="F:Xamarin.Messaging.Diagnostics.SystemTraceExtensions.MessagePrefix">
+            <summary>
+            The message prefix used to signal system visible messages.
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Diagnostics.SystemTraceExtensions.IsSystemMessage(System.String)">
+            <summary>
+            Determines if a given message is a system visible message
+            </summary>
+            <param name="message">The message to analyze</param>
+            <returns>A value that indicates if the message is a system visible message</returns>
+        </member>
+        <member name="M:Xamarin.Messaging.Diagnostics.SystemTraceExtensions.SystemError(System.Diagnostics.ITracer,System.Object)">
+            <summary>
+            Traces an event of type <see cref="F:System.Diagnostics.TraceEventType.Error"/> with the given message;
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Diagnostics.SystemTraceExtensions.SystemError(System.Diagnostics.ITracer,System.String,System.Object[])">
+            <summary>
+            Traces an event of type <see cref="F:System.Diagnostics.TraceEventType.Error"/> with the given format string and arguments.
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Diagnostics.SystemTraceExtensions.SystemError(System.Diagnostics.ITracer,System.Exception,System.Object)">
+            <summary>
+            Traces an event of type <see cref="F:System.Diagnostics.TraceEventType.Error"/> with the given exception and message.
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Diagnostics.SystemTraceExtensions.SystemError(System.Diagnostics.ITracer,System.Exception,System.String,System.Object[])">
+            <summary>
+            Traces an event of type <see cref="F:System.Diagnostics.TraceEventType.Error"/> with the given exception, format string and arguments.
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Diagnostics.SystemTraceExtensions.SystemWarn(System.Diagnostics.ITracer,System.Object)">
+            <summary>
+            Traces an event of type <see cref="F:System.Diagnostics.TraceEventType.Warning"/> with the given message;
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Diagnostics.SystemTraceExtensions.SystemWarn(System.Diagnostics.ITracer,System.String,System.Object[])">
+            <summary>
+            Traces an event of type <see cref="F:System.Diagnostics.TraceEventType.Warning"/> with the given format string and arguments.
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Diagnostics.SystemTraceExtensions.SystemWarn(System.Diagnostics.ITracer,System.Exception,System.Object)">
+            <summary>
+            Traces an event of type <see cref="F:System.Diagnostics.TraceEventType.Warning"/> with the given exception and message.
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Diagnostics.SystemTraceExtensions.SystemWarn(System.Diagnostics.ITracer,System.Exception,System.String,System.Object[])">
+            <summary>
+            Traces an event of type <see cref="F:System.Diagnostics.TraceEventType.Warning"/> with the given exception, format string and arguments.
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Diagnostics.SystemTraceExtensions.SystemInfo(System.Diagnostics.ITracer,System.Object)">
+            <summary>
+            Traces an event of type <see cref="F:System.Diagnostics.TraceEventType.Information"/> with the given message;
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Diagnostics.SystemTraceExtensions.SystemInfo(System.Diagnostics.ITracer,System.String,System.Object[])">
+            <summary>
+            Traces an event of type <see cref="F:System.Diagnostics.TraceEventType.Information"/> with the given format string and arguments.
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Diagnostics.SystemTraceExtensions.SystemInfo(System.Diagnostics.ITracer,System.Exception,System.Object)">
+            <summary>
+            Traces an event of type <see cref="F:System.Diagnostics.TraceEventType.Information"/> with the given exception and message.
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Diagnostics.SystemTraceExtensions.SystemInfo(System.Diagnostics.ITracer,System.Exception,System.String,System.Object[])">
+            <summary>
+            Traces an event of type <see cref="F:System.Diagnostics.TraceEventType.Information"/> with the given exception, format string and arguments.
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Diagnostics.SystemTraceExtensions.StartSystemActivity(System.Diagnostics.ITracer,System.String,System.Object[])">
+            <summary>
+            Starts a new activity scope.
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Diagnostics.SystemTraceExtensions.StartSystemActivity(System.Diagnostics.ITracer,System.String)">
+            <summary>
+            Starts a new activity scope.
+            </summary>
+        </member>
+        <member name="T:Xamarin.Messaging.Diagnostics.UserTraceExtensions">
+            <summary>
+            Provides additional tracing extensions for issuing user-visible
+            traces.
+            </summary>
+            <devdoc>
+            The user-visible traces are always done prepending the
+            "!" character to denote that it's a message for the user traces.
+            The corresponding trace listeners (i.e. the one that outputs to the
+            output window) will filter all traces and only output those that
+            start with that character. This allows the components to
+            freely trace both diagnostic-level messages in addition to user-visible
+            ones, using the same API. The User* overloads will still trace to
+            the normal traces (i.e. UserInfo does Info too).
+            This also means that the system listeners need to filter out those
+            messages with the given starting "!" character, to avoid duplicates.
+            </devdoc>
+        </member>
+        <member name="F:Xamarin.Messaging.Diagnostics.UserTraceExtensions.MessagePrefix">
+            <summary>
+            The message prefix used to signal user visible messages.
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Diagnostics.UserTraceExtensions.UserError(System.Diagnostics.ITracer,System.Object)">
+            <summary>
+            Traces an event of type <see cref="F:System.Diagnostics.TraceEventType.Error"/> with the given message;
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Diagnostics.UserTraceExtensions.UserError(System.Diagnostics.ITracer,System.String,System.Object[])">
+            <summary>
+            Traces an event of type <see cref="F:System.Diagnostics.TraceEventType.Error"/> with the given format string and arguments.
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Diagnostics.UserTraceExtensions.UserError(System.Diagnostics.ITracer,System.Exception,System.Object)">
+            <summary>
+            Traces an event of type <see cref="F:System.Diagnostics.TraceEventType.Error"/> with the given exception and message.
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Diagnostics.UserTraceExtensions.UserError(System.Diagnostics.ITracer,System.Exception,System.String,System.Object[])">
+            <summary>
+            Traces an event of type <see cref="F:System.Diagnostics.TraceEventType.Error"/> with the given exception, format string and arguments.
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Diagnostics.UserTraceExtensions.UserWarn(System.Diagnostics.ITracer,System.Object)">
+            <summary>
+            Traces an event of type <see cref="F:System.Diagnostics.TraceEventType.Warning"/> with the given message;
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Diagnostics.UserTraceExtensions.UserWarn(System.Diagnostics.ITracer,System.String,System.Object[])">
+            <summary>
+            Traces an event of type <see cref="F:System.Diagnostics.TraceEventType.Warning"/> with the given format string and arguments.
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Diagnostics.UserTraceExtensions.UserWarnConditional(System.Diagnostics.ITracer,System.Boolean,System.String,System.Object[])">
+            <summary>
+            Traces an event of type <see cref="F:System.Diagnostics.TraceEventType.Warning"/> with the given format string and arguments.
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Diagnostics.UserTraceExtensions.UserWarn(System.Diagnostics.ITracer,System.Exception,System.Object)">
+            <summary>
+            Traces an event of type <see cref="F:System.Diagnostics.TraceEventType.Warning"/> with the given exception and message.
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Diagnostics.UserTraceExtensions.UserWarnConditional(System.Diagnostics.ITracer,System.Boolean,System.Exception,System.Object)">
+            <summary>
+            Traces an event of type <see cref="F:System.Diagnostics.TraceEventType.Warning"/> with the given exception and message.
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Diagnostics.UserTraceExtensions.UserWarn(System.Diagnostics.ITracer,System.Exception,System.String,System.Object[])">
+            <summary>
+            Traces an event of type <see cref="F:System.Diagnostics.TraceEventType.Warning"/> with the given exception, format string and arguments.
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Diagnostics.UserTraceExtensions.UserInfo(System.Diagnostics.ITracer,System.Object)">
+            <summary>
+            Traces an event of type <see cref="F:System.Diagnostics.TraceEventType.Information"/> with the given message;
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Diagnostics.UserTraceExtensions.UserInfo(System.Diagnostics.ITracer,System.String,System.Object[])">
+            <summary>
+            Traces an event of type <see cref="F:System.Diagnostics.TraceEventType.Information"/> with the given format string and arguments.
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Diagnostics.UserTraceExtensions.UserInfo(System.Diagnostics.ITracer,System.Exception,System.Object)">
+            <summary>
+            Traces an event of type <see cref="F:System.Diagnostics.TraceEventType.Information"/> with the given exception and message.
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Diagnostics.UserTraceExtensions.UserInfo(System.Diagnostics.ITracer,System.Exception,System.String,System.Object[])">
+            <summary>
+            Traces an event of type <see cref="F:System.Diagnostics.TraceEventType.Information"/> with the given exception, format string and arguments.
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Diagnostics.UserTraceExtensions.UserVerbose(System.Diagnostics.ITracer,System.Object)">
+            <summary>
+            Traces an event of type <see cref="F:System.Diagnostics.TraceEventType.Information"/> with the given message;
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Diagnostics.UserTraceExtensions.UserVerbose(System.Diagnostics.ITracer,System.String,System.Object[])">
+            <summary>
+            Traces an event of type <see cref="F:System.Diagnostics.TraceEventType.Information"/> with the given format string and arguments.
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Diagnostics.UserTraceExtensions.UserVerbose(System.Diagnostics.ITracer,System.Exception,System.Object)">
+            <summary>
+            Traces an event of type <see cref="F:System.Diagnostics.TraceEventType.Information"/> with the given exception and message.
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Diagnostics.UserTraceExtensions.UserVerbose(System.Diagnostics.ITracer,System.Exception,System.String,System.Object[])">
+            <summary>
+            Traces an event of type <see cref="F:System.Diagnostics.TraceEventType.Information"/> with the given exception, format string and arguments.
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Diagnostics.UserTraceExtensions.UserCritical(System.Diagnostics.ITracer,System.Object)">
+            <summary>
+            Traces an event of type <see cref="F:System.Diagnostics.TraceEventType.Information"/> with the given message;
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Diagnostics.UserTraceExtensions.UserCritical(System.Diagnostics.ITracer,System.String,System.Object[])">
+            <summary>
+            Traces an event of type <see cref="F:System.Diagnostics.TraceEventType.Information"/> with the given format string and arguments.
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Diagnostics.UserTraceExtensions.UserCritical(System.Diagnostics.ITracer,System.Exception,System.Object)">
+            <summary>
+            Traces an event of type <see cref="F:System.Diagnostics.TraceEventType.Information"/> with the given exception and message.
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Diagnostics.UserTraceExtensions.UserCritical(System.Diagnostics.ITracer,System.Exception,System.String,System.Object[])">
+            <summary>
+            Traces an event of type <see cref="F:System.Diagnostics.TraceEventType.Information"/> with the given exception, format string and arguments.
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Diagnostics.UserTraceExtensions.StartUserActivity(System.Diagnostics.ITracer,System.String,System.Object[])">
+            <summary>
+            Starts a new activity scope.
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Diagnostics.UserTraceExtensions.StartUserActivity(System.Diagnostics.ITracer,System.String)">
+            <summary>
+            Starts a new activity scope.
+            </summary>
+        </member>
+        <member name="T:Xamarin.Messaging.Threading.ThreadingExtensions">
+            <summary>
+            Extension methods for <see cref="T:System.Threading.Tasks.Task"/>
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Threading.ThreadingExtensions.WithCancellationAsync(System.Threading.Tasks.Task,System.Threading.CancellationToken)">
+            <summary>
+            Wraps a task with one that will complete as cancelled based on a cancellation token,
+            allowing someone to await a task but be able to break out early by cancelling the token.
+            Inspired by the Microsoft.VisualStudio.Threading.ThreadingTools
+            </summary>
+            <param name="task">The task to wrap.</param>
+            <param name="cancellationToken">The token that can be canceled to break out of the await.</param>
+            <returns>The wrapping task.</returns>
+        </member>
+        <member name="M:Xamarin.Messaging.Threading.ThreadingExtensions.TimeoutAsync(System.Threading.Tasks.Task,System.Int32)">
+            <summary>
+            Throws a <see cref="T:System.TimeoutException"/> if a given task does not complete in an expected time
+            </summary>
+            <param name="task">Task to evaluate for timeout</param>
+            <param name="timeoutMilliseconds">Milliseconds to wait for the task to complete</param>
+            <exception cref="T:System.TimeoutException"></exception>
+        </member>
+        <member name="M:Xamarin.Messaging.Threading.ThreadingExtensions.TimeoutAsync``1(System.Threading.Tasks.Task{``0},System.Int32)">
+            <summary>
+            Throws a <see cref="T:System.TimeoutException"/> if a given task does not complete in an expected time
+            </summary>
+            <param name="task">Task to evaluate for timeout</param>
+            <param name="timeoutMilliseconds">Milliseconds to wait for the task to complete</param>
+            <exception cref="T:System.TimeoutException"></exception>
+        </member>
+        <member name="M:Xamarin.Messaging.Threading.ThreadingExtensions.FireAndForget(System.Threading.Tasks.Task)">
+            <summary>
+            Executes a task without awaiting for its completion but handles any error that might occur
+            </summary>
+            <param name="task">The task to execute</param>
+        </member>
+        <member name="T:Xamarin.Messaging.Hash">
+            <summary>
+            Class that encapsulates a specific hashing algorithm usage in a single place
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Hash.GetAlgorithm">
+            <summary>
+            Gets the current compliant hash algorithm to use
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="T:Xamarin.Messaging.ITopicEvaluator">
+            <summary>
+            Contract that represents an evaluator for MQTT topics
+            according to the rules defined in the protocol specification
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.ITopicEvaluator.IsValidTopicFilter(System.String)">
+            <summary>
+            Determines if a topic filter is valid according to the protocol specification
+            </summary>
+            <param name="topicFilter">Topic filter to evaluate</param>
+            <returns>A boolean value that indicates if the topic filter is valid or not</returns>
+        </member>
+        <member name="M:Xamarin.Messaging.ITopicEvaluator.IsValidTopicName(System.String)">
+            <summary>
+            Determines if a topic name is valid according to the protocol specification
+            </summary>
+            <param name="topicName">Topic name to evaluate</param>
+            <returns>A boolean value that indicates if the topic name is valid or not</returns>
+        </member>
+        <member name="M:Xamarin.Messaging.ITopicEvaluator.Matches(System.String,System.String)">
+            <summary>
+            Evaluates if a topic name applies to a specific topic filter
+            If a topic name matches a filter, it means that the Server will
+            successfully dispatch incoming messages of that topic name
+            to the subscribers of the topic filter
+            </summary>
+            <param name="topicName">Topic name to evaluate</param>
+            <param name="topicFilter">Topic filter to evaluate</param>
+            <returns>A boolean value that indicates if the topic name matches with the topic filter</returns>
+        </member>
+        <member name="T:Xamarin.Messaging.ITopicGenerator">
+            <summary>
+            Contract that represents a generator of message topics using Messaging conventions
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.ITopicGenerator.AddReplacement(System.String,System.String)">
+            <summary>
+            Adds a new replacement token to use for every topic to generate
+            </summary>
+            <param name="token">Replacement token or identifier</param>
+            <param name="value">Replacement value</param>
+        </member>
+        <member name="M:Xamarin.Messaging.ITopicGenerator.IsResponseTopic(System.String,System.String)">
+            <summary>
+            Indicates if the given topic is a response topic based on Messaging conventions
+            </summary>
+            <param name="topic">Topic to evaluate</param>
+            <param name="clientId">Client to use to evaluate if the topic is a response topic</param>
+            <returns>A value indicating whether the given topic is a response topic</returns>
+        </member>
+        <member name="M:Xamarin.Messaging.ITopicGenerator.IsErrorTopic(System.String,System.String)">
+            <summary>
+            Indicates if the given topic is an error topic based on Messaging conventions
+            </summary>
+            <param name="topic">Topic to evaluate</param>
+            <param name="clientId">Client to use to evaluate if the topic is an error topic</param>
+            <returns>A value indicating whether the given topic is an error topic</returns>
+        </member>
+        <member name="M:Xamarin.Messaging.ITopicGenerator.GetTopic``1(System.String,``0)">
+            <summary>
+            Gets the final topic for a message, using the registered replacements 
+            and also replacing the message property names with property values, if any in the topic
+            </summary>
+            <typeparam name="T">Type of message to get the final topic for</typeparam>
+            <param name="topic">Topic to replace tokens and properties</param>
+            <param name="message">Message to get the final topic for</param>
+            <returns>Final topic with all tokens and properties replaced</returns>
+        </member>
+        <member name="M:Xamarin.Messaging.ITopicGenerator.GetTopic``1(System.String)">
+            <summary>
+            Gets the final topic for a message type, using the registered replacements
+            </summary>
+            <typeparam name="T">Type of message to get the final topic for</typeparam>
+            <param name="topic">Topic to replace tokens</param>
+            <returns>Final topic with all tokens replaced</returns>
+        </member>
+        <member name="M:Xamarin.Messaging.ITopicGenerator.GetSubscribeTopic``1">
+            <summary>
+            Gets the subscription topic of a given message type
+            </summary>
+            <typeparam name="T">Type of message to get the subscription topic for</typeparam>
+            <returns>Final subscription topic with all tokens replaced</returns>
+        </member>
+        <member name="M:Xamarin.Messaging.ITopicGenerator.GetPublishTopic``1">
+            <summary>
+            Gets the publish topic of a given message type
+            </summary>
+            <typeparam name="T">Type of message to get the publish topic for</typeparam>
+            <returns>Final publish topic with all tokens replaced</returns>
+        </member>
+        <member name="M:Xamarin.Messaging.ITopicGenerator.GetErrorTopic(System.String,System.String)">
+            <summary>
+            Gets the error topic of an existing topic and client
+            </summary>
+            <param name="topic">Original topic to get the error topic for</param>
+            <param name="clientId">Id of the client to get the error topic for</param>
+            <returns>The final error topic</returns>
+        </member>
+        <member name="M:Xamarin.Messaging.ITopicGenerator.GetResponseTopic(System.String,System.String)">
+            <summary>
+            Gets the response topic of an existing topic and client
+            </summary>
+            <param name="topic">Original topic to get the response topic for</param>
+            <param name="clientId">Id of the client to get the response topic for</param>
+            <returns>The final response topic</returns>
+        </member>
+        <member name="T:Xamarin.Messaging.MessagePriority">
+            <summary>
+            Possible values for a priority of a Messaging message
+            </summary>
+        </member>
+        <member name="F:Xamarin.Messaging.MessagePriority.Low">
+            <summary>
+            Low priority
+            </summary>
+        </member>
+        <member name="F:Xamarin.Messaging.MessagePriority.Medium">
+            <summary>
+            Medium priority
+            </summary>
+        </member>
+        <member name="F:Xamarin.Messaging.MessagePriority.High">
+            <summary>
+            High priority
+            </summary>
+        </member>
+        <member name="T:Xamarin.Messaging.AckMessage">
+            <summary>
+            Messaging response message used to acknowledge a ping to a specific client
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.AckMessage.ClientId">
+            <summary>
+            Unique identifier of the client that is sending the acknowledgement
+            </summary>
+        </member>
+        <member name="T:Xamarin.Messaging.AgentStatus">
+            <summary>
+            Possible status values for a Messaging agent
+            </summary>
+        </member>
+        <member name="F:Xamarin.Messaging.AgentStatus.Installing">
+            <summary>
+            The agent is installing
+            </summary>
+        </member>
+        <member name="F:Xamarin.Messaging.AgentStatus.Installed">
+            <summary>
+            The agent was installed
+            </summary>
+        </member>
+        <member name="F:Xamarin.Messaging.AgentStatus.Starting">
+            <summary>
+            The agent is starting
+            </summary>
+        </member>
+        <member name="F:Xamarin.Messaging.AgentStatus.Running">
+            <summary>
+            The agent is running
+            </summary>
+        </member>
+        <member name="F:Xamarin.Messaging.AgentStatus.Stopping">
+            <summary>
+            The agent is stopping
+            </summary>
+        </member>
+        <member name="F:Xamarin.Messaging.AgentStatus.Failed">
+            <summary>
+            The agent has failed
+            </summary>
+        </member>
+        <member name="F:Xamarin.Messaging.AgentStatus.Disconnected">
+            <summary>
+            The agent was disconnected
+            </summary>
+        </member>
+        <member name="F:Xamarin.Messaging.AgentStatus.Unknown">
+            <summary>
+            The agent status is unknown
+            </summary>
+        </member>
+        <member name="T:Xamarin.Messaging.AgentStatusMessage">
+            <summary>
+            Messaging contract used to request the status of a particular agent
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.AgentStatusMessage.Agent">
+            <summary>
+            Gets or sets the agent name
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.AgentStatusMessage.Version">
+            <summary>
+            Gets or sets the agent version
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.AgentStatusMessage.Status">
+            <summary>
+            Gets or sets the agent status
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.AgentStatusMessage.Error">
+            <summary>
+            Gets or sets the agent initialization error, if any
+            </summary>
+        </member>
+        <member name="T:Xamarin.Messaging.AgentVersionResult">
+            <summary>
+            Messaging response message used to inform the version of a specific agent
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.AgentVersionResult.ClientId">
+            <summary>
+            Gets or sets the unique identifier of the agent
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.AgentVersionResult.Version">
+            <summary>
+            Gets or sets the version of the agent
+            </summary>
+        </member>
+        <member name="T:Xamarin.Messaging.ClientStatus">
+            <summary>
+            Possible status values for a Messaging client
+            </summary>
+        </member>
+        <member name="F:Xamarin.Messaging.ClientStatus.Connected">
+            <summary>
+            The client is connected
+            </summary>
+        </member>
+        <member name="F:Xamarin.Messaging.ClientStatus.Disconnected">
+            <summary>
+            The client is disconnected
+            </summary>
+        </member>
+        <member name="T:Xamarin.Messaging.ClientStatusMessage">
+            <summary>
+            Messaging contract used to request the status of a particular client
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.ClientStatusMessage.ClientId">
+            <summary>
+            Gets or sets the client unique identifier
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.ClientStatusMessage.Status">
+            <summary>
+            Gets or sets the status of the client
+            </summary>
+        </member>
+        <member name="T:Xamarin.Messaging.GetActiveAgentsMessage">
+            <summary>
+            Messaging contract used to request the list of active agents
+            </summary>
+        </member>
+        <member name="T:Xamarin.Messaging.GetActiveAgentsResult">
+            <summary>
+            Messaging response message used to inform the list of active agents
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.GetActiveAgentsResult.ActiveAgents">
+            <summary>
+            Collection of active agents
+            </summary>
+        </member>
+        <member name="T:Xamarin.Messaging.GetActiveClientsMessage">
+            <summary>
+            Messaging contract used to request the list of active clients
+            </summary>
+        </member>
+        <member name="T:Xamarin.Messaging.GetActiveClientsResult">
+            <summary>
+            Messaging response message used to inform the list of active clients
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.GetActiveClientsResult.ActiveClients">
+            <summary>
+            Collection of active clients
+            </summary>
+        </member>
+        <member name="T:Xamarin.Messaging.GetAgentVersionMessage">
+            <summary>
+            Messaging contract used to request the version of a specific agent
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.GetAgentVersionMessage.ClientId">
+            <summary>
+            Gets or sets the unique identifier of the agent to obtain its version
+            </summary>
+        </member>
+        <member name="T:Xamarin.Messaging.ListLogFilesMessage">
+            <summary>
+            Messaging contract used to request the log files used by each subscribed client or agent
+            </summary>
+        </member>
+        <member name="T:Xamarin.Messaging.LogFileMessage">
+            <summary>
+            Messaging contract used to send a log file used by a client or agent
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.LogFileMessage.LogFile">
+            <summary>
+            Log file used by a client or agent
+            </summary>
+        </member>
+        <member name="T:Xamarin.Messaging.PingMessage">
+            <summary>
+            Messaging contract used to request the ping of a specific client
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.PingMessage.ClientId">
+            <summary>
+            Unique identifier of the client to ping
+            </summary>
+        </member>
+        <member name="T:Xamarin.Messaging.RegisterAgentMessage">
+            <summary>
+            Messaging contract used to request the registration of a specific agent
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.RegisterAgentMessage.Agent">
+            <summary>
+            Gets or sets the information of the agent to register
+            </summary>
+        </member>
+        <member name="T:Xamarin.Messaging.Messages.RegisterMainClient">
+            <summary>
+            Messaging contract used to request the registration of a specific client as a main client
+            A main client is a Messaging concept to consider a client as the most important, 
+            so if it disconnects, all the broker, clients and agents must disconnect too
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Messages.RegisterMainClient.ClientId">
+            <summary>
+            Gets or sets the unique identifier of the client to register as a main client
+            </summary>
+        </member>
+        <member name="T:Xamarin.Messaging.ShutdownMessage">
+            <summary>
+            Messaging contract used to request a client to shutdown, meaning forcing it to end
+            </summary>
+        </member>
+        <member name="T:Xamarin.Messaging.StopAgentMessage">
+            <summary>
+            Messaging contract used to request a specific agent to be stopped
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.StopAgentMessage.ClientId">
+            <summary>
+            Gets or sets the unique identifier of the agent to stop
+            </summary>
+        </member>
+        <member name="T:Xamarin.Messaging.MessageUndeliveredEventArgs">
+            <summary>
+            Represents the event arguments used when a message cannot be delivered because there are no subscribers of it
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.MessageUndeliveredEventArgs.Topic">
+            <summary>
+            Gets or sets the topic of the message
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.MessageUndeliveredEventArgs.SenderId">
+            <summary>
+            Gets or sets the original sender of the message
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.MessageUndeliveredEventArgs.Payload">
+            <summary>
+            Gets or sets the payload of the message
+            </summary>
+        </member>
+        <member name="T:Xamarin.Messaging.MessagingContext">
+            <summary>
+            Represents the common context values used in a Messaging session
+            </summary>
+        </member>
+        <member name="F:Xamarin.Messaging.MessagingContext.SSHDefaultPort">
+            <summary>
+            Default port to use for SSH connection
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.MessagingContext.SSHKeepAliveInterval">
+            <summary>
+            Gets the default interval in seconds for the SSH keep alive
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.MessagingContext.LastWillTopic">
+            <summary>
+            Gets the topic to use for last will messages
+            </summary>
+        </member>
+        <member name="F:Xamarin.Messaging.MessagingContext.AgentProcessIdTag">
+            <summary>
+            Gets the tag to identify an agent process id in the output of the agent process initialization
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.MessagingContext.LocalBasePath">
+            <summary>
+            Gets or sets the path used in the local client for everything related to Messaging actions
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.MessagingContext.LocalSettingsPath">
+            <summary>
+            Gets or sets the path used in the local client for storing keys and settings
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.MessagingContext.BasePath">
+            <summary>
+            Gets or sets the path used in the remote server for everything related to remote actions
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.MessagingContext.AgentsPath">
+            <summary>
+            Gets or sets the path used in the remote server to upload agents
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.MessagingContext.CachePath">
+            <summary>
+            Gets or sets the path used in the remote server to store cached files
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.MessagingContext.KeysPath">
+            <summary>
+            Gets or sets the path used in the remote server to temporarily store generated SSH keys
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.MessagingContext.SdksPath">
+            <summary>
+            Gets or sets the path used in the remote server to install dependency SDKs
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.MessagingContext.BuildsPath">
+            <summary>
+            Gets or sets the path used in the remote server for build outputs
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.MessagingContext.DotNetRuntimePath">
+            <summary>
+            Gets or sets the dotnet runtime path used in the remote server
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.MessagingContext.LogsPath">
+            <summary>
+            Gets or sets the path used in the remote server to store logs
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.MessagingContext.ProcessId">
+            <summary>
+            Gets or sets the process owner of the Messaging session
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.MessagingContext.Version">
+            <summary>
+            Gets the current Messaging version
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.MessagingContext.VersionInfo">
+            <summary>
+            Gets the current Messaging extended version
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.MessagingContext.InstanceId">
+            <summary>
+            Gets the unique identifier of the Messaging instance
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.MessagingContext.SetVersion(System.String,System.String,System.String)">
+            <summary>
+            Sets the version of the Messaging session
+            </summary>
+            <param name="version">Version</param>
+            <param name="versionInfo">Extended version</param>
+            <param name="instanceId">Unique identifier of the Messaging instance</param>
+        </member>
+        <member name="M:Xamarin.Messaging.MessagingContext.GetMessagingLogsPath(System.String)">
+            <summary>
+            Gets the remote directory where Messaging agent specific logs are saved
+            </summary>
+            <param name="version">Version of messaging to use in the path</param>
+            <returns>The remote directory where Messaging agent specific logs are saved</returns>
+        </member>
+        <member name="M:Xamarin.Messaging.MessagingContext.GetLastWillMessage(System.String)">
+            <summary>
+            Gets the message text to use for last will messages of a specific client
+            </summary>
+            <param name="clientId">Unique identifier of the client to send the last will message for</param>
+            <returns>The message text to use for last will messages</returns>
+        </member>
+        <member name="M:Xamarin.Messaging.MessagingContext.GetProcessInitializedMessage(System.String)">
+            <summary>
+            Gets the text to use to indicate that an agent process has been initialized successfully
+            </summary>
+            <param name="sessionId">Unique identifier of the Messaging session</param>
+            <returns>The text to use to indicate that an agent process has been initialized successfully</returns>
+        </member>
+        <member name="M:Xamarin.Messaging.MessagingContext.GetProcessFailedMessage(System.String)">
+            <summary>
+            Gets the text to use to indicate that an agent process has failed
+            </summary>
+            <param name="sessionId">Unique identifier of the Messaging session</param>
+            <returns>The text to use to indicate that an agent process has failed</returns>
+        </member>
+        <member name="T:Xamarin.Messaging.MessagingPlatform">
+            <summary>
+            Possible values for supported Messaging platforms
+            </summary>
+        </member>
+        <member name="F:Xamarin.Messaging.MessagingPlatform.Unknown">
+            <summary>
+            Unknown platform
+            </summary>
+        </member>
+        <member name="F:Xamarin.Messaging.MessagingPlatform.Mac">
+            <summary>
+            macOS platform
+            </summary>
+        </member>
+        <member name="F:Xamarin.Messaging.MessagingPlatform.Windows">
+            <summary>
+            Windows platform
+            </summary>
+        </member>
+        <member name="T:Xamarin.Messaging.PlatformPath">
+            <summary>
+            Static methods to deal with multi platform path formats
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.PlatformPath.GetPathForCurrentPlatform(System.String)">
+            <summary>
+            Gets the path formatted for the current platform
+            </summary>
+            <param name="path">The path to format</param>
+            <returns>The formatted path</returns>
+        </member>
+        <member name="M:Xamarin.Messaging.PlatformPath.GetDirectoryNameForUnix(System.String)">
+            <summary>
+            Gets the directory name using Unix path format
+            </summary>
+            <param name="path">The path to get the directory name</param>
+            <returns>The directory name of the given path</returns>
+        </member>
+        <member name="M:Xamarin.Messaging.PlatformPath.GetFileNameForUnix(System.String)">
+            <summary>
+            Gets the file name using Unix path format
+            </summary>
+            <param name="path">The path to get the file name</param>
+            <returns>The file name of the given path</returns>
+        </member>
+        <member name="M:Xamarin.Messaging.PlatformPath.GetPathForUnix(System.String)">
+            <summary>
+            Gets a path using Unix path format
+            </summary>
+            <param name="path">The path to use</param>
+            <returns>The formatted path</returns>
+        </member>
+        <member name="M:Xamarin.Messaging.PlatformPath.GetPathForWindows(System.String)">
+            <summary>
+            Gets a path using Windows path format
+            </summary>
+            <param name="path">The path to use</param>
+            <returns>The formatted path</returns>
+        </member>
+        <member name="M:Xamarin.Messaging.PlatformPath.GetServerBuildPath(System.String,System.String,System.String)">
+            <summary>
+            Gets the path where an application is built in the remote server
+            </summary>
+            <param name="appName">Name of the application</param>
+            <param name="sessionId">Unique identifier of the build session</param>
+            <param name="path">Application output sub path</param>
+            <returns>The unique remote build server path of the application</returns>
+        </member>
+        <member name="M:Xamarin.Messaging.PlatformPath.GetServerBuildPath(System.String)">
+            <summary>
+            Gets the path where an application is built in the remote server
+            </summary>
+            <param name="appName">Name of the application</param>
+            <returns>The unique remote build server path of the application</returns>
+        </member>
+        <member name="T:Xamarin.Messaging.Properties.Resources">
+            <summary>
+              A strongly-typed resource class, for looking up localized strings, etc.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Properties.Resources.ResourceManager">
+            <summary>
+              Returns the cached ResourceManager instance used by this class.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Properties.Resources.Culture">
+            <summary>
+              Overrides the current thread's CurrentUICulture property for all
+              resource lookups using this strongly typed resource class.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Properties.Resources.ByteExtensions_InvalidBitPosition">
+            <summary>
+              Looks up a localized string similar to Bit position must be between 0 and 7.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Properties.Resources.ByteExtensions_InvalidByteIndex">
+            <summary>
+              Looks up a localized string similar to Byte index must be from 1 to 8, starting from msb.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Properties.Resources.MessageTypeExtensions_Topic_NotSpecified">
+            <summary>
+              Looks up a localized string similar to The contract &apos;{0}&apos; does not specify the topic attribute.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Properties.Resources.MessageTypeExtensions_TopicName_NotSpecified">
+            <summary>
+              Looks up a localized string similar to The contract &apos;{0}&apos; does not specify the topic name in the attribute.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Properties.Resources.MessagingConstants_LastWillMessage">
+            <summary>
+              Looks up a localized string similar to The Client {0} has been disconnected unexpectedly.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Properties.Resources.ProcessExtensions_AlreadyRunning">
+            <summary>
+              Looks up a localized string similar to The process is already running.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Properties.Resources.ReceiverNotFoundException_Message">
+            <summary>
+              Looks up a localized string similar to No receiver was found.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Properties.Resources.StringExtensions_DecryptError">
+            <summary>
+              Looks up a localized string similar to An error occurred while trying to decrypt data.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Properties.Resources.StringExtensions_EncryptError">
+            <summary>
+              Looks up a localized string similar to An error occurred while trying to encrypt data.
+            </summary>
+        </member>
+        <member name="T:Xamarin.Messaging.TopicAttribute">
+            <summary>
+            Represents an attribute to declare on Messaging contracts to enable them to be sent as a message or request
+            It will enable the usage of publish and subscribe topics
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.TopicAttribute.#ctor(System.String)">
+            <summary>
+            Creates an instance of <see cref="T:Xamarin.Messaging.TopicAttribute"/>
+            </summary>
+            <param name="topic">The topic to use for both publish and subscribe</param>
+        </member>
+        <member name="M:Xamarin.Messaging.TopicAttribute.#ctor(System.String,System.String)">
+            <summary>
+            Creates an instance of <see cref="T:Xamarin.Messaging.TopicAttribute"/>
+            </summary>
+            <param name="subscribeTopic">The topic to use for subscribing</param>
+            <param name="publishTopic">The topic to use for publishing</param>
+        </member>
+        <member name="P:Xamarin.Messaging.TopicAttribute.SubscribeTopic">
+            <summary>
+            Gets the topic to use for subscribing
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.TopicAttribute.PublishTopic">
+            <summary>
+            Gets the topic to use for publishing
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.TopicAttribute.SubscribePriority">
+            <summary>
+            Gets or sets the priority to use for the subscription
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.TopicAttribute.PublishPriority">
+            <summary>
+            Gets or sets the priority to use for the publishing
+            </summary>
+        </member>
+        <member name="T:System.ByteExtensions">
+            <summary>
+            Extension methods for byte payloads
+            </summary>
+        </member>
+        <member name="M:System.ByteExtensions.Bytes(System.Byte[],System.Int32,System.Int32)">
+            <summary>
+            Extract a number of bytes from a given position
+            </summary>
+            <param name="bytes">The bytes to use for the extraction</param>
+            <param name="fromIndex">The index to start counting</param>
+            <param name="count">The number of bytes to extract</param>
+            <returns>The array of bytes resulting from the extraction</returns>
+        </member>
+        <member name="T:System.Security.Cryptography.CryptographyExtensions">
+            <summary>
+            Extension methods for <see cref="T:System.Security.Cryptography.HashAlgorithm"/> to compute string hashing
+            </summary>
+        </member>
+        <member name="M:System.Security.Cryptography.CryptographyExtensions.ComputeHashAsString(System.Security.Cryptography.HashAlgorithm,System.IO.Stream)">
+            <summary>
+            Performs a string hashing for a given algorithm and input
+            </summary>
+            <param name="hashAlgorithm">Hash algorithm to use</param>
+            <param name="input">Stream to compute the hash from</param>
+            <returns>The resulting hash</returns>
+        </member>
+        <member name="M:System.Security.Cryptography.CryptographyExtensions.ComputeHashAsString(System.Security.Cryptography.HashAlgorithm,System.Byte[])">
+            <summary>
+            Performs a string hashing for a given algorithm and input
+            </summary>
+            <param name="hashAlgorithm">Hash algorithm to use</param>
+            <param name="input">Payload to compute the hash from</param>
+            <returns>The resulting hash</returns>
+        </member>
+        <member name="M:System.Security.Cryptography.CryptographyExtensions.ComputeHashAsString(System.Security.Cryptography.HashAlgorithm,System.String)">
+            <summary>
+            Performs a string hashing for a given algorithm and input
+            </summary>
+            <param name="hashAlgorithm">Hash algorithm to use</param>
+            <param name="input">Value to compute the hash from</param>
+            <returns>The resulting hash</returns>
+        </member>
+        <member name="T:System.Security.SecureStringExtensions">
+            <summary>
+            Extension methods for <see cref="T:System.Security.SecureString"/>
+            </summary>
+        </member>
+        <member name="M:System.Security.SecureStringExtensions.IsNullOrEmpty(System.Security.SecureString)">
+            <summary>
+            Determines if a given secure string is null or empty
+            </summary>
+            <param name="input">The secure string to analyze</param>
+            <returns>A value indicating if the secure string is null or empty</returns>
+        </member>
+        <member name="M:System.Security.SecureStringExtensions.ToUnsecureString(System.Security.SecureString)">
+            <summary>
+            Transforms a secure string into a readable string
+            </summary>
+            <param name="input">The secure string to transform</param>
+            <returns>The readable string</returns>
+        </member>
+        <member name="M:System.Security.SecureStringExtensions.ToSecureString(System.Collections.Generic.IEnumerable{System.Char})">
+            <summary>
+            Transforms a readable string into a secure string
+            </summary>
+            <param name="input">The readable string to transform</param>
+            <returns>The secure string</returns>
+        </member>
+        <member name="M:System.Security.SecureStringExtensions.Encrypt(System.Security.SecureString)">
+            <summary>
+            Encrypts a secure string
+            </summary>
+            <param name="content">The secure string to encrypt</param>
+            <returns>The encrypted string</returns>
+        </member>
+        <member name="M:System.Security.SecureStringExtensions.Decrypt(System.String)">
+            <summary>
+            Decrypts a string and converts it to a secure string
+            </summary>
+            <param name="encryptedData">The encrypted string</param>
+            <returns>The decrypted and secure string</returns>
+        </member>
+        <member name="T:System.Security.StringExtensions">
+            <summary>
+            Extension methods for string encryption and decryption
+            </summary>
+        </member>
+        <member name="M:System.Security.StringExtensions.EncryptString(System.String)">
+            <summary>
+            Encrypts a given string using DPAPI
+            </summary>
+            <param name="content">String to encrypt</param>
+            <returns>The encrypted string</returns>
+        </member>
+        <member name="M:System.Security.StringExtensions.DecryptString(System.String)">
+            <summary>
+            Decrypts a given string using DPAPI
+            </summary>
+            <param name="encryptedData">String to decrypt</param>
+            <returns>The decrypted string</returns>
+        </member>
+        <member name="T:System.EventExtensions">
+            <summary>
+            Extension methods for <see cref="T:System.EventHandler"/> to invoke events ina safe way by using exception handling
+            </summary>
+        </member>
+        <member name="M:System.EventExtensions.InvokeSafely(System.EventHandler,System.Object,System.EventArgs,System.String,System.Boolean)">
+            <summary>
+            Provides logging and exception handling capabilities to the traditional .net events invocation
+            In case of an error in any of the event handlers, the normal event invocation 
+            will break and cause the rest of the remaining handlers to not execute their logic.
+            This implementation will catch any exception that occurs in the event handlers, allowing the rest of the handlers
+            to still execute. It will also log any error that the handlers might throw.
+            Optionally, the exceptions can be catch and observed or rethrown (in case of rethrowing, only the last exception will be rethrown)
+            </summary>
+            <param name="handler">Event handler to use for retrieving subscribers</param>
+            <param name="sender">Instance that invoked the event</param>
+            <param name="e">Event arguments</param>
+            <param name="errorLogMessage">Message to log in case of an error during the event invocation</param>
+            <param name="handleError">Value that indicates if the errors should be handled, if any, or rethrown</param>
+        </member>
+        <member name="M:System.EventExtensions.InvokeSafely``1(System.EventHandler{``0},System.Object,``0,System.String,System.Boolean)">
+            <summary>
+            Provides logging and exception handling capabilities to the traditional .net events invocation
+            In case of an error in any of the event handlers, the normal event invocation 
+            will break and cause the rest of the remaining handlers to not execute their logic.
+            This implementation will catch any exception that occurs in the event handlers, allowing the rest of the handlers
+            to still execute. It will also log any error that the handlers might throw.
+            Optionally, the exceptions can be catch and observed or rethrown (in case of rethrowing, only the last exception will be rethrown)
+            </summary>
+            <param name="handler">Event handler to use for retrieving subscribers</param>
+            <param name="sender">Instance that invoked the event</param>
+            <param name="e">Event arguments</param>
+            <param name="errorLogMessage">Message to log in case of an error during the event invocation</param>
+            <param name="handleError">Value that indicates if the errors should be handled, if any, or rethrown</param>
+        </member>
+        <member name="T:System.ExceptionExtensions">
+            <summary>
+            Extension methods for <see cref="T:System.Exception"/>
+            </summary>
+        </member>
+        <member name="M:System.ExceptionExtensions.Normalize(System.Exception)">
+            <summary>
+            Normalize an exception by flattening it in case it's an <see cref="T:System.AggregateException"/>
+            </summary>
+            <param name="ex">Exception to normalize</param>
+            <returns>The normalized exception</returns>
+        </member>
+        <member name="M:System.ExceptionExtensions.FullMessage(System.Exception)">
+            <summary>
+            Gets the full message of a given exception, in case it contains inner exceptions as well
+            </summary>
+            <param name="ex">The exception to get the full message</param>
+            <returns>The full message of the exception and its inner exceptions, if any</returns>
+        </member>
+        <member name="T:System.IObservableExtensions">
+            <summary>
+            Extension methods for <see cref="T:System.IObservable`1"/> to support subscriptions with async delegates
+            </summary>
+        </member>
+        <member name="M:System.IObservableExtensions.Subscribe``1(System.IObservable{``0},System.Func{System.Threading.Tasks.Task},System.Boolean)">
+            <summary>
+            Performs an async subscription to a given observable, allowing the onNext action to return a Task
+            </summary>
+            <typeparam name="T">Type of messages to observe</typeparam>
+            <param name="source">Source observable</param>
+            <param name="onNextAsync">Async delegate to execute when a new message is received</param>
+            <param name="concurrent">A value that indicates if the async delegates are executed in parallel or sequentially</param>
+        </member>
+        <member name="M:System.IObservableExtensions.Subscribe``1(System.IObservable{``0},System.Func{System.Threading.Tasks.Task},System.Action{System.Exception},System.Boolean)">
+            <summary>
+            Performs an async subscription to a given observable, allowing the onNext action to return a Task
+            </summary>
+            <typeparam name="T">Type of messages to observe</typeparam>
+            <param name="source">Source observable</param>
+            <param name="onNextAsync">Async delegate to execute when a new message is received</param>
+            <param name="onError">Action to execute when an error occurs in the observable sequence</param>
+            <param name="concurrent">A value that indicates if the async delegates are executed in parallel or sequentially</param>
+        </member>
+        <member name="M:System.IObservableExtensions.Subscribe``1(System.IObservable{``0},System.Func{System.Threading.Tasks.Task},System.Action,System.Boolean)">
+            <summary>
+            Performs an async subscription to a given observable, allowing the onNext action to return a Task
+            </summary>
+            <typeparam name="T">Type of messages to observe</typeparam>
+            <param name="source">Source observable</param>
+            <param name="onNextAsync">Async delegate to execute when a new message is received</param>
+            <param name="onCompleted">Action to execute when the observable sequence completes</param>
+            <param name="concurrent">A value that indicates if the async delegates are executed in parallel or sequentially</param>
+        </member>
+        <member name="M:System.IObservableExtensions.Subscribe``1(System.IObservable{``0},System.Func{System.Threading.Tasks.Task},System.Action{System.Exception},System.Action,System.Boolean)">
+            <summary>
+            Performs an async subscription to a given observable, allowing the onNext action to return a Task
+            </summary>
+            <typeparam name="T">Type of messages to observe</typeparam>
+            <param name="source">Source observable</param>
+            <param name="onNextAsync">Async delegate to execute when a new message is received</param>
+            <param name="onError">Action to execute when an error occurs in the observable sequence</param>
+            <param name="onCompleted">Action to execute when the observable sequence completes</param>
+            <param name="concurrent">A value that indicates if the async delegates are executed in parallel or sequentially</param>
+        </member>
+        <member name="M:System.IObservableExtensions.Subscribe``1(System.IObservable{``0},System.Func{``0,System.Threading.Tasks.Task},System.Boolean)">
+            <summary>
+            Performs an async subscription to a given observable, allowing the onNext action to return a Task
+            </summary>
+            <typeparam name="T">Type of messages to observe</typeparam>
+            <param name="source">Source observable</param>
+            <param name="onNextAsync">Async delegate to execute when a new message is received</param>
+            <param name="concurrent">A value that indicates if the async delegates are executed in parallel or sequentially</param>
+        </member>
+        <member name="M:System.IObservableExtensions.Subscribe``1(System.IObservable{``0},System.Func{``0,System.Threading.Tasks.Task},System.Action{System.Exception},System.Boolean)">
+            <summary>
+            Performs an async subscription to a given observable, allowing the onNext action to return a Task
+            </summary>
+            <typeparam name="T">Type of messages to observe</typeparam>
+            <param name="source">Source observable</param>
+            <param name="onNextAsync">Async delegate to execute when a new message is received</param>
+            <param name="onError">Action to execute when an error occurs in the observable sequence</param>
+            <param name="concurrent">A value that indicates if the async delegates are executed in parallel or sequentially</param>
+        </member>
+        <member name="M:System.IObservableExtensions.Subscribe``1(System.IObservable{``0},System.Func{``0,System.Threading.Tasks.Task},System.Action,System.Boolean)">
+            <summary>
+            Performs an async subscription to a given observable, allowing the onNext action to return a Task
+            </summary>
+            <typeparam name="T">Type of messages to observe</typeparam>
+            <param name="source">Source observable</param>
+            <param name="onNextAsync">Async delegate to execute when a new message is received</param>
+            <param name="onCompleted">Action to execute when the observable sequence completes</param>
+            <param name="concurrent">A value that indicates if the async delegates are executed in parallel or sequentially</param>
+        </member>
+        <member name="M:System.IObservableExtensions.Subscribe``1(System.IObservable{``0},System.Func{``0,System.Threading.Tasks.Task},System.Action{System.Exception},System.Action,System.Boolean)">
+            <summary>
+            Performs an async subscription to a given observable, allowing the onNext action to return a Task
+            </summary>
+            <typeparam name="T">Type of messages to observe</typeparam>
+            <param name="source">Source observable</param>
+            <param name="onNextAsync">Async delegate to execute when a new message is received</param>
+            <param name="onError">Action to execute when an error occurs in the observable sequence</param>
+            <param name="onCompleted">Action to execute when the observable sequence completes</param>
+            <param name="concurrent">A value that indicates if the async delegates are executed in parallel or sequentially</param>
+        </member>
+        <member name="T:System.Diagnostics.Extensions">
+            <summary>
+            Extension methods for <see cref="T:System.Diagnostics.Process"/> that allows to run them using the observable pattern with <see cref="T:System.IObservable`1"/>
+            </summary>
+        </member>
+        <member name="M:System.Diagnostics.Extensions.IsRunning(System.Diagnostics.Process)">
+            <summary>
+            Indicates if a given process is already running
+            </summary>
+            <param name="process">The process to evaluate</param>
+            <returns>A value that indicates if the process is running </returns>
+        </member>
+        <member name="M:System.Diagnostics.Extensions.RunAsync(System.Diagnostics.Process,System.Diagnostics.ProcessStartInfo,System.Func{System.String,System.Boolean},System.Boolean)">
+            <summary>
+            Starts a process and returns an observable sequence of its standard output
+            The observable sequence will throw an exception if the process execution fails based on a failure condition or if it writes in the standard error
+            The observable sequence will complete when the process exits
+            </summary>
+            <param name="process">The process to start</param>
+            <param name="startInfo">The process start information</param>
+            <param name="failureCondition">The condition to use to consider a process as failed. 
+            This is useful when the process can fail but it doesn't write to the standard error. 
+            It's also useful when not all that the process writes in the standard error is a real error</param>
+            <param name="dispose">A value that indicates if the process instance should be disposed as part of the observable sequence disposing</param>
+            <returns>The observable sequence of the process</returns>
+        </member>
+        <member name="M:System.Diagnostics.Extensions.RunAsync(System.Diagnostics.Process,System.Diagnostics.ProcessStartInfo,System.Threading.CancellationToken,System.Func{System.String,System.Boolean},System.Boolean)">
+            <summary>
+            Starts a process and returns an observable sequence of its standard output
+            The observable sequence will throw an exception if the process execution fails based on a failure condition or if it writes in the standard error
+            The observable sequence will complete when the process exits
+            </summary>
+            <param name="process">The process to start</param>
+            <param name="startInfo">The process start information</param>
+            <param name="cancellationToken">Cancellation token to use to stop the process if requested</param>
+            <param name="failureCondition">The condition to use to consider a process as failed. 
+            This is useful when the process can fail but it doesn't write to the standard error. 
+            It's also useful when not all that the process writes in the standard error is a real error</param>
+            <param name="dispose">A value that indicates if the process instance should be disposed as part of the observable sequence disposing</param>
+            <returns>The observable sequence of the process</returns>
+        </member>
+        <member name="M:System.Diagnostics.Extensions.ObserveAsync(System.Diagnostics.Process,System.Boolean)">
+            <summary>
+            Observes an already running process and returns its output as an observable sequence
+            The observable sequence will throw an exception if the process execution fails
+            The observable sequence will complete when the process exits
+            </summary>
+            <param name="process">The process to observe</param>
+            <param name="dispose">A value that indicates if the process instance should be disposed as part of the observable sequence disposing</param>
+            <returns>The observable sequence of the process</returns>
+        </member>
+        <member name="T:System.Threading.SemaphoreSlimExtensions">
+            <summary>
+            Extension methods for <see cref="T:System.Threading.SemaphoreSlim"/>
+            </summary>
+        </member>
+        <member name="M:System.Threading.SemaphoreSlimExtensions.TryRelease(System.Threading.SemaphoreSlim,System.Int32,System.Int32)">
+            <summary>
+            Try to release the <see cref="T:System.Threading.SemaphoreSlim"/> instance
+            </summary>
+            <param name="semaphore">The <see cref="T:System.Threading.SemaphoreSlim"/> instance</param>
+            <param name="maxCount">The maximum number of requests for the semaphore that can be granted concurrently. 
+            This value should be the same as the constructor parameter with the same name, passed to <see cref="T:System.Threading.SemaphoreSlim"/> when instantiating it</param>
+            <param name="releaseCount">The number of times to exit the semaphore</param>
+            <returns>A value that indicates if the semaphore was released or if it was already full</returns>
+        </member>
+    </members>
+</doc>

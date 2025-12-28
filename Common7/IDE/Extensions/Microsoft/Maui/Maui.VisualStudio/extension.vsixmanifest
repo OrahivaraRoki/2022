@@ -1,0 +1,52 @@
+<PackageManifest Version="2.0.0" xmlns="http://schemas.microsoft.com/developer/vsx-schema/2011">
+  <Metadata>
+    <Identity Id="Xamarin.VisualStudio" Version="18.0.345" Language="en-US" Publisher="Microsoft" />
+    <DisplayName>.NET MAUI Tools</DisplayName>
+    <Description xml:space="preserve">Visual Studio extension to enable .NET MAUI development.</Description>
+  </Metadata>
+  <Installation AllUsers="true" SystemComponent="true" Experimental="false">
+    <InstallationTarget Id="Microsoft.VisualStudio.Community" Version="[18.0, 19.0)">
+      <ProductArchitecture>amd64</ProductArchitecture>
+    </InstallationTarget>
+    <InstallationTarget Id="Microsoft.VisualStudio.Community" Version="[18.0, 19.0)">
+      <ProductArchitecture>arm64</ProductArchitecture>
+    </InstallationTarget>
+  </Installation>
+  <Dependencies>
+    <Dependency Id="Microsoft.Framework.NDP" DisplayName="Microsoft .NET Framework" Version="[4.5,)" />
+    <Dependency Id="Microsoft.VisualStudio.MPF" DisplayName="Visual Studio MPF" Version="[11.0,)" />
+  </Dependencies>
+  <Prerequisites>
+    <Prerequisite Id="Microsoft.VisualStudio.Component.CoreEditor" Version="[18.0, 19.0)" DisplayName="Visual Studio core editor" />
+  </Prerequisites>
+  <Assets>
+    <Asset Type="Microsoft.VisualStudio.VsPackage" Path="static.pkgdef" />
+    <Asset Type="Microsoft.VisualStudio.VsPackage" Path="static.14+.pkgdef" />
+    <Asset Type="Microsoft.VisualStudio.VsPackage" Path="BindingRedirects.pkgdef" />
+    <!-- Xamarin.VisualStudio.Shell -->
+    <Asset Type="Microsoft.VisualStudio.VsPackage" Path="Xamarin.VisualStudio.Shell.pkgdef" />
+    <Asset Type="Microsoft.VisualStudio.MefComponent" Path="Xamarin.VisualStudio.Shell.dll" />
+    <Asset Type="Microsoft.VisualStudio.MefComponent" Path="Xamarin.VisualStudio.dll" />
+    <Asset Type="Microsoft.VisualStudio.MefComponent" Path="Xamarin.VisualStudio.Windows.dll" />
+    <Asset Type="Microsoft.VisualStudio.MefComponent" Path="Xamarin.VisualStudio.Publishing.dll" />
+    <Asset Type="Microsoft.VisualStudio.MefComponent" Path="Merq.VisualStudio.dll" />
+    <!-- Xamarin.VisualStudio.Android -->
+    <Asset Type="Microsoft.VisualStudio.VsPackage" Path="Xamarin.VisualStudio.Android.pkgdef" />
+    <Asset Type="Microsoft.VisualStudio.MefComponent" Path="Xamarin.VisualStudio.Android.dll" />
+    <Asset Type="Microsoft.VisualStudio.VsPackage" Path="Android.pkgdef" />
+    <!-- Xamarin.VisualStudio.iOS -->
+    <Asset Type="Microsoft.VisualStudio.VsPackage" Path="Xamarin.VisualStudio.IOS.pkgdef" />
+    <Asset Type="Microsoft.VisualStudio.MefComponent" Path="Xamarin.VisualStudio.IOS.dll" />
+    <!-- Xamarin.MacDev.AppleSigning -->
+    <Asset Type="Microsoft.VisualStudio.MefComponent" Path="Xamarin.MacDev.AppleSigning.dll" />
+    <!-- Xamarin.Messaging -->
+    <Asset Type="Microsoft.VisualStudio.MefComponent" Path="Xamarin.Messaging.Windows.dll" />
+    <Asset Type="Microsoft.VisualStudio.MefComponent" Path="Xamarin.Messaging.Integration.dll" />
+    <Asset Type="Microsoft.VisualStudio.MefComponent" Path="Xamarin.Messaging.Ssh.dll" />
+    <!-- Features -->
+    <Asset Type="Microsoft.VisualStudio.VsPackage" Path="Xamarin.VisualStudio.DeviceLog.pkgdef" />
+    <Asset Type="Microsoft.VisualStudio.MefComponent" Path="Xamarin.VisualStudio.DeviceLog.dll" />
+    <Asset Type="Microsoft.VisualStudio.VsPackage" Path="Xamarin.VisualStudio.Maui.DotNetProperties.pkgdef" />
+    <Asset Type="Microsoft.VisualStudio.MefComponent" Path="Xamarin.VisualStudio.Maui.DotNetProperties.dll" />
+  </Assets>
+</PackageManifest>

@@ -1,0 +1,1046 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AFG_Legend" xml:space="preserve">
+    <value>Кадров в секунду</value>
+  </data>
+  <data name="AFG_Title" xml:space="preserve">
+    <value>Пропускная способность визуализации</value>
+  </data>
+  <data name="AFG_Unit" xml:space="preserve">
+    <value>Кадров в секунду</value>
+  </data>
+  <data name="AnalyzeDataStatus" xml:space="preserve">
+    <value>Анализ собранных данных:</value>
+  </data>
+  <data name="CPUChartTitle" xml:space="preserve">
+    <value>Использование ЦП (%)</value>
+  </data>
+  <data name="CPUTooltipCategoryLabel" xml:space="preserve">
+    <value>Категория</value>
+  </data>
+  <data name="CPUTooltipUtilizationLabel" xml:space="preserve">
+    <value>Использование</value>
+  </data>
+  <data name="DurationLabelInclusive" xml:space="preserve">
+    <value>Длительность (общая): {0}</value>
+    <comment>placeholder 0 is replaced with a string containing the number of ms</comment>
+  </data>
+  <data name="GCLegendTooltip" xml:space="preserve">
+    <value>Обозначает время, затраченное на сбор памяти для объектов, которые более не используются</value>
+  </data>
+  <data name="GenericDataProcessingError" xml:space="preserve">
+    <value>При обработке собранных данных произошла ошибка. Код ошибки: {0}.</value>
+    <comment>placeholder 0 is replaced with a number that the product team or CSS can use to help diagnose the issue</comment>
+  </data>
+  <data name="HubGraphHeapLegend" xml:space="preserve">
+    <value>Использование памяти процесса (байтов исключительного пользования)</value>
+  </data>
+  <data name="RulerLifecycleMarkLabel" xml:space="preserve">
+    <value>Отметка жизненного цикла приложения</value>
+  </data>
+  <data name="RulerUserMarkLabel" xml:space="preserve">
+    <value>Пользовательская отметка</value>
+  </data>
+  <data name="MillisecondsAbbreviation" xml:space="preserve">
+    <value>мс</value>
+  </data>
+  <data name="Milliseconds" xml:space="preserve">
+    <value>мс</value>
+    <comment>Unit of time; plural.</comment>
+  </data>
+  <data name="Ruler_LifeCycleEvents" xml:space="preserve">
+    <value>Событие жизненного цикла приложения</value>
+  </data>
+  <data name="Ruler_UserMarks" xml:space="preserve">
+    <value>Пользовательская отметка</value>
+  </data>
+  <data name="RulerMarkLabel" xml:space="preserve">
+    <value>Деление линейки, указывающее на наличие следующих событий: {0}</value>
+    <comment>placeholder 0 is replaced with the tooltip content of the ruler mark(s)</comment>
+  </data>
+  <data name="Scripting_Category" xml:space="preserve">
+    <value>Скрипты</value>
+    <comment>Used in the legend &amp; in the tooltips for the CPU graph</comment>
+  </data>
+  <data name="ScriptingLegendTooltip" xml:space="preserve">
+    <value>Обозначает время, затраченное на синтаксический разбор и выполнение JavaScript. Сюда относятся события DOM, таймеры, оценка скрипта и обратные вызовы кадров анимации</value>
+  </data>
+  <data name="SecondsAbbreviation" xml:space="preserve">
+    <value>с.</value>
+  </data>
+  <data name="Seconds" xml:space="preserve">
+    <value>с</value>
+    <comment>Unit of time; plural.</comment>
+  </data>
+  <data name="StartTimeLabel" xml:space="preserve">
+    <value>Время запуска: {0}</value>
+    <comment>placeholder 0 is replaced with a string containing the number of ms</comment>
+  </data>
+  <data name="TimelineLabel" xml:space="preserve">
+    <value>Сведения о временной шкале</value>
+  </data>
+  <data name="TimelineSortDuration" xml:space="preserve">
+    <value>Длительность (общая)</value>
+  </data>
+  <data name="TimelineSortLabel" xml:space="preserve">
+    <value>Сортировка по:</value>
+  </data>
+  <data name="TimelineSortStartTime" xml:space="preserve">
+    <value>Время запуска</value>
+  </data>
+  <data name="Unknown_Category" xml:space="preserve">
+    <value>Другие</value>
+    <comment>Used in the legend &amp; in the tooltips for the CPU graph</comment>
+  </data>
+  <data name="UnknownLegendTooltip" xml:space="preserve">
+    <value>Обозначает неклассифицированную работу в известных потоках</value>
+  </data>
+  <data name="RulerTitle" xml:space="preserve">
+    <value>Диагностический сеанс</value>
+  </data>
+  <data name="ToolbarButtonClearSelection" xml:space="preserve">
+    <value>Очистить выделение</value>
+  </data>
+  <data name="ToolbarButtonResetZoom" xml:space="preserve">
+    <value>Сброс масштаба</value>
+  </data>
+  <data name="ToolbarButtonZoomIn" xml:space="preserve">
+    <value>Увеличить</value>
+  </data>
+  <data name="AddressNameLabel" xml:space="preserve">
+    <value>Имя адреса</value>
+  </data>
+  <data name="AtTargetEventPhaseLabel" xml:space="preserve">
+    <value>В целевом объекте</value>
+  </data>
+  <data name="DefaultPreventedLabel" xml:space="preserve">
+    <value>Значение по умолчанию запрещено</value>
+  </data>
+  <data name="EventNameLabel" xml:space="preserve">
+    <value>Имя события</value>
+  </data>
+  <data name="EventPhaseLabel" xml:space="preserve">
+    <value>Этап события</value>
+  </data>
+  <data name="ListenerUsesCaptureLabel" xml:space="preserve">
+    <value>Запись количества использований прослушивателя</value>
+  </data>
+  <data name="NoLabel" xml:space="preserve">
+    <value>Нет</value>
+  </data>
+  <data name="PropagationStoppedLabel" xml:space="preserve">
+    <value>Распространение остановлено</value>
+  </data>
+  <data name="ScriptUrlLabel" xml:space="preserve">
+    <value>URL-адрес скрипта</value>
+  </data>
+  <data name="StatusCodeLabel" xml:space="preserve">
+    <value>Код состояния</value>
+  </data>
+  <data name="YesLabel" xml:space="preserve">
+    <value>Да</value>
+  </data>
+  <data name="TimerTypeLabel" xml:space="preserve">
+    <value>Тип таймера</value>
+  </data>
+  <data name="TimerFiredEventDescription" xml:space="preserve">
+    <value>Истекло время запланированного таймера, что привело к выполнению связанного с ним обратного вызова.</value>
+  </data>
+  <data name="Layout" xml:space="preserve">
+    <value>Макет</value>
+    <comment>This resource name is referenced in Timeline.Intervals.xml.</comment>
+  </data>
+  <data name="TimerFired" xml:space="preserve">
+    <value>Таймер</value>
+    <comment>This resource name is referenced in Timeline.Intervals.xml.</comment>
+  </data>
+  <data name="MillisecondsLabel" xml:space="preserve">
+    <value>мс</value>
+  </data>
+  <data name="MinutesLabel" xml:space="preserve">
+    <value>мин.</value>
+  </data>
+  <data name="RulerMarkTooltipLabel" xml:space="preserve">
+    <value> в {0}</value>
+    <comment>placeholder 0 is replaced with the formatted time the mark fired.</comment>
+  </data>
+  <data name="SecondsLabel" xml:space="preserve">
+    <value>с.</value>
+  </data>
+  <data name="MinutesAbbreviation" xml:space="preserve">
+    <value>мин.</value>
+  </data>
+  <data name="AlignedBeat" xml:space="preserve">
+    <value>Кадр</value>
+    <comment>This resource name is referenced in Timeline.Intervals.xml.</comment>
+  </data>
+  <data name="EventHeaderLabel" xml:space="preserve">
+    <value>Имя события</value>
+  </data>
+  <data name="ThreadContextLabel" xml:space="preserve">
+    <value>Поток: {0}</value>
+    <comment>placeholder 0 is replaced with the threadId</comment>
+  </data>
+  <data name="UIThreadContext" xml:space="preserve">
+    <value>Поток пользовательского интерфейса</value>
+  </data>
+  <data name="CPUBarAriaLabel" xml:space="preserve">
+    <value>{0} использовал {1}% времени ЦП в {2}</value>
+    <comment>placeholder 0 is replaced with the category, placeholder 1 is replaced with the percentage of time spent, and placeholder 2 is replaced with the formatted time</comment>
+  </data>
+  <data name="CPUGraphAriaLabel" xml:space="preserve">
+    <value>Гистограмма, представляющая использование ЦП приложением. Для навигации используйте клавиши со стрелками вправо и влево.</value>
+  </data>
+  <data name="VisualThroughputGraphAriaLabel" xml:space="preserve">
+    <value>График с линией шага, представляющий пропускную способность визуализации приложения в кадрах в секунду. Для навигации используйте клавиши со стрелками вправо и влево.</value>
+  </data>
+  <data name="VisualThroughputStepAriaLabel" xml:space="preserve">
+    <value>{0} кадров в секунду в {1}</value>
+    <comment>placeholder 0 is the fps value, and placeholder 1 is the formatted time</comment>
+  </data>
+  <data name="EventsTimelineAriaLabel" xml:space="preserve">
+    <value>Прокручиваемая диаграмма Ганта, на которой отображается последовательность событий, произошедших в течение выделенного отрезка времени. Для навигации используйте клавиши со стрелками вверх и вниз.</value>
+  </data>
+  <data name="EventsTimelineEventAriaLabel" xml:space="preserve">
+    <value>Событие {0} с временем начала {1} и длительностью {2}</value>
+    <comment>placeholder 0 is replaced with the event name, placeholder 1 is replaced with start time, placeholder 2 is replaced with duration</comment>
+  </data>
+  <data name="RulerAriaLabel" xml:space="preserve">
+    <value>Минимальное значение линейки — "{0}", максимальное значение линейки — "{1}"</value>
+    <comment>placeholder 0 and placeholder 1 are time with units</comment>
+  </data>
+  <data name="RulerLeftSliderAriaLabel" xml:space="preserve">
+    <value>Левый ползунок</value>
+  </data>
+  <data name="RulerRightSliderAriaLabel" xml:space="preserve">
+    <value>Правый ползунок</value>
+  </data>
+  <data name="RulerSliderAriaValueText" xml:space="preserve">
+    <value>Текущее значение — {0}. Минимальное значение — {1}. Максимальное значение — {2}.</value>
+    <comment>placeholder 0, placeholder 1 and placeholder 2 are time with units</comment>
+  </data>
+  <data name="DurationLabelExclusive" xml:space="preserve">
+    <value>Длительность (собственная): {0}</value>
+    <comment>placeholder 0 is replaced with a string containing the number of ms</comment>
+  </data>
+  <data name="AlignedBeatEventDescription" xml:space="preserve">
+    <value>Ожидающие визуальные изменения, внесенные в DOM, были обработаны, поэтому отображение приложения можно обновить.</value>
+  </data>
+  <data name="GarbageCollectionEventDescription" xml:space="preserve">
+    <value>Среда выполнения CLR провела аудит текущего использования памяти, чтобы определить, какие объекты не имеют указывающих на них ссылок и подлежат сборке мусора. Блокирующие сборки мусора могут негативно повлиять на скорость реагирования приложения, так как при этом приостанавливается выполнение всех управляемых потоков. Частые и длительные сборки мусора могут ограничивать скорость реагирования приложения.</value>
+  </data>
+  <data name="LayoutEventDescription" xml:space="preserve">
+    <value>В визуальное дерево XAML были внесены изменения, требующие вычисления размера и/или положения всех затронутых элементов.</value>
+  </data>
+  <data name="GraphCollapseAriaLabel" xml:space="preserve">
+    <value>Нажмите клавишу ВВОД, чтобы свернуть график.</value>
+  </data>
+  <data name="GraphExpandAriaLabel" xml:space="preserve">
+    <value>Нажмите клавишу ВВОД, чтобы развернуть график.</value>
+  </data>
+  <data name="OriginLabel" xml:space="preserve">
+    <value>Начало</value>
+  </data>
+  <data name="DimensionsLabel" xml:space="preserve">
+    <value>Измерения</value>
+  </data>
+  <data name="ScriptContentPreviewLabel" xml:space="preserve">
+    <value>Просмотр содержимого</value>
+  </data>
+  <data name="F12ToolTitle" xml:space="preserve">
+    <value>Скорость реагирования ИП</value>
+  </data>
+  <data name="TASK_DoEnReNo" xml:space="preserve">
+    <value>(принудительный макет)</value>
+  </data>
+  <data name="TASK_DoInsElm" xml:space="preserve">
+    <value>(вставить элемент)</value>
+  </data>
+  <data name="TASK_Fi" xml:space="preserve">
+    <value>(обнаружено изменение стиля)</value>
+  </data>
+  <data name="TASK_FiCmpFmt" xml:space="preserve">
+    <value>(вычисление стиля)</value>
+  </data>
+  <data name="UnknownTask" xml:space="preserve">
+    <value>(неизвестная задача)</value>
+  </data>
+  <data name="TASK_TableBox" xml:space="preserve">
+    <value>создан родительский элемент для display:table</value>
+    <comment>display:table is code and should not be translated</comment>
+  </data>
+  <data name="TASK_SvgCssBox" xml:space="preserve">
+    <value>был создан корневой контейнер для содержимого SVG</value>
+  </data>
+  <data name="TASK_PageFrame" xml:space="preserve">
+    <value>страница в потоке с разбиением на страницы</value>
+  </data>
+  <data name="TASK_DocumentResize" xml:space="preserve">
+    <value>изменение размера документа</value>
+  </data>
+  <data name="TASK_TextBlock" xml:space="preserve">
+    <value>текстовый блок</value>
+  </data>
+  <data name="TASK_LineBox" xml:space="preserve">
+    <value>строка текста</value>
+  </data>
+  <data name="UnknownElement" xml:space="preserve">
+    <value>нет данных</value>
+  </data>
+  <data name="InclusiveTimeDetailsHeader" xml:space="preserve">
+    <value>Сводка по общему времени:</value>
+    <comment>Inclusive time details breakdown</comment>
+  </data>
+  <data name="UnknownTimerType" xml:space="preserve">
+    <value>Неизвестный таймер</value>
+  </data>
+  <data name="MethodNameLabel" xml:space="preserve">
+    <value>Имя</value>
+  </data>
+  <data name="SourceLocationLabel" xml:space="preserve">
+    <value>Исходное расположение</value>
+  </data>
+  <data name="EventTargetLabel" xml:space="preserve">
+    <value>Цель события</value>
+  </data>
+  <data name="SourceLocationLink" xml:space="preserve">
+    <value>{0} ({1},{2})</value>
+  </data>
+  <data name="InclusiveTimeAriaLabel" xml:space="preserve">
+    <value>Кольцевой график, показывающий, события каких типов потребляют большую часть времени ЦП в потоке пользовательского интерфейса.</value>
+  </data>
+  <data name="DonutSectorAriaLabel" xml:space="preserve">
+    <value>Событие {0}: процент времени — {1}, общее время выполнения — {2}.</value>
+    <comment>placeholder 0 is the event name, placeholder 1 is the percent value of the event and placeholder 2 is the total exclusive time took to execute that event.</comment>
+  </data>
+  <data name="AccessTypeLabel" xml:space="preserve">
+    <value>Тип доступа</value>
+  </data>
+  <data name="TargetElementLabel" xml:space="preserve">
+    <value>Целевой элемент</value>
+  </data>
+  <data name="DroppedEventsWarning" xml:space="preserve">
+    <value>Поскольку целевой компьютер был пергружен во время сбора данных, часть данных о производительности была потеряна. Данные могут быть неполными, неточными или иметь неверный порядок.</value>
+  </data>
+  <data name="StylesheetUrlLabel" xml:space="preserve">
+    <value>URL-адрес таблицы стилей</value>
+  </data>
+  <data name="Percent" xml:space="preserve">
+    <value>{0}%</value>
+  </data>
+  <data name="TimeoutLabel" xml:space="preserve">
+    <value>Задержка</value>
+  </data>
+  <data name="VisualProfilerTooltip" xml:space="preserve">
+    <value>Скорость реагирования ИП {0}</value>
+    <comment>The id must link up with the manifest file for the profiler tool. placeholder 0 is a keyboard shortcut, like (Ctrl+1)</comment>
+  </data>
+  <data name="DurationLabel" xml:space="preserve">
+    <value>Длительность</value>
+  </data>
+  <data name="WarningIncompatibleStandardsModeF12" xml:space="preserve">
+    <value>Данное средство поддерживает только режимы документа 10 и выше; следовательно, в сеансе может отсутствовать некоторая информация. В целях повышения точности перейдите на вкладку "Эмуляция", измените режим документа на "Край" и запустите новый сеанс.</value>
+  </data>
+  <data name="WarningIncompatibleStandardsModeVS" xml:space="preserve">
+    <value>Этот инструмент поддерживает только (1) приложения Магазина Windows 8.1, работающие в Windows 8.1, (2) приложения Магазина Windows 8.0, работающие в Windows 8.1, и (3) Internet Explorer версии 11 или выше, работающий в режиме документов 10 или выше. Возможно, в собранных данных отсутствует необходимая информация.</value>
+  </data>
+  <data name="Navigation" xml:space="preserve">
+    <value>Навигация ({0})</value>
+    <comment>placeholder 0 is the URL that was navigated to.</comment>
+  </data>
+  <data name="UnableToNavigateToSource" xml:space="preserve">
+    <value>Сбой перехода к исходному коду из-за невозможности найти запрашиваемый файл, номер строки и (или) столбца.</value>
+  </data>
+  <data name="LayoutModeLabel" xml:space="preserve">
+    <value>Режим разметки</value>
+  </data>
+  <data name="UserMarkTooltip" xml:space="preserve">
+    <value>Указывает вызовы метода performance.mark()</value>
+  </data>
+  <data name="LifecycleMarkTooltip" xml:space="preserve">
+    <value>Показывает основные события, произошедшие за время жизни приложения</value>
+  </data>
+  <data name="VisualProfilerDisabledAtBreakpoint" xml:space="preserve">
+    <value>Профилирование отключено, если приостановлено в точке останова. Чтобы включить профилирование, необходимо остановить отладку.</value>
+  </data>
+  <data name="RulerAggregatedMarks" xml:space="preserve">
+    <value>Объединенная метка</value>
+  </data>
+  <data name="SwimlaneCollapseAriaLabel" xml:space="preserve">
+    <value>Нажмите клавишу ВВОД, чтобы свернуть график.</value>
+  </data>
+  <data name="SwimlaneExpandAriaLabel" xml:space="preserve">
+    <value>Нажмите клавишу ВВОД, чтобы развернуть график.</value>
+  </data>
+  <data name="ClearSelectionContextMenu" xml:space="preserve">
+    <value>Очистить фильтр</value>
+  </data>
+  <data name="FilterToEventContextMenu" xml:space="preserve">
+    <value>Диапазон времени фильтра для события</value>
+  </data>
+  <data name="FilterToEventTypeContextMenu" xml:space="preserve">
+    <value>Фильтрация до типа события</value>
+  </data>
+  <data name="ClearFilterContextMenu" xml:space="preserve">
+    <value>Очистить фильтр</value>
+  </data>
+  <data name="ViewSourceLabel" xml:space="preserve">
+    <value>Просмотр исходного кода</value>
+  </data>
+  <data name="EnterKey" xml:space="preserve">
+    <value>Ввод</value>
+  </data>
+  <data name="SourceInfoFileLabel" xml:space="preserve">
+    <value>Файл:</value>
+  </data>
+  <data name="SourceInfoLineLabel" xml:space="preserve">
+    <value>Строка:</value>
+  </data>
+  <data name="SourceInfoColumnLabel" xml:space="preserve">
+    <value>Столбец:</value>
+  </data>
+  <data name="SourceInfoEventLabel" xml:space="preserve">
+    <value>Событие:</value>
+  </data>
+  <data name="FilteringMenuButtonTooltipText" xml:space="preserve">
+    <value>Настроить события, отображаемые на временной шкале</value>
+  </data>
+  <data name="FilterBackgroundActivities" xml:space="preserve">
+    <value>Фоновое действие</value>
+  </data>
+  <data name="FilterIOActivities" xml:space="preserve">
+    <value>Дисковая и сетевая активность</value>
+  </data>
+  <data name="ProfileJustMyCode" xml:space="preserve">
+    <value>Профилировать только мой код (CTRL+J)</value>
+  </data>
+  <data name="ProfileAllCode" xml:space="preserve">
+    <value>Профилировать весь код (CTRL+J)</value>
+  </data>
+  <data name="RenderThread" xml:space="preserve">
+    <value>Обрабатывающий поток</value>
+  </data>
+  <data name="DownloadThread" xml:space="preserve">
+    <value>Поток загрузки</value>
+  </data>
+  <data name="FilterDurationThreshold" xml:space="preserve">
+    <value>Пренебрежительно малая активность пользовательского интерфейса (&lt; {0})</value>
+    <comment>placeholder 0 is the time, like 1ms</comment>
+  </data>
+  <data name="Formatting" xml:space="preserve">
+    <value>Форматирование</value>
+  </data>
+  <data name="ElementFormatting" xml:space="preserve">
+    <value>Форматирование элементов</value>
+  </data>
+  <data name="TooltipTimeLabel" xml:space="preserve">
+    <value>Время</value>
+  </data>
+  <data name="TooltipValueLabel" xml:space="preserve">
+    <value>Значение</value>
+  </data>
+  <data name="F12StartButtonTooltip" xml:space="preserve">
+    <value>Начать сеанс профилирования (CTRL+E)</value>
+  </data>
+  <data name="F12StopButtonTooltip" xml:space="preserve">
+    <value>Остановить сеанс профилирования (CTRL+E)</value>
+  </data>
+  <data name="F12StartProfilingMessage" xml:space="preserve">
+    <value>Запустить профилирование для начала сеанса производительности (CTRL+E)</value>
+  </data>
+  <data name="F12StopProfilingMessage" xml:space="preserve">
+    <value>Остановить профилирование для создания отчета (CTRL+E)</value>
+  </data>
+  <data name="IntervalTimerTypeLabel" xml:space="preserve">
+    <value>Интервал</value>
+  </data>
+  <data name="TimelineSortTooltip" xml:space="preserve">
+    <value>Сортировать события по продолжительности или времени начала</value>
+  </data>
+  <data name="TimeoutTimerTypeLabel" xml:space="preserve">
+    <value>Время ожидания</value>
+  </data>
+  <data name="FilterScenarios" xml:space="preserve">
+    <value>Сценарии</value>
+  </data>
+  <data name="StartMarkName" xml:space="preserve">
+    <value>Начальная метка</value>
+  </data>
+  <data name="EndMarkName" xml:space="preserve">
+    <value>Конечная метка</value>
+  </data>
+  <data name="Frame" xml:space="preserve">
+    <value>Кадр</value>
+  </data>
+  <data name="FilterFrames" xml:space="preserve">
+    <value>Кадры</value>
+  </data>
+  <data name="MillisecondsSelectedLabel" xml:space="preserve">
+    <value>выбраны миллисекунды</value>
+  </data>
+  <data name="SecondsSelectedLabel" xml:space="preserve">
+    <value>выбраны секунды</value>
+  </data>
+  <data name="MinutesSelectedLabel" xml:space="preserve">
+    <value>выбраны минуты</value>
+  </data>
+  <data name="EventNameFilterPlaceholder" xml:space="preserve">
+    <value>Фильтр имен событий</value>
+  </data>
+  <data name="EventNameFilterTooltip" xml:space="preserve">
+    <value>Фильтровать события верхнего уровня по имени или типу</value>
+  </data>
+  <data name="MutationObserver" xml:space="preserve">
+    <value>Наблюдатель мутаций</value>
+    <comment>This resource name is referenced in Timeline.Intervals.xml.</comment>
+  </data>
+  <data name="MutationObserverEventDescription" xml:space="preserve">
+    <value>Один или несколько отслеживаемых элементов DOM были изменены, вследствие чего был выполнен связанный с MutationObserver обратный вызов.</value>
+  </data>
+  <data name="FrameGroupingTooltip" xml:space="preserve">
+    <value>Группировать события верхнего уровня по кадрам</value>
+  </data>
+  <data name="F12OpenSessionButtonTooltip" xml:space="preserve">
+    <value>Импорт сеанса профилирования (CTRL+O)</value>
+  </data>
+  <data name="F12SaveSessionButtonTooltip" xml:space="preserve">
+    <value>Экспорт сеанса профилирования (CTRL+S)</value>
+  </data>
+  <data name="OpenSessionFailedMessage" xml:space="preserve">
+    <value>Импортированный сеанс не содержит допустимых данных о производительности. Используйте другой файл.</value>
+  </data>
+  <data name="SaveSessionFailedMessage" xml:space="preserve">
+    <value>Произошла ошибка во время экспорта сеанса профилирования. Повторите попытку.</value>
+  </data>
+  <data name="FilterUIActivities" xml:space="preserve">
+    <value>Активность пользовательского интерфейса</value>
+  </data>
+  <data name="WrongDataSource" xml:space="preserve">
+    <value>Неверный формат базовых данных</value>
+  </data>
+  <data name="DurationFilterAll" xml:space="preserve">
+    <value>Длительность события: все</value>
+  </data>
+  <data name="DurationFilterTimed" xml:space="preserve">
+    <value>Длительность события: &gt; {0}</value>
+    <comment>placeholder 0 is the time threshold that is used for the filter (e.g. 1ms)</comment>
+  </data>
+  <data name="DurationFilterTooltip" xml:space="preserve">
+    <value>Фильтрация высокоуровневых событий по их общей длительности</value>
+  </data>
+  <data name="BackgroundActivityFilterTooltip" xml:space="preserve">
+    <value>Показать события, которые произошли в фоновом потоке (например, декодирование изображений, сборка мусора)</value>
+  </data>
+  <data name="IOFilterTooltip" xml:space="preserve">
+    <value>Показать HTTP-запросы и дисковые операции ввода-вывода</value>
+  </data>
+  <data name="UIActivityFilterTooltip" xml:space="preserve">
+    <value>Показать события, произошедшие в потоке пользовательского интерфейса и (или) обрабатывающем потоке (например, обработчики событий DOM, структура)</value>
+  </data>
+  <data name="ScenariosFilterTooltip" xml:space="preserve">
+    <value>Показать такие сценарии, как измерение пользователей, загрузка страниц и входные данные</value>
+  </data>
+  <data name="SectorTooltipFormat" xml:space="preserve">
+    <value>{0}: {1} % ({2})</value>
+    <comment>placeholder 0 is the name of the Event, placeholder 1 is the percent value and placeholder 2 is the timestamp of the event.</comment>
+  </data>
+  <data name="Idle" xml:space="preserve">
+    <value>Неактивен</value>
+  </data>
+  <data name="SelectionDurationLabel" xml:space="preserve">
+    <value>Длительность выбора: {0}</value>
+    <comment>placeholder 0 is replaced with a string-formatted duration (e.g.:  123 ms)</comment>
+  </data>
+  <data name="UIThreadSummaryHeader" xml:space="preserve">
+    <value>Обзор потока пользовательского интерфейса:</value>
+  </data>
+  <data name="GC" xml:space="preserve">
+    <value>Сборка мусора</value>
+  </data>
+  <data name="XamlParsing" xml:space="preserve">
+    <value>Анализ</value>
+  </data>
+  <data name="AppCode" xml:space="preserve">
+    <value>Код приложения</value>
+  </data>
+  <data name="XamlLayout" xml:space="preserve">
+    <value>Макет</value>
+  </data>
+  <data name="XamlOther" xml:space="preserve">
+    <value>Другие данные XAML</value>
+  </data>
+  <data name="ParsingEventDescription" xml:space="preserve">
+    <value>Было обнаружено содержимое XAML, требующее анализа файлов XAML, а также создания объектов и/или элементов.</value>
+  </data>
+  <data name="ParsingIntervalExclusiveCount" xml:space="preserve">
+    <value>Элементы (собственные)</value>
+  </data>
+  <data name="ParsingIntervalFileName" xml:space="preserve">
+    <value>Файл</value>
+  </data>
+  <data name="ParsingIntervalInclusiveCount" xml:space="preserve">
+    <value>Элементы (общие)</value>
+  </data>
+  <data name="GarbageCollectionIntervalCount" xml:space="preserve">
+    <value>Счетчик</value>
+  </data>
+  <data name="GarbageCollectionIntervalGeneration" xml:space="preserve">
+    <value>Создание</value>
+  </data>
+  <data name="GarbageCollectionIntervalReason" xml:space="preserve">
+    <value>Причина</value>
+  </data>
+  <data name="GarbageCollectionIntervalType" xml:space="preserve">
+    <value>Тип</value>
+  </data>
+  <data name="GarbageCollectionReason0" xml:space="preserve">
+    <value>Выделение кучи маленьких объектов.</value>
+  </data>
+  <data name="GarbageCollectionReason1" xml:space="preserve">
+    <value>Принудительная.</value>
+  </data>
+  <data name="GarbageCollectionReason2" xml:space="preserve">
+    <value>Нехватка памяти.</value>
+  </data>
+  <data name="GarbageCollectionReason3" xml:space="preserve">
+    <value>Нехватка памяти.</value>
+  </data>
+  <data name="GarbageCollectionReason4" xml:space="preserve">
+    <value>Выделение кучи больших объектов.</value>
+  </data>
+  <data name="GarbageCollectionReason5" xml:space="preserve">
+    <value>Недостаточно места (для кучи маленьких объектов).</value>
+  </data>
+  <data name="GarbageCollectionReason6" xml:space="preserve">
+    <value>Недостаточно места (для кучи больших объектов).</value>
+  </data>
+  <data name="GarbageCollectionReason7" xml:space="preserve">
+    <value>Принудительная, но не блокирующая.</value>
+  </data>
+  <data name="GarbageCollectionType0" xml:space="preserve">
+    <value>Блокирующая сборка мусора произошла за пределами фоновой сборки мусора.</value>
+  </data>
+  <data name="GarbageCollectionType1" xml:space="preserve">
+    <value>Фоновая сборка мусора.</value>
+  </data>
+  <data name="GarbageCollectionType2" xml:space="preserve">
+    <value>Блокирующая сборка мусора произошла во время фоновой сборки мусора.</value>
+  </data>
+  <data name="LayoutIntervalElementCount" xml:space="preserve">
+    <value>Затронутые элементы</value>
+  </data>
+  <data name="NetworkEventDescription" xml:space="preserve">
+    <value>В приложении был выполнен сетевой запрос. Воспринимаемая пользователем скорость реагирования приложения может снизиться при наличии задержек в обслуживании запроса или при приеме/отправке большого объема данных.</value>
+  </data>
+  <data name="NetworkIntervalContentType" xml:space="preserve">
+    <value>Тип содержимого</value>
+  </data>
+  <data name="NetworkIntervalMethod" xml:space="preserve">
+    <value>Метод</value>
+  </data>
+  <data name="NetworkIntervalReceivedBytes" xml:space="preserve">
+    <value>Принято</value>
+  </data>
+  <data name="NetworkIntervalSentBytes" xml:space="preserve">
+    <value>Отправлено</value>
+  </data>
+  <data name="NetworkIntervalStatusCode" xml:space="preserve">
+    <value>Код состояния</value>
+  </data>
+  <data name="NetworkIntervalUrl" xml:space="preserve">
+    <value>Адрес</value>
+  </data>
+  <data name="Network" xml:space="preserve">
+    <value>Сеть</value>
+  </data>
+  <data name="NetworkIntervalStatusCodeValue" xml:space="preserve">
+    <value>HTTP/1.1 {0} {1}</value>
+  </data>
+  <data name="GarbageCollectionReasonUnknown" xml:space="preserve">
+    <value>Нет данных</value>
+  </data>
+  <data name="GarbageCollectionTypeUnknown" xml:space="preserve">
+    <value>Нет данных</value>
+  </data>
+  <data name="NetworkIntervalDetailsHintTooltip" xml:space="preserve">
+    <value>Полезные данные: {0}</value>
+  </data>
+  <data name="ParsingIntervalDetailsHintTooltip" xml:space="preserve">
+    <value>Всего элементов: {0}</value>
+  </data>
+  <data name="GCEventTooltip" xml:space="preserve">
+    <value>Сборка мусора 
+Причина: {0}</value>
+  </data>
+  <data name="LayoutEventTooltip" xml:space="preserve">
+    <value>Структура XAML
+Затронутые элементы: {0}</value>
+  </data>
+  <data name="NetworkEventTooltip" xml:space="preserve">
+    <value>Сеть
+Адрес: {0}</value>
+  </data>
+  <data name="ParsingEventTooltip" xml:space="preserve">
+    <value>Анализ XAML
+Файл: {0}</value>
+  </data>
+  <data name="ByteUnits" xml:space="preserve">
+    <value>Б</value>
+  </data>
+  <data name="KilobyteUnits" xml:space="preserve">
+    <value>КБ</value>
+  </data>
+  <data name="MegabyteUnits" xml:space="preserve">
+    <value>МБ</value>
+  </data>
+  <data name="GigabyteUnits" xml:space="preserve">
+    <value>ГБ</value>
+  </data>
+  <data name="Bytes" xml:space="preserve">
+    <value>байт</value>
+  </data>
+  <data name="Kilobytes" xml:space="preserve">
+    <value>КБ</value>
+  </data>
+  <data name="Megabytes" xml:space="preserve">
+    <value>МБ</value>
+  </data>
+  <data name="Gigabytes" xml:space="preserve">
+    <value>ГБ</value>
+  </data>
+  <data name="IntervalDetailsHintText" xml:space="preserve">
+    <value>[{0}]</value>
+  </data>
+  <data name="DetailsTabHeader" xml:space="preserve">
+    <value>Подробно</value>
+  </data>
+  <data name="UIElementCostEventDescription" xml:space="preserve">
+    <value>В этот элемент были внесены изменения, требующие вычисления его размера и/или положения.</value>
+  </data>
+  <data name="UIElementCostEventTooltip" xml:space="preserve">
+    <value>{0}
+Элементы (общие): {1}</value>
+  </data>
+  <data name="UIElementCostClass" xml:space="preserve">
+    <value>Класс</value>
+  </data>
+  <data name="UIElementCostCount" xml:space="preserve">
+    <value>Счетчик</value>
+  </data>
+  <data name="UIElementCostName" xml:space="preserve">
+    <value>Имя</value>
+  </data>
+  <data name="UIElementCostTemplateName" xml:space="preserve">
+    <value>Имя шаблона</value>
+  </data>
+  <data name="UIElementCostTemplateName_Implicit" xml:space="preserve">
+    <value>Неявный стиль</value>
+  </data>
+  <data name="UIElementCostTemplateName_Inline" xml:space="preserve">
+    <value>Встроенное определение</value>
+  </data>
+  <data name="UIElementCostTemplateName_Unknown" xml:space="preserve">
+    <value>Нет данных</value>
+  </data>
+  <data name="XamlUIElementCost" xml:space="preserve">
+    <value>Элемент</value>
+  </data>
+  <data name="FrameNavigationEventClass" xml:space="preserve">
+    <value>Тип</value>
+  </data>
+  <data name="FrameNavigationEventDescription" xml:space="preserve">
+    <value>Визуальное содержимое было загружено в результате навигации по кадрам.</value>
+  </data>
+  <data name="FrameNavigationEventFromCache" xml:space="preserve">
+    <value>Из кэша</value>
+  </data>
+  <data name="FrameNavigationEventNavigationMode0" xml:space="preserve">
+    <value>Создать</value>
+  </data>
+  <data name="FrameNavigationEventNavigationMode1" xml:space="preserve">
+    <value>Назад</value>
+  </data>
+  <data name="FrameNavigationEventNavigationMode2" xml:space="preserve">
+    <value>Вперед</value>
+  </data>
+  <data name="FrameNavigationEventNavigationMode3" xml:space="preserve">
+    <value>Обновить</value>
+  </data>
+  <data name="FrameNavigationEventNavigationModeUnknown" xml:space="preserve">
+    <value>Нет данных</value>
+  </data>
+  <data name="FrameNavigationEventTooltip" xml:space="preserve">
+    <value>Загрузка страницы XAML
+Тип: {0}</value>
+  </data>
+  <data name="XamlFrameNavigation" xml:space="preserve">
+    <value>Загрузка страницы</value>
+  </data>
+  <data name="FrameNavigationEventNavigationModeLabel" xml:space="preserve">
+    <value>Режим навигации</value>
+  </data>
+  <data name="DiskIo" xml:space="preserve">
+    <value>Диск</value>
+  </data>
+  <data name="DiskIODescription" xml:space="preserve">
+    <value>В приложении был выполнен дисковый запрос ввода-вывода. Воспринимаемая пользователем скорость реагирования приложения может снизиться при медленном доступе к диску или при потребности в считывании или записи большого объема данных.</value>
+  </data>
+  <data name="DiskIOTooltip" xml:space="preserve">
+    <value>Диск
+Операция: {0}
+Имя файла: {1}</value>
+  </data>
+  <data name="DiskIOIntervalDetailsHintTooltip" xml:space="preserve">
+    <value>Полезные данные: {0}</value>
+  </data>
+  <data name="DiskIOType0" xml:space="preserve">
+    <value>Чтение</value>
+  </data>
+  <data name="DiskIOType1" xml:space="preserve">
+    <value>Запись</value>
+  </data>
+  <data name="DiskIOType2" xml:space="preserve">
+    <value>Запись на диск</value>
+  </data>
+  <data name="DiskIOTypeUnknown" xml:space="preserve">
+    <value>Нет данных</value>
+  </data>
+  <data name="DiskIOIntervalFileName" xml:space="preserve">
+    <value>Файл</value>
+  </data>
+  <data name="DiskIOIntervalSize" xml:space="preserve">
+    <value>Размер</value>
+  </data>
+  <data name="DiskIOIntervalOperation" xml:space="preserve">
+    <value>Операция</value>
+  </data>
+  <data name="XamlRender" xml:space="preserve">
+    <value>Прорисовка</value>
+  </data>
+  <data name="XamlRenderDescription" xml:space="preserve">
+    <value>Происходит, когда элементы XAML преобразуются в примитивы визуализации, а полученные данные отправляются в конвейер композиции.</value>
+  </data>
+  <data name="XamlRenderTooltip" xml:space="preserve">
+    <value>Прорисовка</value>
+  </data>
+  <data name="ImagePreviewHeader" xml:space="preserve">
+    <value>Просмотр изображения ({0} x {1})</value>
+  </data>
+  <data name="DiskIOIntervalPath" xml:space="preserve">
+    <value>Путь</value>
+  </data>
+  <data name="ParsingIntervalPath" xml:space="preserve">
+    <value>Путь</value>
+  </data>
+  <data name="ParsingFromStringEventTooltip" xml:space="preserve">
+    <value>Анализ XAML
+Файл: из строки</value>
+  </data>
+  <data name="ParsingFromStringValue" xml:space="preserve">
+    <value>Из строки</value>
+  </data>
+  <data name="IO" xml:space="preserve">
+    <value>Ввод-вывод</value>
+  </data>
+  <data name="UIThreadIndicatorTooltip" xml:space="preserve">
+    <value>Операция была выполнена потоком пользовательского интерфейса.</value>
+  </data>
+  <data name="ViewSettingsMenuButtonTooltipText" xml:space="preserve">
+    <value>Параметры представления</value>
+  </data>
+  <data name="ShowDurationSelfInTimeline" xml:space="preserve">
+    <value>Показать длительность (собственную) на временной шкале</value>
+  </data>
+  <data name="ShowDurationSelfInTimelineTooltip" xml:space="preserve">
+    <value>Показать длительность (собственную) на временной шкале</value>
+  </data>
+  <data name="ShowHintTextInTimeline" xml:space="preserve">
+    <value>Показать текст подсказки на временной шкале</value>
+  </data>
+  <data name="ShowHintTextInTimelineTooltip" xml:space="preserve">
+    <value>Показать текст подсказки на временной шкале</value>
+  </data>
+  <data name="ShowQualifiersInEventNames" xml:space="preserve">
+    <value>Показать квалификаторы в имени события</value>
+  </data>
+  <data name="ShowQualifiersInEventNamesTooltip" xml:space="preserve">
+    <value>Показать квалификаторы в имени события</value>
+  </data>
+  <data name="ShowThreadIndicator" xml:space="preserve">
+    <value>Показать индикатор потока</value>
+  </data>
+  <data name="ShowThreadIndicatorTooltip" xml:space="preserve">
+    <value>Показать индикатор потока</value>
+  </data>
+  <data name="WindowResizedDescription" xml:space="preserve">
+    <value>Длительность периода между изменением размера окна приложения и передачей первого кадра в диспетчер окон рабочего стола</value>
+  </data>
+  <data name="WindowResizedTooltip" xml:space="preserve">
+    <value>Размер окна изменен</value>
+  </data>
+  <data name="WindowResized" xml:space="preserve">
+    <value>Размер окна изменен</value>
+  </data>
+  <data name="AppStartup" xml:space="preserve">
+    <value>Запуск приложения</value>
+  </data>
+  <data name="AppStartupDescription" xml:space="preserve">
+    <value>Длительность периода между запуском приложения операционной системой и передачей первого кадра в диспетчер окон рабочего стола</value>
+  </data>
+  <data name="AppStartupTooltip" xml:space="preserve">
+    <value>Запуск приложения</value>
+  </data>
+  <data name="VisualStateChanged" xml:space="preserve">
+    <value>VisualState изменено</value>
+  </data>
+  <data name="VisualStateChangedDescription" xml:space="preserve">
+    <value>Осуществляется при переходе элемента управления между двумя состояниями</value>
+  </data>
+  <data name="VisualStateChangedElementLabel" xml:space="preserve">
+    <value>Элемент</value>
+  </data>
+  <data name="VisualStateChangedStateLabel" xml:space="preserve">
+    <value>Состояние</value>
+  </data>
+  <data name="VisualStateChangedTooltip" xml:space="preserve">
+    <value>VisualState изменено
+Состояние: {0}</value>
+  </data>
+  <data name="VisualStateChangedTypeLabel" xml:space="preserve">
+    <value>Тип</value>
+  </data>
+  <data name="XamlUIThreadFrame" xml:space="preserve">
+    <value>Кадр</value>
+  </data>
+  <data name="UIThreadFrameDescription" xml:space="preserve">
+    <value>В визуальное дерево были внесены изменения, которые потребовали создания кадра потока пользовательского интерфейса.</value>
+  </data>
+  <data name="UIThreadFrameTooltip" xml:space="preserve">
+    <value>Кадр потока пользовательского интерфейса</value>
+  </data>
+  <data name="ProfilerEventAriaLabel" xml:space="preserve">
+    <value>{0} в {1} на {2}. {3}</value>
+    <comment>{0} = full name of the event; {1} = start time; {2} = duration; {3} = additional info.</comment>
+  </data>
+  <data name="ProfilerEventStartAndDuration" xml:space="preserve">
+    <value>{0}: в {1}</value>
+    <comment>{0} = duration; {1} = start time.</comment>
+  </data>
+</root>

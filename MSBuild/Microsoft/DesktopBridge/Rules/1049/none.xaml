@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Rule Name="None" DisplayName="Общие" PageTemplate="generic" Description="Элементы, не относящиеся к сборке" xmlns="http://schemas.microsoft.com/build/2009/properties">
+
+    <Rule.DataSource>
+        <DataSource Persistence="ProjectFile" HasConfigurationCondition="False" ItemType="None"/>
+    </Rule.DataSource>
+
+    <EnumProperty Name="{}{ItemType}" DisplayName="Действие пакета" Category="General" Description="Задает действие, выполняемое с этим файлом при создании пакета приложения.">
+        <EnumValue Name="None" DisplayName="Нет"/>
+        <EnumValue Name="Content" DisplayName="Содержимое"/>
+        <EnumValue Name="AppxManifest" DisplayName="Манифест приложения"/>
+        <EnumValue Name="PackageLayout" DisplayName="Макет пакета"/>
+        <EnumValue Name="PRIResource" DisplayName="Ресурс"/>
+
+        <EnumProperty.DataSource>
+            <DataSource Persistence="ProjectFile" Label="Configuration" SourceType="Item" ItemType="None" HasConfigurationCondition="false"/>
+        </EnumProperty.DataSource>
+    </EnumProperty>
+
+    <StringProperty Name="Identity" DisplayName="Имя файла" ReadOnly="true" Category="Misc">
+        <StringProperty.DataSource>
+            <DataSource Persistence="Intrinsic" ItemType="None" PersistedName="Identity"/>
+        </StringProperty.DataSource>
+    </StringProperty>
+
+    <StringProperty Name="FullPath" DisplayName="Полный путь" ReadOnly="true" Category="Misc">
+        <StringProperty.DataSource>
+            <DataSource Persistence="Intrinsic" ItemType="None" PersistedName="FullPath"/>
+        </StringProperty.DataSource>
+    </StringProperty>
+
+    <BoolProperty Name="Visible" Visible="false"/>
+    <StringProperty Name="DependentUpon" Visible="false"/>
+    <StringProperty Name="Link" Visible="false"/>
+</Rule>

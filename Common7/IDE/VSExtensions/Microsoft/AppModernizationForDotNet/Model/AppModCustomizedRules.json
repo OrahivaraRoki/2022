@@ -1,0 +1,16 @@
+{
+  "$schema": "./AppModCustomizedRulesSchema.json",
+  "analysis": {
+    "settings": {
+      "binaries": {
+        "useDefaultExclusions": true,
+        "include": [],
+        "exclude": []
+      }
+    },
+    "rules": [      
+    ],
+    "analyzers": [      
+    ]
+  }
+}

@@ -1,0 +1,185 @@
+﻿{
+  // The GUID for localization should match the PackageGuidString property located in the AndroidPackage.cs file
+  "categories": {
+    "dotnetMaui.android": {
+      "title": "@MauiSettings_Category_Android_Title;{296e6a4e-2bd5-44b7-a96d-8ee3d9cda2f6}"
+    },
+    "dotnetMaui.android.debugging": {
+      "title": "@MauiSettings_Category_Android_Debugging;{296e6a4e-2bd5-44b7-a96d-8ee3d9cda2f6}",
+      "order":  200
+    },
+    "dotnetMaui.android.diagnostics": {
+      "title": "@MauiSettings_Category_Android_Diagnostics;{296e6a4e-2bd5-44b7-a96d-8ee3d9cda2f6}",
+      "order": 300
+    }
+  },
+  "properties": {
+    "dotnetMaui.android.external": {
+      "type": "external",
+      "title": "@MauiSettings_Category_Android_External;{296e6a4e-2bd5-44b7-a96d-8ee3d9cda2f6}",
+      "order": 100,
+      "backingStoreDescription": "",
+      "realtimeNotifications": true,
+      "callback": {
+        "packageId": "296e6a4e-2bd5-44b7-a96d-8ee3d9cda2f6"
+      },
+      "properties": {
+        "sdk.jdkLocation": {
+          "type": "string",
+          "title": "@AndroidSettings_JDKLocation;{296e6a4e-2bd5-44b7-a96d-8ee3d9cda2f6}",
+          "format": "path",
+          "pathKind": "folder"
+        },
+        "sdk.sdkLocation": {
+          "type": "string",
+          "title": "@AndroidSettings_SDKLocation;{296e6a4e-2bd5-44b7-a96d-8ee3d9cda2f6}",
+          "format": "path",
+          "pathKind": "folder"
+        },
+        "archives.location": {
+          "type": "string",
+          "title": "@AndroidSettings_Archives_Location;{296e6a4e-2bd5-44b7-a96d-8ee3d9cda2f6}",
+          "format": "path",
+          "pathKind": "folder"
+        }
+      },
+      "categories": {
+        "sdk": {
+          "title": "@MauiSettings_Category_Android_SDK;{296e6a4e-2bd5-44b7-a96d-8ee3d9cda2f6}",
+          "order": 100
+        },
+        "archives": {
+          "title": "@MauiSettings_Category_Android_Archives;{296e6a4e-2bd5-44b7-a96d-8ee3d9cda2f6}",
+          "order": 200
+        }
+      }
+    },
+    "dotnetMaui.android.debugging.preserveCache": {
+      "type": "boolean",
+      "title": "@AndroidSettings_DebuggingOptions_Preserve;{296e6a4e-2bd5-44b7-a96d-8ee3d9cda2f6}",
+      "default": true,
+      "migration": {
+        "pass": {
+          "input": {
+            "store": "SettingsManager",
+            "path": "Xamarin.VisualStudio.Android.MonoDroidSettings.PreserveUserData"
+          }
+        }
+      }
+    },
+    "dotnetMaui.android.debugging.provideSymbols": {
+      "type": "boolean",
+      "title": "@AndroidSettings_DebuggingOptions_Provide;{296e6a4e-2bd5-44b7-a96d-8ee3d9cda2f6}",
+      "default": false,
+      "migration": {
+        "pass": {
+          "input": {
+            "store": "SettingsManager",
+            "path": "Xamarin.VisualStudio.Android.MonoDroidSettings.ProvideFullDebugRuntime"
+          }
+        }
+      }
+    },
+    "dotnetMaui.android.debugging.warnAcceleration": {
+      "type": "boolean",
+      "title": "@AndroidSettings_DebuggingOptions_WarnAvdHaxm;{296e6a4e-2bd5-44b7-a96d-8ee3d9cda2f6}",
+      "default": true,
+      "migration": {
+        "pass": {
+          "input": {
+            "store": "SettingsManager",
+            "path": "Xamarin.VisualStudio.Android.MonoDroidSettings.WarnIfAvdAccelerationIsNotSupported"
+          }
+        }
+      }
+    },
+    "dotnetMaui.android.debugging.closeEmulator": {
+      "type": "boolean",
+      "title": "@AndroidSettings_DebuggingOptions_CloseServices;{296e6a4e-2bd5-44b7-a96d-8ee3d9cda2f6}",
+      "default": true,
+      "migration": {
+        "pass": {
+          "input": {
+            "store": "SettingsManager",
+            "path": "Xamarin.VisualStudio.Android.MonoDroidSettings.AllowCloseServices"
+          }
+        }
+      }
+    },
+    "dotnetMaui.android.debugging.autoInstall": {
+      "type": "boolean",
+      "title": "@AndroidSettings_DebuggingOptions_AutoInstallSdks;{296e6a4e-2bd5-44b7-a96d-8ee3d9cda2f6}",
+      "default": true,
+      "migration": {
+        "pass": {
+          "input": {
+            "store": "SettingsManager",
+            "path": "Xamarin.VisualStudio.Android.MonoDroidSettings.AutoInstallSdks"
+          }
+        }
+      }
+    },
+    "dotnetMaui.android.debugging.emulatorLaunchArguments": {
+      "type": "string",
+      "title": "@AndroidSettings_DebuggingLaunchArgs;{296e6a4e-2bd5-44b7-a96d-8ee3d9cda2f6}",
+      "default": "",
+      "migration": {
+        "pass": {
+          "input": {
+            "store": "SettingsManager",
+            "path": "Xamarin.VisualStudio.Android.MonoDroidSettings.EmulatorArguments"
+          }
+        }
+      }
+    },
+    "dotnetMaui.android.diagnostics.outputVerbosity": {
+      "type": "string",
+      "title": "@AndroidSettings_OutputVerbosity;{296e6a4e-2bd5-44b7-a96d-8ee3d9cda2f6}",
+      "default": "normal",
+      "enum": [
+        "quiet",
+        "minimal",
+        "normal",
+        "detailed",
+        "diagnostics"
+      ],
+      "enumItemLabels": [
+        "@MonoDroidTracerLevel_Quiet;{296e6a4e-2bd5-44b7-a96d-8ee3d9cda2f6}",
+        "@MonoDroidTracerLevel_Minimal;{296e6a4e-2bd5-44b7-a96d-8ee3d9cda2f6}",
+        "@MonoDroidTracerLevel_Normal;{296e6a4e-2bd5-44b7-a96d-8ee3d9cda2f6}",
+        "@MonoDroidTracerLevel_Detailed;{296e6a4e-2bd5-44b7-a96d-8ee3d9cda2f6}",
+        "@MonoDroidTracerLevel_Diagnostics;{296e6a4e-2bd5-44b7-a96d-8ee3d9cda2f6}"
+      ],
+      "migration": {
+        "enumIntegerToString": {
+          "input": {
+            "store": "SettingsManager",
+            "path": "Xamarin.VisualStudio.Android.MonoDroidSettings.AndroidTracingLevel"
+          },
+          "map": [
+            {
+              "result": "quiet",
+              "match": 3 //System.Diagnostics.SourceLevels.Error
+            },
+            {
+              "result": "minimal",
+              "match": 7 //System.Diagnostics.SourceLevels.Warning
+            },
+            {
+              "result": "normal",
+              "match": 15 //System.Diagnostics.SourceLevels.Information
+            },
+            {
+              "result": "detailed",
+              "match": 31 //System.Diagnostics.SourceLevels.Verbose
+            },
+            {
+              "result": "diagnostics",
+              "match": -1 //System.Diagnostics.SourceLevels.All
+            }
+          ]
+        }
+      }
+    }
+  }
+}

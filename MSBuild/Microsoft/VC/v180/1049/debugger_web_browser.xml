@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--Copyright, Microsoft Corporation, All rights reserved.-->
+<Rule Name="WebBrowserDebugger" DisplayName="Отладчик веб-браузера" PageTemplate="debugger" Description="Параметры отладчика веб-браузера" xmlns="http://schemas.microsoft.com/build/2009/properties">
+  <Rule.DataSource>
+    <DataSource Persistence="UserFile"/>
+  </Rule.DataSource>
+  <StringProperty Name="WebBrowserDebuggerHttpUrl" DisplayName="HTTP URL" Description="Определяет URL-адрес для проекта." F1Keyword="VC.Project.VCDebugSettings.WebBrowser.WebBrowserDebuggerHttpUrl"/>
+  <EnumProperty Name="WebBrowserDebuggerDebuggerType" DisplayName="Тип отладчика" Description="Определение тип используемого отладчика. При выборе значения &quot;Авто&quot; тип отладчика будет выбран в зависимости от содержимого exe-файла." F1Keyword="VC.Project.VCDebugSettings.WebBrowser.DebuggerType">
+    <EnumValue Name="NativeOnly" DisplayName="Только машинный код" Description="Только машинный код"/>
+    <EnumValue Name="ManagedOnly" DisplayName="Только управляемый код" Description="Только управляемый код"/>
+    <EnumValue Name="Mixed" DisplayName="Смешанный код" Description="Смешанный код"/>
+    <EnumValue Name="Auto" DisplayName="Авто" Description="Авто"/>
+  </EnumProperty>
+</Rule>

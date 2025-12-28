@@ -1,0 +1,28 @@
+<PackageManifest Version="2.0.0" xmlns="http://schemas.microsoft.com/developer/vsx-schema/2011">
+  <Metadata>
+    <Identity Id="Microsoft.Modernization.UpgradeAgent" Version="1.0.785.44033" Language="en-US" Publisher="Microsoft" />
+    <DisplayName>GitHub Copilot app modernization - upgrade for .NET</DisplayName>
+    <Description xml:space="preserve">GitHub Copilot upgrade capabilities for modernizing .NET applications.</Description>
+    <License>LICENSE.md</License>
+    <Icon>logo_large.png</Icon>
+    <PreviewImage>logo_large.png</PreviewImage>
+    <Tags>Upgrade;Agent;Assistant;Web;Migrations;ASP.NET;ASP.NET Core;.NET;Copilot;GitHub</Tags>
+    <Preview>true</Preview>
+  </Metadata>
+  <Installation ExtensionType="VSSDK+VisualStudio.Extensibility" AllUsers="false" SystemComponent="true" Experimental="false">
+    <InstallationTarget Id="Microsoft.VisualStudio.Community" Version="[17.14, 19.0)">
+      <ProductArchitecture>amd64</ProductArchitecture>
+    </InstallationTarget>
+    <InstallationTarget Id="Microsoft.VisualStudio.Community" Version="[17.14, 19.0)">
+      <ProductArchitecture>arm64</ProductArchitecture>
+    </InstallationTarget>
+  </Installation>
+  <Prerequisites>
+    <Prerequisite Id="Microsoft.VisualStudio.Component.CoreEditor" Version="[17.0, 19.0)" DisplayName="Visual Studio core editor" />
+  </Prerequisites>
+  <Assets>
+    <Asset Type="Microsoft.VisualStudio.MefComponent" Path="Microsoft.UpgradeAssistant.Agents.dll" />
+    <Asset Type="Microsoft.VisualStudio.MefComponent" Path="Microsoft.UpgradeAssistant.Agents.VS.dll" />
+    <Asset Type="Microsoft.VisualStudio.VsPackage" Path="Microsoft.UpgradeAssistant.Agents.VS.pkgdef" />
+  </Assets>
+</PackageManifest>

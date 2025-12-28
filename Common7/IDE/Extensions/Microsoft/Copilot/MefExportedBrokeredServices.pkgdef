@@ -1,0 +1,20 @@
+// Brokered services which are critical for startup and proffered via mef.
+// By declaring them in this pkgdef, they're registered immediately, reducing a potential source of startup timing issues.
+// See: https://dev.azure.com/devdiv/DevDiv/_wiki/wikis/DevDiv.wiki/48920/MEF-exported-brokered-services
+
+[$RootKey$\BrokeredServices\Microsoft.VisualStudio.Copilot.Chat.Client.Service\0.3]
+@="{95faa709-2640-4f04-a6b5-657b26d9d494}"
+"Audience"=dword:00000003
+
+[$RootKey$\BrokeredServices\Microsoft.VisualStudio.Copilot.TokenManager.Service\0.3]
+@="{95faa709-2640-4f04-a6b5-657b26d9d494}"
+// See ServiceAudience enum
+"Audience"=dword:00000003
+
+[$RootKey$\BrokeredServices\Microsoft.VisualStudio.Copilot.CopilotExclusionService\0.3]
+@="{95faa709-2640-4f04-a6b5-657b26d9d494}"
+"Audience"=dword:00000003
+
+[$RootKey$\BrokeredServices\Microsoft.VisualStudio.Copilot.Interactions\0.3]
+@="{95faa709-2640-4f04-a6b5-657b26d9d494}"
+"Audience"=dword:00000003

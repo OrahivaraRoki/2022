@@ -1,0 +1,24 @@
+<PackageManifest Version="2.0.0" xmlns="http://schemas.microsoft.com/developer/vsx-schema/2011">
+  <Metadata>
+    <Identity Id="Microsoft.Modernization.MigrateToAzure" Version="0.3.7.18" Language="en-US" Publisher="Microsoft" />
+    <DisplayName>GitHub Copilot app modernization for .NET</DisplayName>
+    <Description>GitHub Copilot app modernization for .NET aims to help enterprises migrate their .NET applications to Azure with confidence and efficiency, covering assessment, code remediation and validation, powered by the intelligence of GitHub Copilot.</Description>
+    <Preview>true</Preview>
+    <License>LICENSE.txt</License>
+    <ReleaseNotes>https://github.com/microsoft/vscode-app-mod-pack/releases/tag/dotnet_appmod_v0.3.0</ReleaseNotes>
+    <Icon>Assets/logo_small.png</Icon>
+    <PreviewImage>Assets/logo_large.png</PreviewImage>
+  </Metadata>
+  <Installation ExtensionType="VisualStudio.Extensibility" AllUsers="true" SystemComponent="true">
+    <InstallationTarget Id="Microsoft.VisualStudio.Community" Version="[18.0, 19.0)">
+      <ProductArchitecture>amd64</ProductArchitecture>
+    </InstallationTarget>
+    <InstallationTarget Id="Microsoft.VisualStudio.Community" Version="[18.0, 19.0)">
+      <ProductArchitecture>arm64</ProductArchitecture>
+    </InstallationTarget>
+    <DotnetTargetVersions>net8.0</DotnetTargetVersions>
+  </Installation>
+  <Prerequisites>
+    <Prerequisite Id="Microsoft.VisualStudio.Component.CoreEditor" Version="[18.0,)" DisplayName="Visual Studio core editor" />
+  </Prerequisites>
+</PackageManifest>

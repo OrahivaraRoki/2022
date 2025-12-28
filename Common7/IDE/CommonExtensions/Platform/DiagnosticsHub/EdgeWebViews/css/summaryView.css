@@ -1,0 +1,44 @@
+﻿body {
+    padding: 0px;
+    margin: 0px;
+}
+
+.mainContainer {
+    position: absolute;
+    top: 0px;
+    right: 0px;
+    bottom: 0px;
+    left: 0px;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+.toolName {
+    font-weight: 600;
+    display: inline-block;
+    width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    padding: var(--PrimitiveXS, 4px) var(--PrimitiveMNudge, 10px);
+}
+
+.summaryList {
+    list-style-type: none;
+    padding: 0px;
+    margin: 0px;
+}
+
+.summaryItems {
+    display: flex;
+    padding: 0px var(--PrimitiveMNudge, 10px);
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: var(--PrimitiveXS, 4px);
+    align-self: stretch;
+}
+
+.summaryItems > li {
+    width: 100%;
+}

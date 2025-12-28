@@ -1,0 +1,11 @@
+#include "versions.h"
+
+[$RootKey$\BindingPaths\{C12D8257-9361-4F8D-B0D2-5A39284E3C1B}]
+"$PackageFolder$"=""
+
+[$RootKey$\RuntimeConfiguration\dependentAssembly\codeBase\{61454c9e-066d-4d8f-9719-c25169ce08cb}]
+"Name"="Microsoft.VisualStudio.TestWindow.Profiler"
+"PublicKeyToken"="b03f5f7f11d50a3a"
+"Culture"="neutral"
+"Version"="18.0.0.0"
+"CodeBase"="$PackageFolder$\Microsoft.VisualStudio.TestWindow.Profiler.dll"

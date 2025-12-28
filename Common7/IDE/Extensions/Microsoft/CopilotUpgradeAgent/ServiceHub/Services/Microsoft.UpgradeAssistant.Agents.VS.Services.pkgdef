@@ -1,0 +1,11 @@
+﻿[$RootKey$\BrokeredServices\Microsoft.Upgrade.Agents.KnowledgeBaseService\1.0]
+@="DADFD7BE-4EDB-4700-B668-050228F2130A"
+"IsServiceHub"=dword:00000001
+"ServiceLocation"="$PackageFolder$"
+"audience"=dword:00000003
+
+[$RootKey$\BrokeredServices\Microsoft.Upgrade.Agents.EmbeddingsService\1.0]
+@="DADFD7BE-4EDB-4700-B668-050228F2130A"
+"IsServiceHub"=dword:00000001
+"ServiceLocation"="$PackageFolder$"
+"audience"=dword:00000003

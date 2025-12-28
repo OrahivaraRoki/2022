@@ -1,0 +1,19 @@
+<PackageManifest Version="2.0.0" xmlns="http://schemas.microsoft.com/developer/vsx-schema/2011">
+  <Metadata>
+    <Identity Id="Mono.Debugging.VisualStudio" Version="18.0.15" Language="en-US" Publisher="Microsoft" />
+    <DisplayName>Mono Debugging for Visual Studio</DisplayName>
+    <Description xml:space="preserve">Support for debugging Mono processes with Visual Studio.</Description>
+    <Tags>Mono Debugger VisualStudio</Tags>
+    <PackageId>Microsoft.VisualStudio.Xamarin.MonoDebugging</PackageId>
+  </Metadata>
+  <Installation AllUsers="true" SystemComponent="true">
+    <InstallationTarget Id="Microsoft.VisualStudio.Community" Version="[14.0,)" />
+  </Installation>
+  <Prerequisites>
+    <Prerequisite Id="Microsoft.VisualStudio.Component.CoreEditor" Version="[15.0,)" DisplayName="Visual Studio core editor" />
+  </Prerequisites>
+  <Assets>
+    <Asset Type="Microsoft.VisualStudio.VsPackage" Path="Mono.Debugging.VisualStudio.Vsix.pkgdef" />
+    <Asset Type="Microsoft.VisualStudio.VsPackage" Path="BindingRedirects.pkgdef" />
+  </Assets>
+</PackageManifest>

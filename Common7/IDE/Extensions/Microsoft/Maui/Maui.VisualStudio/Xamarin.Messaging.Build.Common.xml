@@ -1,0 +1,245 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Xamarin.Messaging.Build.Common</name>
+    </assembly>
+    <members>
+        <member name="T:Xamarin.Messaging.Build.Contracts.BuildAgentInfo">
+            <summary>
+            Information for the Build agent
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Build.Contracts.BuildAgentInfo.#ctor(System.String)">
+            <summary>
+            Creates a new instance of <see cref="T:Xamarin.Messaging.Build.Contracts.BuildAgentInfo"/>
+            </summary>
+            <param name="version">Version of the Build agent</param>
+        </member>
+        <member name="T:Xamarin.Messaging.Build.Contracts.BuildMessage">
+            <summary>
+            Base class for remote build messages
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Build.Contracts.BuildMessage.SessionId">
+            <summary>
+            Gets or sets the id of the remote build session
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Build.Contracts.BuildMessage.AgentVersion">
+            <summary>
+            Gets or sets the version of the current Build Agent
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Build.Contracts.BuildMessage.AppName">
+            <summary>
+            Gets or sets the application name being built
+            </summary>
+        </member>
+        <member name="T:Xamarin.Messaging.Build.Contracts.CancelBuildMessage">
+            <summary>
+            Remote build message used for build cancellations
+            </summary>
+        </member>
+        <member name="T:Xamarin.Messaging.Build.Contracts.CompareItemsMessage">
+            <summary>
+            Remote build message used to send a list of files that should be compared in the remote server in order to determine which ones have changed.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Build.Contracts.CompareItemsMessage.Items">
+            <summary>
+            Gets or sets the files to be checked
+            </summary>
+        </member>
+        <member name="T:Xamarin.Messaging.Build.Contracts.CompareItemsResult">
+            <summary>
+            Represents the response of a <see cref="T:Xamarin.Messaging.Build.Contracts.CompareItemsMessage"/>
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Build.Contracts.CompareItemsResult.MissingFiles">
+            <summary>
+            Gets or sets the list of files (item spec) that should be copied to the remote server
+            </summary>
+        </member>
+        <member name="T:Xamarin.Messaging.Build.Contracts.CopyItemMessage">
+            <summary>
+            Remote build message used to copy a task item to the remote server
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Build.Contracts.CopyItemMessage.ItemSpec">
+            <summary>
+            Gets or sets the path of the item
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Build.Contracts.CopyItemMessage.Content">
+            <summary>
+            Gets or sets the content of the item
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Build.Contracts.CopyItemMessage.DisplayName">
+            <summary>
+            Friendly display name for the message payload.
+            </summary>
+        </member>
+        <member name="T:Xamarin.Messaging.Build.Contracts.ExecuteTaskMessage">
+            <summary>
+            Remote build message used to execute an MSBuild tasks in the remote server
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Build.Contracts.ExecuteTaskMessage.TaskName">
+            <summary>
+            Gets or sets the full name of the task
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Build.Contracts.ExecuteTaskMessage.Inputs">
+            <summary>
+            Gets or sets the serialized inputs of the task
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Build.Contracts.ExecuteTaskMessage.DisplayName">
+            <summary>
+            Friendly display name for the message payload.
+            </summary>
+        </member>
+        <member name="T:Xamarin.Messaging.Build.Contracts.ExecuteTaskResult">
+            <summary>
+            Represents the response of an <see cref="T:Xamarin.Messaging.Build.Contracts.ExecuteTaskMessage"/>
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Build.Contracts.ExecuteTaskResult.Result">
+            <summary>
+            Gets or sets the result of the task execution
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Build.Contracts.ExecuteTaskResult.Output">
+            <summary>
+            Gets or sets the serialized outputs of the task
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Build.Contracts.ExecuteTaskResult.LogEntries">
+            <summary>
+            Gets or sets the log entries generated by the execution of the task
+            </summary>
+        </member>
+        <member name="T:Xamarin.Messaging.Build.Contracts.GetItemMessage">
+            <summary>
+            Remote build message used to get a task item from the remote server to the client
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Build.Contracts.GetItemMessage.ItemSpec">
+            <summary>
+            Gets or sets the path of the item
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Build.Contracts.GetItemMessage.LimitLength">
+            <summary>
+            Gets or sets the file size limit for the file to be sent
+            If the file length is higher than the limit, then the result will be empty
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Build.Contracts.GetItemMessage.DisplayName">
+            <summary>
+            Friendly display name for the message payload.
+            </summary>
+        </member>
+        <member name="T:Xamarin.Messaging.Build.Contracts.GetItemResult">
+            <summary>
+            Represents the response of a <see cref="T:Xamarin.Messaging.Build.Contracts.GetItemMessage"/>
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Build.Contracts.GetItemResult.Content">
+            <summary>
+            Gets or sets the content of the item
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Build.Contracts.GetItemResult.FileLengthExceedsLimit">
+            <summary>
+            Gets or sets a value indicating if the requested file exceeded the size limit, represented by <see cref="P:Xamarin.Messaging.Build.Contracts.GetItemMessage.LimitLength"/>
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Build.Contracts.GetItemResult.FileExists">
+            <summary>
+            Gets or sets a value indicating if the requested file exists or not
+            </summary>
+        </member>
+        <member name="T:Xamarin.Messaging.Build.Contracts.LogEntry">
+            <summary>
+            Represents a log entry generated by the execution of the task in the remote server
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Build.Contracts.LogEntry.Importance">
+            <summary>
+            Gets or sets the importance of the entry
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Build.Contracts.LogEntry.MessageType">
+            <summary>
+            Gets or sets the message type
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Build.Contracts.LogEntry.Message">
+            <summary>
+            Gets or sets the message
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Build.Contracts.LogEntry.Code">
+            <summary>
+            Gets or sets the message code
+            </summary>
+        </member>
+        <member name="T:Xamarin.Messaging.Build.Contracts.LogEntryType">
+            <summary>
+            Represents the type of a log entry
+            </summary>
+        </member>
+        <member name="F:Xamarin.Messaging.Build.Contracts.LogEntryType.Warning">
+            <summary>
+            Warning log entry
+            </summary>
+        </member>
+        <member name="F:Xamarin.Messaging.Build.Contracts.LogEntryType.Message">
+            <summary>
+            Message log entry
+            </summary>
+        </member>
+        <member name="F:Xamarin.Messaging.Build.Contracts.LogEntryType.Error">
+            <summary>
+            Error log entry
+            </summary>
+        </member>
+        <member name="T:Xamarin.Messaging.Build.Contracts.TaskItemInfo">
+            <summary>
+            Provides information about a task item
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Build.Contracts.TaskItemInfo.ItemSpec">
+            <summary>
+            Gets or sets the item spec of the task item
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Build.Contracts.TaskItemInfo.Hash">
+            <summary>
+            Gets or sets the calculated hash of the task item
+            </summary>
+        </member>
+        <member name="T:Xamarin.Messaging.Build.VSXErrorCodes">
+            <summary>
+            MSBuild error codes specific to remote builds
+            </summary>
+        </member>
+        <member name="F:Xamarin.Messaging.Build.VSXErrorCodes.VSXRunBuildLocally">
+            <summary>
+            VSX1000: iOS build run locally, without a remote server connection
+            </summary>
+        </member>
+        <member name="F:Xamarin.Messaging.Build.VSXErrorCodes.VSXNonEmptyOutputFile">
+            <summary>
+            VSX1001: Non empty file replaced by empty output file
+            </summary>
+        </member>
+        <member name="F:Xamarin.Messaging.Build.VSXErrorCodes.VSXInvalidDotNetRuntime">
+            <summary>
+            VSX1002: Invalid .NET runtime in the remote host
+            </summary>
+        </member>
+    </members>
+</doc>

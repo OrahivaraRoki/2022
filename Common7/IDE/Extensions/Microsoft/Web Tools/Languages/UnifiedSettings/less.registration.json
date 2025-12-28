@@ -1,0 +1,204 @@
+﻿// Comments are allowed in this file, both // style and /* */ style
+// LESS and SCSS have same settings. If anything is updated in this file, update \src\UnifiedSettings\scss.registration.json as well,
+{
+  "properties": {
+    "languages.less.advanced.formatting.colorPickerFormat": {
+      "type": "string",
+      "title": "@Settings_ColorPickerFormat;{60116bb0-6f13-49e2-a1ce-a185c783b68b}",
+      "default": "rgb-hex6",
+      "enum": [
+        "rgb",
+        "rgb-hex6",
+        "rgb-hex3",
+        "hsl",
+        "rgba-hex8",
+        "rgba-hex4",
+        "rgb-whitespace",
+        "hsl-whitespace"
+      ],
+      "enumItemLabels": [
+        "@Settings_ColorFormatRgb;{60116bb0-6f13-49e2-a1ce-a185c783b68b}",
+        "@Settings_ColorFormatRgbHex6;{60116bb0-6f13-49e2-a1ce-a185c783b68b}",
+        "@Settings_ColorFormatRgbHex3;{60116bb0-6f13-49e2-a1ce-a185c783b68b}",
+        "@Settings_ColorFormatHsl;{60116bb0-6f13-49e2-a1ce-a185c783b68b}",
+        "@Settings_ColorFormatRgbaHex8;{60116bb0-6f13-49e2-a1ce-a185c783b68b}",
+        "@Settings_ColorFormatRgbaHex4;{60116bb0-6f13-49e2-a1ce-a185c783b68b}",
+        "@Settings_ColorFormatRgbWhitespace;{60116bb0-6f13-49e2-a1ce-a185c783b68b}",
+        "@Settings_ColorFormatHslWhitespace;{60116bb0-6f13-49e2-a1ce-a185c783b68b}"
+      ],
+      "description": "@Settings_ColorPickerFormat_Description;{60116bb0-6f13-49e2-a1ce-a185c783b68b}",
+      "migration": {
+        "enumIntegerToString": {
+          "input": {
+            "store": "SettingsManager",
+            "path": "TextEditor.LESS.Specific.ColorPickerFormatInternal"
+          },
+          // Some of these are not showed to the users but are used internally (Unknown, Hsb, Name),
+          "map": [
+            {
+              "result": "unknown",
+              "match": 0
+            },
+            {
+              "result": "rgb",
+              "match": 1
+            },
+            {
+              "result": "rgb-hex6",
+              "match": 2
+            },
+            {
+              "result": "rgb-hex3",
+              "match": 3
+            },
+            {
+              "result": "hsb",
+              "match": 4
+            },
+            {
+              "result": "hsl",
+              "match": 5
+            },
+            {
+              "result": "name",
+              "match": 6
+            },
+            {
+              "result": "rgba-hex8",
+              "match": 7
+            },
+            {
+              "result": "rgba-hex4",
+              "match": 8
+            },
+            {
+              "result": "rgb-whitespace",
+              "match": 9
+            },
+            {
+              "result": "hsl-whitespace",
+              "match": 10
+            }
+          ]
+        }
+      }
+    },
+    "languages.less.advanced.formatting.bracePositionStyle": {
+      "type": "string",
+      "title": "@Settings_BracePositionStyle;{60116bb0-6f13-49e2-a1ce-a185c783b68b}",
+      "default": "semi-expanded",
+      "enum": ["compact", "semi-expanded", "expanded"],
+      "enumItemLabels": [
+        "@Settings_BracePositionCompact;{60116bb0-6f13-49e2-a1ce-a185c783b68b}",
+        "@Settings_BracePositionSemiExpanded;{60116bb0-6f13-49e2-a1ce-a185c783b68b}",
+        "@Settings_BracePositionExpanded;{60116bb0-6f13-49e2-a1ce-a185c783b68b}"
+      ],
+      "description": "@Settings_BracePositionStyle_Description;{60116bb0-6f13-49e2-a1ce-a185c783b68b}",
+      "migration": {
+        "enumIntegerToString": {
+          "input": {
+            "store": "SettingsManager",
+            "path": "TextEditor.LESS.Specific.BracePositionStyleInternal"
+          },
+          "map": [
+            {
+              "result": "compact",
+              "match": 0
+            },
+            {
+              "result": "semi-expanded",
+              "match": 1
+            },
+            {
+              "result": "expanded",
+              "match": 2
+            }
+          ]
+        }
+      }
+    },
+    "languages.less.advanced.formatting.hierarchicalIndent": {
+      "type": "boolean",
+      "title": "@Settings_HierarchicalIndent;{60116bb0-6f13-49e2-a1ce-a185c783b68b}",
+      "default": true,
+      "description": "@Settings_HierarchicalIndent_Descriptions;{60116bb0-6f13-49e2-a1ce-a185c783b68b}",
+      "migration": {
+        "pass": {
+          "input": {
+            "store": "SettingsManager",
+            "path": "TextEditor.LESS.Specific.HierarchicalIndentInternal"
+          }
+        }
+      }
+    },
+    "languages.less.advanced.formatting.autoFormat": {
+      "type": "boolean",
+      "title": "@Settings_AutoFormat;{60116bb0-6f13-49e2-a1ce-a185c783b68b}",
+      "default": true,
+      "description": "@Settings_AutoFormat_Description;{60116bb0-6f13-49e2-a1ce-a185c783b68b}",
+      "migration": {
+        "pass": {
+          "input": {
+            "store": "SettingsManager",
+            "path": "TextEditor.LESS.Specific.AutoFormatInternal"
+          }
+        }
+      }
+    },
+    "languages.less.advanced.formatting.formatOnPaste": {
+      "type": "boolean",
+      "title": "@Settings_FormatOnPaste;{60116bb0-6f13-49e2-a1ce-a185c783b68b}",
+      "default": true,
+      "description": "@Settings_FormatOnPaste_Description;{60116bb0-6f13-49e2-a1ce-a185c783b68b}",
+      "migration": {
+        "pass": {
+          "input": {
+            "store": "SettingsManager",
+            "path": "TextEditor.LESS.Specific.FormatOnPasteInternal"
+          }
+        }
+      }
+    },
+    "languages.less.advanced.validation.enableValidation": {
+      "type": "boolean",
+      "title": "@Settings_EnableValidation;{60116bb0-6f13-49e2-a1ce-a185c783b68b}",
+      "default": true,
+      "description": "@Settings_EnableValidation_Description;{60116bb0-6f13-49e2-a1ce-a185c783b68b}",
+      "migration": {
+        "pass": {
+          "input": {
+            "store": "SettingsManager",
+            "path": "TextEditor.LESS.Specific.EnableValidation"
+          }
+        }
+      }
+    },
+    "languages.less.advanced.validation.errorsAsWarnings": {
+      "type": "boolean",
+      "title": "@Settings_ShowErrorsAsWarnings;{60116bb0-6f13-49e2-a1ce-a185c783b68b}",
+      "default": true,
+      "description": "@Settings_ShowErrorsAsWarnings_Description;{60116bb0-6f13-49e2-a1ce-a185c783b68b}",
+      "enableWhen": "${config:languages.less.advanced.validation.enableValidation}=='true'",
+      "migration": {
+        "pass": {
+          "input": {
+            "store": "SettingsManager",
+            "path": "TextEditor.LESS.Specific.ErrorsAsWarnings"
+          }
+        }
+      }
+    }
+  },
+  "categories": {
+    "languages.less.advanced": {
+      "title": "@Settings_Category_Advanced;{60116bb0-6f13-49e2-a1ce-a185c783b68b}",
+      "legacyOptionPageId": "1B200B66-F69E-452E-9C6F-D38F9CB0628B"
+    },
+    "languages.less.advanced.formatting": {
+      "title": "@Settings_Category_Formatting;{60116bb0-6f13-49e2-a1ce-a185c783b68b}"
+    },
+    "languages.less.advanced.validation": {
+      "title": "@Settings_Category_Validation;{60116bb0-6f13-49e2-a1ce-a185c783b68b}"
+    }
+  }
+}

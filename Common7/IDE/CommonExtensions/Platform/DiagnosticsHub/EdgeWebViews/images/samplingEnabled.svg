@@ -1,0 +1,6 @@
+<svg width="16" height="16" viewBox="0 0 16 16" focusable="false" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Larger inner square -->
+  <rect x="5" y="5" width="6" height="6" rx="1" fill="#C50F1F"/>
+  <!-- Larger outer circle, matching the disabled icon's proportions -->
+  <path fill-rule="evenodd" clip-rule="evenodd" d="M1 8C1 4.134 4.134 1 8 1C11.866 1 15 4.134 15 8C15 11.866 11.866 15 8 15C4.134 15 1 11.866 1 8ZM14 8C14 4.686 11.314 2 8 2C4.686 2 2 4.686 2 8C2 11.314 4.686 14 8 14C11.314 14 14 11.314 14 8Z" fill="#C50F1F"/>
+</svg>

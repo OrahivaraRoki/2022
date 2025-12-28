@@ -1,0 +1,30 @@
+[$RootKey$\Packages\{8de3f279-5341-44b9-afd8-f429920df4ae}]
+@="DiffPackage"
+"InprocServer32"="$WinDir$\SYSTEM32\MSCOREE.DLL"
+"Class"="Microsoft.VisualStudio.Differencing.Package.DiffPackage"
+"Assembly"="Microsoft.VisualStudio.Diff, Version=18.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a"
+[$RootKey$\Editors\{79d52ddf-52bc-43f1-9663-b3e85cdca912}]
+@="Diff Editor"
+"DisplayName"="#200"
+"Package"="{8de3f279-5341-44b9-afd8-f429920df4ae}"
+"EditorTrustLevel"=dword:00000001
+"CommonPhysicalViewAttributes"=dword:00000000
+"DeferUntilIntellisenseIsReady"=dword:00000000
+[$RootKey$\Editors\{79d52ddf-52bc-43f1-9663-b3e85cdca912}\LogicalViews]
+[$RootKey$\KeyBindingTables\{79d52ddf-52bc-43f1-9663-b3e85cdca912}]
+@="#200"
+"Package"="{8de3f279-5341-44b9-afd8-f429920df4ae}"
+"AllowNavKeyBinding"=dword:00000000
+[$RootKey$\Menus]
+"{8de3f279-5341-44b9-afd8-f429920df4ae}"=", Menus.ctmenu, 1"
+[$RootKey$\Services\{77115e75-ef9e-4f30-92f2-3fe78bcaf6cf}]
+@="{8de3f279-5341-44b9-afd8-f429920df4ae}"
+"Name"="SVsDifferenceService"
+[$RootKey$\UIContextRules\{aefa1456-ee1a-4886-9310-8ca46c857773}]
+@="DiffSingleFileSelectedUIContext"
+"Expression"="SingleFileSelected"
+"SingleFileSelected"="ClientContext:Shell.SelectedFileItemCount=1"
+[$RootKey$\UIContextRules\{7a931449-e9eb-46ee-b055-690cafd73e90}]
+@="DiffDualFilesSelectedUIContext"
+"Expression"="DualFilesSelected"
+"DualFilesSelected"="ClientContext:Shell.SelectedFileItemCount=2"

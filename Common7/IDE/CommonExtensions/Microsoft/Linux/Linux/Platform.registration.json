@@ -1,0 +1,74 @@
+{
+    "properties": {
+        // remote connections logging
+        "crossPlatform.logging.remoteConnectionsEnableLogToFile": {
+            "type": "boolean",
+            "title": "@RemoteConnectionLogToFile;{5669a1e2-09b4-405d-ae52-18437c23d7ea}",
+            "default": false
+        },
+        "crossPlatform.logging.remoteConnectionsLogFileDirectory": {
+            "type": "string",
+            "title": "@RemoteConnections_LogFileDirectory;{5669A1E2-09B4-405D-AE52-18437C23D7EA}",
+            "default": "%TEMP%\\RemoteConnectionsLogging",
+            "format": "path",
+            "pathKind": "folder"
+        },
+        "crossPlatform.logging.remoteConnectionsEnableLogToOutputWindow": {
+            "type": "boolean",
+            "title": "@RemoteConnections_LogToOutputWindow;{5669A1E2-09B4-405D-AE52-18437C23D7EA}",
+            "default": false
+        },
+
+        // embedded logging
+        "crossPlatform.logging.enableEmbeddedLogToFile": {
+            "type": "boolean",
+            "title": "@EmbeddedLogToFile;{5669A1E2-09B4-405D-AE52-18437C23D7EA}",
+            "default": false
+        },
+        "crossPlatform.logging.embeddedLogFileDirectory": {
+            "type": "string",
+            "title": "@Embedded_LogFileDirectory;{5669A1E2-09B4-405D-AE52-18437C23D7EA}",
+            "default": "%TEMP%\\EmbeddedLogging",
+            "format": "path",
+            "pathKind": "folder"
+        },
+        "crossPlatform.logging.embeddedLogToOutputWindow": {
+            "type": "boolean",
+            "title": "@Embedded_LogToOutputWindow;{5669A1E2-09B4-405D-AE52-18437C23D7EA}",
+            "default": false
+        },
+        "crossPlatform.logging.embeddedLoggingVerbosityLevel": {
+            "type": "string",
+            "title": "@Embedded_LoggingVerbosity;{5669A1E2-09B4-405D-AE52-18437C23D7EA}",
+            "default": "normal",
+            "enum": [ "off", "minimal", "normal", "detailed", "diagnostic" ],
+            "enumItemLabels": [ "Off", "Minimal", "Normal", "Detailed", "Diagnostic" ]
+        },
+
+        // Tool Checking for Remote Machines
+        "crossPlatform.logging.enableRemoteMachineToolChecking": {
+            "type": "boolean",
+            "title": "@ToolChecking;{5669A1E2-09B4-405D-AE52-18437C23D7EA}",
+            "default": false
+        },
+
+        // Remote Debugging
+        "crossPlatform.logging.debuggingDefaultMacDebugger": {
+            "type": "string",
+            "title": "@DefaultDebuggerTitle;{5669A1E2-09B4-405D-AE52-18437C23D7EA}",
+            "description": "@DefaultDebuggerDescription;{5669A1E2-09B4-405D-AE52-18437C23D7EA}",
+            "default": "lldb-dap",
+            "enum": [ "lldb-mi", "lldb-dap" ],
+            "enumItemLabels": [ "lldb-mi", "lldb-dap" ]
+        }
+    },
+    "categories": {
+        "crossPlatform": {
+            "title": "@100;{5669A1E2-09B4-405D-AE52-18437C23D7EA}"
+        },
+        "crossPlatform.logging": {
+            "title": "@104;{5669A1E2-09B4-405D-AE52-18437C23D7EA}",
+            "legacyOptionPageId": "B3605BAA-7AF3-45D2-AE5A-A4A59AE4202B"
+        }
+    }
+}

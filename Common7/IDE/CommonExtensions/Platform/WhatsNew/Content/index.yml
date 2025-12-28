@@ -1,0 +1,12 @@
+featureIds: 
+- mcp-authmanagement
+- mcp-serverinstructions
+- mcp-elicitations
+- mcp-servermanagement
+- winforms-expert
+files:
+- mcp-authmanagement.md
+- mcp-serverinstructions.md
+- mcp-elicitations.md
+- mcp-servermanagement.md
+- winforms-expert.md

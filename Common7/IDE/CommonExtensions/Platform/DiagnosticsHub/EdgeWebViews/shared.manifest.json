@@ -1,0 +1,191 @@
+{
+  "domain": "http://microsoft.com",
+  "name": "shared",
+  "browserHostVersion": "2.0",
+  "use_css_variables": true,
+  "vs": {
+    "theme_token_aliases": {
+      "Fluent-Shell-Internal-Environment-Border-Inactive": {
+        "category": "5af241b7-5627-4d12-bfb1-2b67d11127d7",
+        "key_type": "BackgroundColor",
+        "name": "EnvironmentBorderInactive"
+      },
+      "Fluent-Shell-Internal-Environment-Layered-Background": {
+        "category": "5af241b7-5627-4d12-bfb1-2b67d11127d7",
+        "key_type": "BackgroundColor",
+        "name": "EnvironmentLayeredBackground"
+      },
+      "Fluent-Shell-Stroke-Control-Default": {
+        "category": "73708ded-2d56-4aad-b8eb-73b20d3f4bff",
+        "key_type": "BackgroundColor",
+        "name": "ControlStrokeDefault"
+      },
+      "Fluent-Shell-Fill-Text-Secondary": {
+        "category": "73708ded-2d56-4aad-b8eb-73b20d3f4bff",
+        "key_type": "BackgroundColor",
+        "name": "TextFillSecondary"
+      },
+      "Fluent-Shell-Fill-Control-Tertiary": {
+        "category": "73708ded-2d56-4aad-b8eb-73b20d3f4bff",
+        "key_type": "BackgroundColor",
+        "name": "ControlFillTertiary"
+      },
+      "Fluent-Shell-Stroke-Control-Transparent": {
+        "category": "73708ded-2d56-4aad-b8eb-73b20d3f4bff",
+        "key_type": "BackgroundColor",
+        "name": "ControlStrokeTransparent"
+      },
+      "Fluent-Shell-Fill-Accent-Default": {
+        "category": "73708ded-2d56-4aad-b8eb-73b20d3f4bff",
+        "key_type": "BackgroundColor",
+        "name": "AccentFillDefault"
+      },
+      "Fluent-Shell-Fill-Subtle-Secondary": {
+        "category": "73708ded-2d56-4aad-b8eb-73b20d3f4bff",
+        "key_type": "BackgroundColor",
+        "name": "SubtleFillSecondary"
+      },
+      "Fluent-Shell-Fill-Subtle-Tertiary": {
+        "category": "73708ded-2d56-4aad-b8eb-73b20d3f4bff",
+        "key_type": "BackgroundColor",
+        "name": "SubtleFillTertiary"
+      },
+      "Fluent-Shell-Stroke-Focus-Outer": {
+        "category": "73708ded-2d56-4aad-b8eb-73b20d3f4bff",
+        "key_type": "BackgroundColor",
+        "name": "FocusStrokeOuter"
+      },
+      "Fluent-Shell-Fill-Control-Default": {
+        "category": "73708ded-2d56-4aad-b8eb-73b20d3f4bff",
+        "key_type": "BackgroundColor",
+        "name": "ControlFillDefault"
+      },
+      "Fluent-Shell-Fill-Text-Disabled": {
+        "category": "73708ded-2d56-4aad-b8eb-73b20d3f4bff",
+        "key_type": "BackgroundColor",
+        "name": "TextFillDisabled"
+      },
+      "Fluent-Shell-Fill-Control-Secondary": {
+        "category": "73708ded-2d56-4aad-b8eb-73b20d3f4bff",
+        "key_type": "BackgroundColor",
+        "name": "ControlFillSecondary"
+      },
+      "Fluent-Shell-Fill-Control-Active-Input": {
+        "category": "73708ded-2d56-4aad-b8eb-73b20d3f4bff",
+        "key_type": "BackgroundColor",
+        "name": "ControlFillActiveInput"
+      },
+      "Fluent-Shell-Text-Fill-Primary": {
+        "category": "73708ded-2d56-4aad-b8eb-73b20d3f4bff",
+        "key_type": "BackgroundColor",
+        "name": "TextFillPrimary"
+      },
+      "Fluent-Accent-Selected-Text-Background": {
+        "category": "73708ded-2d56-4aad-b8eb-73b20d3f4bff",
+        "key_type": "BackgroundColor",
+        "name": "AccentFillSelectedTextBackground"
+      },
+      "Fluent-Accent-Selected-Text": {
+        "category": "73708ded-2d56-4aad-b8eb-73b20d3f4bff",
+        "key_type": "BackgroundColor",
+        "name": "TextOnAccentFillSelectedText"
+      },
+      "Fluent-Shell-Fill-Subtle-Transparent": {
+        "category": "73708ded-2d56-4aad-b8eb-73b20d3f4bff",
+        "key_type": "BackgroundColor",
+        "name": "SubtleFillTransparent"
+      },
+      "Fluent-Shell-Stroke-Surface-Flyout": {
+        "category": "73708ded-2d56-4aad-b8eb-73b20d3f4bff",
+        "key_type": "BackgroundColor",
+        "name": "SurfaceStrokeFlyout"
+      },
+      "Fluent-Shell-Background-Solid-Tertiary": {
+        "category": "73708ded-2d56-4aad-b8eb-73b20d3f4bff",
+        "key_type": "BackgroundColor",
+        "name": "SolidBackgroundFillTertiary"
+      },
+       "Fluent-Shell-Fill-Subtle-Disabled": {
+        "category": "73708ded-2d56-4aad-b8eb-73b20d3f4bff",
+        "key_type": "BackgroundColor",
+        "name": "SubtleFillDisabled"
+      },
+      "Fluent-Shell-Shadow-Flyout": {
+        "category": "73708ded-2d56-4aad-b8eb-73b20d3f4bff",
+        "key_type": "BackgroundColor",
+        "name": "ShadowFlyout"
+      },
+      "Fluent-Shell-Surface-Stroke-Flyout": {
+        "category": "73708ded-2d56-4aad-b8eb-73b20d3f4bff",
+        "key_type": "BackgroundColor",
+        "name": "SurfaceStrokeFlyout"
+      },
+      "Fluent-Shell-Solid-Background-Fill-Tertiary": {
+        "category": "73708ded-2d56-4aad-b8eb-73b20d3f4bff",
+        "key_type": "BackgroundColor",
+        "name": "SolidBackgroundFillTertiary"
+      },
+      "Fluent-Shell-Subtle-Fill-Tertiary": {
+        "category": "73708ded-2d56-4aad-b8eb-73b20d3f4bff",
+        "key_type": "BackgroundColor",
+        "name": "SubtleFillTertiary"
+      },
+      "Fluent-Shell-Text-Fill-Secondary": {
+        "category": "73708ded-2d56-4aad-b8eb-73b20d3f4bff",
+        "key_type": "BackgroundColor",
+        "name": "TextFillSecondary"
+      },
+      "Fluent-Shell-Subtle-Fill-Secondary": {
+        "category": "73708ded-2d56-4aad-b8eb-73b20d3f4bff",
+        "key_type": "BackgroundColor",
+        "name": "SubtleFillSecondary"
+      },
+      "Fluent-Shell-Fill-Hyperlink-Primary": {
+        "category": "73708ded-2d56-4aad-b8eb-73b20d3f4bff",
+        "key_type": "BackgroundColor",
+        "name": "HyperlinkFillPrimary"
+      },
+      "Fluent-Shell-Fill-Hyperlink-Disabled": {
+        "category": "73708ded-2d56-4aad-b8eb-73b20d3f4bff",
+        "key_type": "BackgroundColor",
+        "name": "HyperlinkFillDisabled"
+      },
+      "Fluent-Shell-Fill-Hyperlink-Secondary": {
+        "category": "73708ded-2d56-4aad-b8eb-73b20d3f4bff",
+        "key_type": "BackgroundColor",
+        "name": "HyperlinkFillSecondary"
+      },
+      "Fluent-Shell-Fill-Hyperlink-Tertiary": {
+        "category": "73708ded-2d56-4aad-b8eb-73b20d3f4bff",
+        "key_type": "BackgroundColor",
+        "name": "HyperlinkFillTertiary"
+      }
+    },
+    "themed_images": {
+         "vs-image-dropdown-button": {
+            "svg_source": "SharedDiagnosticsHub\\chevronDown.svg",
+            "background_color": "plugin-background-color"
+        },
+        "vs-image-icon-tree-collapsed": {
+            "svg_source": "SharedDiagnosticsHub\\chevronRight.svg",
+            "background_color": "plugin-background-color"
+        },
+        "vs-image-dismiss": {
+          "svg_source": "SharedDiagnosticsHub\\dismiss.svg",
+          "background_color": "plugin-background-color"
+        },
+         "vs-image-checkmark": {
+          "svg_source": "SharedDiagnosticsHub\\checkMark.svg",
+          "background_color": "plugin-background-color"
+        },
+      "hotItemImage": {
+        "svg_source": "SharedDiagnosticsHub\\hotItem.svg",
+        "background_color": "plugin-background-color"
+      },
+      "hotPathImage": {
+        "svg_source": "SharedDiagnosticsHub\\hotPath.svg",
+        "background_color": "plugin-background-color"
+      }
+    }
+  }
+}

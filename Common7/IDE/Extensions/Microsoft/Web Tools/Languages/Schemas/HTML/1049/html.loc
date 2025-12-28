@@ -1,0 +1,389 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <element _locid="0" url="http://www.w3.org/TR/html5/semantics.html#the-html-element">
+    Элемент html представляет корень документа HTML.
+  </element>
+  <element _locid="1" url="http://www.w3.org/TR/html5/semantics.html#the-head-element">
+    Элемент head представляет набор метаданных документа. Это должен быть первый элемент в элементе html.
+  </element>
+  <element _locid="2" url="http://www.w3.org/TR/html5/semantics.html#the-title-element">
+    Элемент title представляет заголовок или название документа. Авторам следует использовать названия, чтобы идентифицировать свои документы. Их следует использовать даже вне контекста, например в журнале, закладках пользователя или результатах поиска. Название документа нередко отличается от его первого заголовка, так как он не используется отдельно от контекста.
+  </element>
+  <element _locid="3" url="http://www.w3.org/TR/html5/document-metadata.html#the-base-element">
+    Базовый элемент позволяет авторам указать базовый URL-адрес документа для разрешения относительных URL-адресов и имя контекста просмотра для следующих гиперссылок. Элемент не представляет никакого содержимого, кроме этих сведений.
+  </element>
+  <element _locid="4" url="http://www.w3.org/TR/html5/document-metadata.html#the-link-element">
+    С помощью элемента link авторы могут связать свой документ с другими ресурсами.
+  </element>
+  <element _locid="5" url="http://www.w3.org/TR/html5/document-metadata.html#the-meta-element">
+    Метаэлемент представляет разные типы метаданных, которые невозможно выразить с помощью
+    элементов заголовка, базы, ссылки, стиля и скрипта.
+  </element>
+  <element _locid="6" url="http://www.w3.org/TR/html5/document-metadata.html#the-style-element">
+    С помощью элемента style авторы могут внедрять в свои документы информацию о стиле. Элемент style относится к входным данным модели обработки стилей. Он не представляет содержимое для пользователя.
+  </element>
+  <element _locid="7" url="http://www.w3.org/TR/html5/sections.html#the-body-element">
+    Элемент body представляет содержимое документа.
+  </element>
+  <element _locid="8" url="http://www.w3.org/TR/html5/sections.html#the-article-element">
+    Элемент article представляет полную (самодостаточную) композицию в документе, странице, приложении или сайте. То есть, в принципе, он может распространяться и повторно использоваться независимо, например в синдикации. Это может быть запись на форуме, статья в журнале или газете, запись блога, комментарий пользователя, интерактивное мини-приложение или гаджет, а также любой другой независимый элемент содержимого.
+  </element>
+  <element _locid="9" url="http://www.w3.org/TR/html5/sections.html#the-section-element">
+    Элемент section представляет универсальный раздел документа или приложения. В данном контексте раздел - это тематическая группа содержимого. Тема каждого раздела должна быть определена как дочерний элемент элемента section. Обычно для этого добавляется заголовок (элемент h1-h6).
+  </element>
+  <element _locid="10" url="http://www.w3.org/TR/html5/sections.html#the-nav-element">
+    Элемент nav представляет раздел страницы, который связан с другими страницами или частями текущей страницы: раздел с ссылками для перехода.
+  </element>
+  <element _locid="11" url="http://www.w3.org/TR/html5/sections.html#the-aside-element">
+    Элемент aside представляет раздел страницы с содержимым, косвенно связанным с содержимым рядом с элементом aside, которое можно считать отдельным содержимым. Такие разделы часто имеют вид боковых примечаний в типографской разметке.
+  </element>
+  <element _locid="12" url="http://www.w3.org/TR/html5/sections.html#the-h1,-h2,-h3,-h4,-h5,-and-h6-elements">
+    Эти элементы представляют заголовки своих разделов.
+  </element>
+  <element _locid="13" url="http://www.w3.org/TR/html5/sections.html#the-header-element">
+    Элемент header представляет поясняющее содержимое для ближайшего к нему элемента-предка, секционирующего содержимое, или корневого секционирующего элемента-предка. Обычно элемент header содержит группу поясняющих или навигационных подсказок.
+  </element>
+  <element _locid="14" url="http://www.w3.org/TR/html5/sections.html#the-footer-element">
+    Элемент footer представляет нижний колонтитул для ближайшего к нему элемента-предка, секционирующего содержимое, или корневого секционирующего элемента-предка. Обычно элемент footer содержит информацию об авторе раздела, ссылки на связанные документы, информацию об авторском праве и т. п.
+  </element>
+  <element _locid="15" url="http://www.w3.org/TR/html5/sections.html#the-address-element">
+    Элемент address представляет контактную информацию для ближайшего элемента-предка article или body. Если это элемент body, то контактная информация относится ко всему документу.
+  </element>
+  <element _locid="16" url="http://www.w3.org/TR/html5/grouping-content.html#the-p-element">
+    Элемент p представляет абзац.
+  </element>
+  <element _locid="17" url="http://www.w3.org/TR/html5/grouping-content.html#the-hr-element">
+    Элемент hr представляет тематический разрыв абзаца. Это может быть смена сюжета рассказа или переход к другому подразделу в разделе справочника.
+  </element>
+  <element _locid="18" url="http://www.w3.org/TR/html5/grouping-content.html#the-pre-element">
+    Элемент pre представляет блок предварительно отформатированного текста, структура которого представлена типографскими обозначениями, а не элементами.
+  </element>
+  <element _locid="19" url="http://www.w3.org/TR/html5/grouping-content.html#the-blockquote-element">
+    Элемент blockquote представляет содержимое, взятое из другого источника. Дополнительно оно может содержать цитируемый текст в элементе footer или cite, а также включенные изменения, например заметки и аббревиатуры.
+  </element>
+  <element _locid="20" url="http://www.w3.org/TR/html5/grouping-content.html#the-ol-element">
+    Элемент ol представляет список намеренно упорядоченных элементов, изменение порядка которых меняет смысл документа.
+  </element>
+  <element _locid="21" url="http://www.w3.org/TR/html5/grouping-content.html#the-ul-element">
+    Элемент ul представляет список элементов, порядок которых не важен, и поэтому его изменение не меняет смысл документа существенно.
+  </element>
+  <element _locid="22" url="http://www.w3.org/TR/html5/grouping-content.html#the-li-element">
+    Элемент li представляет элемент списка. Если его родительским элементом является ol или ul, то этот элемент входит в список родительского элемента согласно его определению. В противном случае у элемента списка нет определенной связи с каким-либо другим элементом li через список.
+  </element>
+  <element _locid="23" url="http://www.w3.org/TR/html5/grouping-content.html#the-dl-element">
+    Элемент dl представляет список ассоциаций, состоящий из нуля или более групп "имя-значение" (список описаний). Группа "имя-значение" состоит из одного или нескольких имен (элементов dt) и одного или нескольких значений (элементов dd). При этом игнорируются все узлы, кроме элементов dt и dd. В одном элементе dl для каждого имени должно быть не больше одного элемента dt.
+  </element>
+  <element _locid="24" url="http://www.w3.org/TR/html5/grouping-content.html#the-dt-element">
+    Элемент dt представляет термин или имя, являющееся частью группы "термин-описание" в списке описаний (элементе dl).
+  </element>
+  <element _locid="25" url="http://www.w3.org/TR/html5/grouping-content.html#the-dd-element">
+    Элемент dd представляет описание, определение или значение, являющееся частью группы "термин-описание" в списке описаний (элементе dl).
+  </element>
+  <element _locid="26" url="http://www.w3.org/TR/html5/grouping-content.html#the-figure-element">
+    Элемент figure представляет плавающее содержимое, возможно - с заголовком, которое самодостаточно (как полное предложение) и в основном потоке документа обычно указывается как один элемент.
+  </element>
+  <element _locid="27" url="http://www.w3.org/TR/html5/grouping-content.html#the-figcaption-element">
+    Элемент figcaption представляет заголовок или легенду для остального содержимого своего родительского элемента figure, если он существует.
+  </element>
+  <element _locid="28" url="http://www.w3.org/TR/html5/grouping-content.html#the-div-element">
+    У элемента div нет специального назначения. Он представляет свои дочерние элементы. Его можно использовать вместе с атрибутами class, lang и title, чтобы обозначить общую семантику для группы последовательных элементов.
+  </element>
+  <element _locid="29" url="http://www.w3.org/TR/html5/grouping-content.html#the-main-element">
+    Элемент main представляет основное содержимое текста документа или приложения. Область основного содержимого состоит из содержимого, которое непосредственно связано (либо дополняет) с центральным разделом документа или центральными функциональными возможностями приложения.
+  </element>
+  <element _locid="30" url="http://www.w3.org/TR/html5/text-level-semantics.html#the-a-element">
+    Если в элементе есть атрибут href, то он представляет гиперссылку (гипертекстовую привязку), подписанную своим содержимым.
+  </element>
+  <element _locid="31" url="http://www.w3.org/TR/html5/text-level-semantics.html#the-em-element">
+    Элемент em представляет выделение своего содержимого.
+  </element>
+  <element _locid="32" url="http://www.w3.org/TR/html5/text-level-semantics.html#the-strong-element">
+    Элемент strong представляет высокую важность, серьезность или срочность своего содержимого.
+  </element>
+  <element _locid="33" url="http://www.w3.org/TR/html5/text-level-semantics.html#the-small-element">
+    Элемент small представляет второстепенные примечания, например мелкую печать.
+  </element>
+  <element _locid="34" url="http://www.w3.org/TR/html5/text-level-semantics.html#the-s-element">
+    Элемент s представляет содержимое, которое больше не является точным или релевантным.
+  </element>
+  <element _locid="35" url="http://www.w3.org/TR/html5/text-level-semantics.html#the-cite-element">
+    Элемент cite представляет ссылку на творческую работу. Он должен содержать название работы или имя автора (человека, группы соавторов или организации) либо справочный URL-адрес, который может быть указан в сокращенной форме, соответствующей соглашениям о добавлении метаданных цитат.
+  </element>
+  <element _locid="36" url="http://www.w3.org/TR/html5/text-level-semantics.html#the-q-element">
+    Элемент q представляет некоторые выражения, цитируемые из другого источника.
+  </element>
+  <element _locid="37" url="http://www.w3.org/TR/html5/text-level-semantics.html#the-dfn-element">
+    Элемент dfn представляет определяющий экземпляр термина. Абзац, группа списков описаний или раздел, который является ближайшим предком элемента dfn, также должен содержать определения термина, заданного элементом dfn.
+  </element>
+  <element _locid="38" url="http://www.w3.org/TR/html5/text-level-semantics.html#the-abbr-element">
+    Элемент abbr представляет аббревиатуру или акроним, возможно - с его полным названием. С ним можно использовать атрибут title, чтобы указать полное название сокращения. Этот атрибут должен содержать полное название сокращения, и только.
+  </element>
+  <element _locid="39" url="http://www.w3.org/TR/html5/text-level-semantics.html#the-time-element">
+    Элемент time представляет свое содержимое и машиночитаемую форму этого содержимого в атрибуте datetime. Допустимые типы содержимого: дата, время, смещение часового пояса и длительность, как описано ниже.
+  </element>
+  <element _locid="40" url="http://www.w3.org/TR/html5/text-level-semantics.html#the-code-element">
+    Элемент code представляет фрагмент программного кода. Это может быть имя элемента XML, имя файла, компьютерная программа или любая другая строка, которую может распознать компьютер.
+  </element>
+  <element _locid="41" url="http://www.w3.org/TR/html5/text-level-semantics.html#the-var-element">
+    Элемент var представляет переменную. Это может быть действительная переменная в математическом выражении или программном контексте, идентификатор константы, символ физической величины, параметр функции или просто термин, выполняющий роль заполнителя в прозе.
+  </element>
+  <element _locid="42" url="http://www.w3.org/TR/html5/text-level-semantics.html#the-samp-element">
+    Элемент samp представляет (выбирает) выходные данные программы или вычислительной системы.
+  </element>
+  <element _locid="43" url="http://www.w3.org/TR/html5/text-level-semantics.html#the-kbd-element">
+    Элемент kbd представляет ввод пользователя (обычно это клавиатурный ввод, хотя может быть представлен и другой тип ввода - например, голосовые команды).
+  </element>
+  <element _locid="44" url="http://www.w3.org/TR/html5/text-level-semantics.html#the-sub-and-sup-elements">
+    Элемент sup представляет надстрочный текст, а элемент sub - подстрочный текст.
+  </element>
+  <element _locid="45" url="http://www.w3.org/TR/html5/text-level-semantics.html#the-i-element">
+    Элемент i представляет фрагмент текста, отличающийся по тону или модальности, либо какое-либо другое отступление от обычной прозы, имеющее иное качество текста. Это может быть классификационное обозначение, технический термин, идиоматическое выражение на другом языке, транслитерация, мнение или название судна в западных текстах.
+  </element>
+  <element _locid="46" url="http://www.w3.org/TR/html5/text-level-semantics.html#the-b-element">
+    Элемент b представляет фрагмент текста, привлекающий внимание с практической целью, но не подразумевающий повышенную важность или отличающийся тон либо модальность. Это могут быть ключевые слова в аннотации к документу, названия продуктов в обзоре, обрабатываемые слова в интерактивной текстовой программе или первый абзац статьи.
+  </element>
+  <element _locid="47" url="http://www.w3.org/TR/html5/text-level-semantics.html#the-u-element">
+    Элемент u представляет фрагмент текста с непроизносимой, но явно указанной нетекстовой меткой. Это может быть обозначение имен собственных в тексте на китайском языке (метки китайских имен собственных) или выделение текста с орфографическими ошибками.
+  </element>
+  <element _locid="48" url="http://www.w3.org/TR/html5/text-level-semantics.html#the-mark-element">
+    Элемент mark представляет полосу текста в одном документе, которая помечена или выделена для справки, так как важна для другого контекста. Если он используется для цитирования или ссылки на другой блок текста в прозе, то указывает важные моменты, которых не было в тексте изначально. Они могли быть добавлены, чтобы привлечь внимание читателя к фрагменту текста, который автор не посчитал важным при первоначальном написании блока, но который теперь должен быть тщательно изучен. Если этот элемент используется в основном тексте документа, то он указывает часть документа, которая была выделена, так как она может быть связана с текущими действиями пользователя.
+  </element>
+  <element _locid="49" url="http://www.w3.org/TR/html5/text-level-semantics.html#the-ruby-element">
+    Элемент Ruby позволяет пометить один или несколько периодов содержимого выражений с помощью аннотаций Ruby. Аннотации Ruby — это короткие части текста, представленные вместе с базовым текстом, которые в первую очередь используются в восточно-азиатской типографике в качестве руководства по произношению или для включения других аннотаций.
+  </element>
+  <element _locid="50" url="http://www.w3.org/TR/html5/text-level-semantics.html#the-rt-element">
+    Элемент rt помечает компонент текста Ruby аннотации Ruby. Если это дочерний элемент Ruby или элемент rtc, который сам является дочерним элементом Ruby, он не представляет ничего сам по себе, но его предок-элемент Ruby использует его в рамках определения того, что он представляет.
+  </element>
+  <element _locid="51" url="http://www.w3.org/TR/html5/text-level-semantics.html#the-rtc-element">
+    Элемент rtc помечает текстовый контейнер Ruby для компонентов текста Ruby в аннотации Ruby. Если это дочерний элемент Ruby, он не представляет ничего сам по себе, но его родительский элемент Ruby использует его в рамках определения того, что он представляет.
+  </element>
+  <element _locid="52" url="http://www.w3.org/TR/html5/text-level-semantics.html#the-rp-element">
+    Элемент rp используется для отображения резервного текста пользовательскими агентами, которые не поддерживают аннотации Ruby. Одна из широко распространенных конвенций — заключать текстовый компонент Ruby аннотации Ruby в скобки.
+  </element>
+  <element _locid="53" url="http://www.w3.org/TR/html5/text-level-semantics.html#the-bdi-element">
+    Элемент bdi представляет фрагмент текста, который изолируется от остального текста, чтобы обеспечить двунаправленное форматирование.
+  </element>
+  <element _locid="54" url="http://www.w3.org/TR/html5/text-level-semantics.html#the-bdo-element">
+    Элемент bdo представляет элемент управления явно заданной направленностью форматирования текста для своих дочерних элементов. С его помощью авторы могут переопределить двунаправленный алгоритм Юникода, явно указав другое направление.
+  </element>
+  <element _locid="55" url="http://www.w3.org/TR/html5/text-level-semantics.html#the-span-element">
+    Элемент span сам по себе ничего не значит, но может быть полезен, если использовать его с глобальными атрибутами, например class, lang или dir. Он представляет свои дочерние элементы.
+  </element>
+  <element _locid="56" url="http://www.w3.org/TR/html5/text-level-semantics.html#the-br-element">
+    Элемент br представляет разрыв строки.
+  </element>
+  <element _locid="57" url="http://www.w3.org/TR/html5/text-level-semantics.html#the-wbr-element">
+    Элемент wbr представляет возможность разрыва строки.
+  </element>
+  <element _locid="58" url="http://www.w3.org/TR/html5/edits.html#the-ins-element">
+    Элемент ins представляет добавление в документ.
+  </element>
+  <element _locid="59" url="http://www.w3.org/TR/html5/edits.html#the-del-element">
+    Элемент del представляет удаление из документа.
+  </element>
+  <element _locid="60" url="http://www.w3.org/TR/html5/embedded-content-0.html#the-img-element">
+    Элемент img представляет изображение.
+  </element>
+  <element _locid="61" url="http://www.w3.org/TR/html5/embedded-content-0.html#the-iframe-element">
+    Элемент iframe представляет вложенное содержимое для просмотра.
+  </element>
+  <element _locid="62" url="http://www.w3.org/TR/html5/embedded-content-0.html#the-embed-element">
+    Элемент embed предоставляет точку интеграции для внешнего (обычно не на основе HTML) приложения или интерактивного содержимого.
+  </element>
+  <element _locid="63" url="http://www.w3.org/TR/html5/embedded-content-0.html#the-object-element">
+    Элемент object может представлять внешний ресурс, который, в зависимости от типа, будет рассматриваться как изображение, вложенное содержимое для просмотра или внешний ресурс, обрабатываемый подключаемым модулем.
+  </element>
+  <element _locid="64" url="http://www.w3.org/TR/html5/embedded-content-0.html#the-param-element">
+    Элемент param определяет параметры для подключаемых модулей, вызванных элементами object. Сам по себе он ничего не представляет.
+  </element>
+  <element _locid="65" url="http://www.w3.org/TR/html5/embedded-content-0.html#the-video-element">
+    Элемент video используется для воспроизведения видео или фильмов, а также звуковых файлов с подписями.
+  </element>
+  <element _locid="66" url="http://www.w3.org/TR/html5/embedded-content-0.html#the-audio-element">
+    Элемент audio представляет звук или звуковой поток.
+  </element>
+  <element _locid="67" url="http://www.w3.org/TR/html5/embedded-content-0.html#the-source-element">
+    Элемент source дает авторам возможность указать несколько альтернативных ресурсов мультимедиа для элементов media. Сам по себе он ничего не представляет.
+  </element>
+  <element _locid="68" url="http://www.w3.org/TR/html5/embedded-content-0.html#the-track-element">
+    Элемент track дает авторам возможность указать явные внешние хронометрированные текстовые каналы для элементов media. Сам по себе он ничего не представляет.
+  </element>
+  <element _locid="69" url="http://www.w3.org/TR/html5/embedded-content-0.html#the-map-element">
+    Элемент map вместе с элементом img и любыми потомками элемента area определяет гиперкарту. Элемент представляет дочерние элементы.
+  </element>
+  <element _locid="70" url="http://www.w3.org/TR/html5/embedded-content-0.html#the-area-element">
+    Элемент area представляет либо гиперссылку с каким-либо текстом и соответствующей областью на гиперкарте, либо слепую зону на гиперкарте.
+  </element>
+  <element _locid="71" url="http://www.w3.org/TR/html5/tabular-data.html#the-table-element">
+    Элемент table представляет данные с несколькими размерностями в виде таблицы.
+  </element>
+  <element _locid="72" url="http://www.w3.org/TR/html5/tabular-data.html#the-caption-element">
+    Элемент caption представляет заголовок родительской таблицы, если у него есть родительский элемент table.
+  </element>
+  <element _locid="73" url="http://www.w3.org/TR/html5/tabular-data.html#the-colgroup-element">
+    Элемент colgroup представляет группу из одного или нескольких столбцов родительской таблицы, если у него есть родительский элемент table.
+  </element>
+  <element _locid="74" url="http://www.w3.org/TR/html5/tabular-data.html#the-col-element">
+    Если у элемента col есть родительский элемент colgroup, у которого, в свою очередь, есть родительский элемент table, то элемент col представляет один или несколько столбцов в группе столбцов, представленной этим элементом colgroup.
+  </element>
+  <element _locid="75" url="http://www.w3.org/TR/html5/tabular-data.html#the-tbody-element">
+    Элемент tbody представляет блок строк, состоящий из основного содержания данных родительского элемента table, если у элемента tbody есть родительский элемент table.
+  </element>
+  <element _locid="76" url="http://www.w3.org/TR/html5/tabular-data.html#the-thead-element">
+    Элемент thead представляет блок строк, состоящий из подписей столбцов (заголовков) родительского элемента table, если у элемента thead есть родительский элемент table.
+  </element>
+  <element _locid="77" url="http://www.w3.org/TR/html5/tabular-data.html#the-tfoot-element">
+    Элемент tfoot представляет блок строк, состоящий из сводок столбцов (нижних колонтитулов) родительского элемента table, если у элемента tfoot есть родительский элемент table.
+  </element>
+  <element _locid="78" url="http://www.w3.org/TR/html5/tabular-data.html#the-tr-element">
+    Элемент tr представляет строку ячеек в таблице.
+  </element>
+  <element _locid="79" url="http://www.w3.org/TR/html5/tabular-data.html#the-td-element">
+    Элемент td представляет ячейку данных в таблице.
+  </element>
+  <element _locid="80" url="http://www.w3.org/TR/html5/tabular-data.html#the-th-element">
+    Элемент th представляет ячейку заголовка в таблице.
+  </element>
+  <element _locid="81" url="http://www.w3.org/TR/html5/forms.html#the-form-element">
+    Элемент формы представляет коллекцию элементов, связанных с формой, некоторые из которых могут представлять редактируемые
+    значения, которые можно отправить на сервер для обработки.
+  </element>
+  <element _locid="82" url="http://www.w3.org/TR/html5/forms.html#the-label-element">
+    Элемент label представляет подпись в интерфейсе пользователя. Подпись может быть связана с определенным элементом управления формы, который называется подписанным элементом управления элемента label. Для этого либо используется атрибут for, либо элемент управления формы помещается в элемент label.
+  </element>
+  <element _locid="83" url="http://www.w3.org/TR/html5/forms.html#the-input-element">
+    Элемент input представляет поле введенных данных, обычно с элементом управления формы, дающим пользователю возможность редактировать данные.
+  </element>
+  <element _locid="84" url="http://www.w3.org/TR/html5/forms.html#the-button-element">
+    Элемент button представляет кнопку, подписанную собственным содержимым.
+  </element>
+  <element _locid="85" url="http://www.w3.org/TR/html5/forms.html#the-select-element">
+    Элемент select представляет элемент управления для выбора из набора пунктов.
+  </element>
+  <element _locid="86" url="http://www.w3.org/TR/html5/forms.html#the-datalist-element">
+    Элемент datalist представляет набор элементов option, представляющих предварительно определенные параметры других элементов управления. При отрисовке элемент datalist ничего не представляет и должен быть скрыт вместе со своими дочерними элементами.
+  </element>
+  <element _locid="87" url="http://www.w3.org/TR/html5/forms.html#the-optgroup-element">
+    Элемент optgroup представляет группу элементов option с общей подписью.
+  </element>
+  <element _locid="88" url="http://www.w3.org/TR/html5/forms.html#the-option-element">
+    Элемент option представляет пункт в элементе select либо часть списка предложений в элементе datalist.
+  </element>
+  <element _locid="89" url="http://www.w3.org/TR/html5/forms.html#the-textarea-element">
+    Элемент textarea представляет элемент управления "Поле ввода" многострочного обычного текста для необработанного значения элемента. Содержимое элемента управления представляет его значение по умолчанию.
+  </element>
+  <element _locid="90" url="http://www.w3.org/TR/html5/forms.html#the-keygen-element">
+    Элемент keygen представляет элемент управления генератора пар ключей. После отправки данных формы элемента управления закрытый ключ сохраняется в локальном хранилище ключей, а открытый ключ упаковывается и отправляется на сервер.
+  </element>
+  <element _locid="91" url="http://www.w3.org/TR/html5/forms.html#the-output-element">
+    Элемент output представляет результат вычисления или действия пользователя.
+  </element>
+  <element _locid="92" url="http://www.w3.org/TR/html5/forms.html#the-progress-element">
+    Элемент progress представляет ход выполнения задачи. Ход выполнения может быть неопределенным. Это значит, что задача выполняется, но не ясно, сколько работы осталось до ее завершения (например, когда задача ожидает ответа удаленного узла). Либо ход выполнения может быть числом от нуля до максимального значения, выражающим часть уже выполненной работы.
+  </element>
+  <element _locid="93" url="http://www.w3.org/TR/html5/forms.html#the-meter-element">
+    Элемент meter представляет скалярное измерение в известном диапазоне либо дробную величину. Например, это может быть использование диска, релевантность результата запроса или часть избирателей, выбравших определенного кандидата.
+  </element>
+  <element _locid="94" url="http://www.w3.org/TR/html5/forms.html#the-fieldset-element">
+    Элемент fieldset представляет набор элементов управления формы, которые дополнительно могут быть сгруппированы под общим именем.
+  </element>
+  <element _locid="95" url="http://www.w3.org/TR/html5/forms.html#the-legend-element">
+    Элемент legend представляет заголовок для остального содержимого родительского элемента fieldset элемента legend, если он существует.
+  </element>
+  <element _locid="96" url="http://www.w3.org/TR/html5/scripting-1.html#the-script-element">
+    Элемент script дает авторам возможность добавлять в документы динамические блоки сценариев и данных. Он не представляет содержимое для пользователя.
+  </element>
+  <element _locid="97" url="http://www.w3.org/TR/html5/scripting-1.html#the-noscript-element">
+    Элемент noscript не представляет ничего, если включены сценарии, и представляет свои дочерние элементы, если сценарии отключены. Влияя с его помощью на анализ документа, можно представить разную разметку для агентов пользователя, которые поддерживают сценарии, и агентов пользователя, которые их не поддерживают.
+  </element>
+  <element _locid="98" url="http://www.w3.org/TR/html5/scripting-1.html#the-template-element">
+    Элемент template используется для объявления фрагментов HTML, которые можно клонировать и вставлять в документ сценарием.
+  </element>
+  <element _locid="99" url="http://www.w3.org/TR/html5/scripting-1.html#the-canvas-element">
+    Элемент canvas предоставляет сценарии с зависимыми от разрешения растровыми холстами, которые можно использовать для динамической отрисовки графиков, игровой графики, картинок и других визуальных изображений.
+  </element>
+  <element _locid="100" url="http://www.w3.org/TR/html5/embedded-content-0.html#mathml">
+    Элемент math из пространства имен MathML разделяется на категории внедренного содержимого, содержимого выражений и плавающего содержимого в соответствии с моделями содержимого в данной спецификации.
+  </element>
+  <element _locid="101" url="http://www.w3.org/TR/html5/embedded-content-0.html#svg">
+    Элемент svg из пространства имен SVG разделяется на категории внедренного содержимого, содержимого выражений и плавающего содержимого в соответствии с моделями содержимого в данной спецификации.
+  </element>
+  <element _locid="102" url="http://www.w3.org/TR/shadow-dom/#the-content-element">
+    Элемент content представляет точку вставки на теневом дереве.
+  </element>
+  <element _locid="103" url="http://www.w3.org/TR/shadow-dom/#the-shadow-element">
+    Элемент shadow представляет точку вставки тени на теневом дереве.
+  </element>
+  <element _locid="104" url="https://html.spec.whatwg.org/multipage/sections.html#the-hgroup-element">
+    Элемент hgroup: ноль или более &lt;p&gt; элементов, за которым следует один элемент &lt;h1&gt;–&lt;h6&gt;, за которым следует ноль или более &lt;p&gt; элементов.
+  </element>
+  <element _locid="105" url="http://msdn.microsoft.com/en-us/library/windows/apps/dn301831.aspx">
+    Отображает содержимое HTML в приложении.
+  </element>
+  <element _locid="106" url="http://www.w3.org/wiki/HTML/Elements/command">
+    Элемент command представляет команду, которую может вызвать пользователь.
+  </element>
+  <element _locid="107" url="http://www.polymer-project.org/docs/start/creatingelements.html">
+    Элемент polymer используется для создания новых элементов HTML с помощью библиотеки Polymer JavaScript.
+  </element>
+  <element _locid="108" url="https://angularjs.org/">
+    Элемент, используемый библиотекой AngularJS JavaScript.
+  </element>
+  <element _locid="109" url="http://www.w3.org/TR/html51/interactive-elements.html#the-dialog-element">
+    Элемент dialog представляет часть приложения, с которой взаимодействует пользователь, чтобы выполнить какую-либо задачу. Это может быть диалоговое окно, инспектор или окно.
+  </element>
+  <element _locid="110" url="http://www.w3.org/TR/html51/interactive-elements.html#the-details-element">
+    Элемент details представляет информационное мини-приложение, в котором пользователю может быть предоставлена дополнительная информация или элементы управления.
+  </element>
+  <element _locid="111" url="http://www.w3.org/TR/html51/interactive-elements.html#the-summary-element">
+    Элемент summary представляет сводку, подпись или условные обозначения для остальной части содержимого родительского элемента details данного элемента summary, если оно существует.
+  </element>
+  <element _locid="112" url="http://www.w3.org/TR/html51/interactive-elements.html#the-menu-element">
+    Элемент menu представляет список команд.
+  </element>
+  <element _locid="113" url="http://www.w3.org/TR/html51/interactive-elements.html#the-menuitem-element">
+    Элемент menuitem представляет команду, которую пользователь может вызвать из всплывающего меню (контекстного меню или кнопки меню).
+  </element>
+  <element _locid="114" url="http://www.w3.org/html/wg/drafts/html/master/embedded-content.html#the-picture-element">
+    Элемент picture – это контейнер, предоставляющий несколько источников для содержащегося в нем элемента img. Это позволяет авторам применять декларативное управление или давать подсказки агенту пользователя о том, какой ресурс изображений использовать в зависимости от плотности пикселей на экране, размера окна просмотра, формата изображения и других факторов. Он представляет свои дочерние элементы.
+  </element>
+  <element _locid="115" url="http://www.w3.org/wiki/HTML/Elements/acronym">
+    Элемент acronym не является стандартным. В HTML5 он классифицирован как не соответствующий требованиям. Вместо него используйте abbr.
+  </element>
+  <element _locid="116" url="http://www.w3.org/wiki/HTML/Elements/center">
+    Элемент center был введен в HTML 3.2. После появления HTML 4 он уже устарел. В HTML5 он классифицирован как не соответствующий требованиям.
+  </element>
+  <element _locid="117" url="http://www.w3.org/wiki/HTML/Elements/font">
+    Элемент font не является стандартным. В HTML5 он классифицирован как не соответствующий требованиям.
+  </element>
+  <element _locid="118" url="http://www.w3.org/wiki/HTML/Elements/nobr">
+    Элемент nobr не является стандартным. В HTML5 он классифицирован как не соответствующий требованиям.
+  </element>
+  <element _locid="119" url="http://www.w3.org/html/wg/drafts/html/master/embedded-content.html#attr-picture-source-srcset">
+    Изображения для различных ситуаций (например, для экранов с высоким разрешением, небольших мониторов и пр.).
+  </element>
+  <element _locid="120" url="http://www.w3.org/html/wg/drafts/html/master/embedded-content.html#attr-picture-source-sizes">
+    Размеры изображений между точками останова.
+  </element>
+  <element _locid="121" url="http://www.w3.org/TR/html51/scripting-1.html#the-script-element">
+    Сценарий будет выполнен асинхронно, как только будет доступен.
+  </element>
+  <element _locid="122" url="http://www.w3.org/TR/html51/scripting-1.html#the-script-element">
+    Сценарий выполняется по завершении анализа страницы.
+  </element>
+  <element _locid="123" url="http://www.w3.org/TR/html51/scripting-1.html#the-script-element">
+    Управляет отображением информации об ошибке для сценариев, полученных из других источников.
+  </element>
+  <element _locid="124" url="http://www.w3.org/TR/html51/editing.html#the-accesskey-attribute">
+    Значение атрибута accesskey используется агентом пользователя как ориентир для создания сочетания клавиш, которое активирует элемент или переводит на него фокус.
+  </element>
+  <element _locid="125" url="http://www.w3.org/TR/html51/editing.html#the-draggable-attribute">
+    Элемент с атрибутом draggable также должен иметь атрибут title, который задает имя элемента для невизуальных взаимодействий.
+  </element>
+  <element _locid="126" url="http://www.w3.org/TR/SRI/#the-integrity-attribute">
+    Атрибут целостности представляет метаданные целостности для элемента.
+  </element>
+  <element _locid="127" url="https://html.spec.whatwg.org/multipage/interactive-elements.html#attr-dialog-open">
+    Если указано, то элемент диалогового окна активен и пользователь может взаимодействовать с ним.
+  </element>
+</root>

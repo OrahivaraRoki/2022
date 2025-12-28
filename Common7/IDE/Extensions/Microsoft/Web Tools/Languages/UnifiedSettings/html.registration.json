@@ -1,0 +1,765 @@
+﻿// Comments are allowed in this file, both // style and /* */ style
+// Update "CacheTag" in src\Languages\html\VS\Microsoft.WebTools.Languages.Html.VS.pkgdef if this file is modified,
+{
+  "properties": {
+    // HTML properties,
+    "languages.html.advanced.formatting.insertClosingTag": {
+      "type": "boolean",
+      "title": "@Settings_InsertClosingTag;{CF49EC7D-92B1-4BBD-9254-9CC13978E82E}",
+      "default": true,
+      "migration": {
+        "pass": {
+          "input": {
+            "store": "SettingsManager",
+            "path": "TextEditor.HTML.Specific.InsertClosingTag"
+          }
+        }
+      }
+    },
+    "languages.html.advanced.formatting.insertAttributeValueQuotes": {
+      "type": "boolean",
+      "title": "@Settings_InsertAttributeValueQuotes;{CF49EC7D-92B1-4BBD-9254-9CC13978E82E}",
+      "default": true,
+      "migration": {
+        "pass": {
+          "input": {
+            "store": "SettingsManager",
+            "path": "TextEditor.HTML.Specific.InsertAttributeValueQuotes"
+          }
+        }
+      }
+    },
+    "languages.html.advanced.formatting.xhtmlCodingStyle": {
+      "type": "boolean",
+      "title": "@Settings_Html_XHtmlCodingStyle;{CF49EC7D-92B1-4BBD-9254-9CC13978E82E}",
+      "default": true,
+      "description": "@Settings_Html_XHtmlCodingStyle_Description;{CF49EC7D-92B1-4BBD-9254-9CC13978E82E}",
+      "migration": {
+        "pass": {
+          "input": {
+            "store": "SettingsManager",
+            "path": "TextEditor.HTML.Specific.XHtmlCodingStyle"
+          }
+        }
+      }
+    },
+    "languages.html.advanced.formatting.formatOnPaste": {
+      "type": "boolean",
+      "title": "@Settings_FormatOnPaste;{CF49EC7D-92B1-4BBD-9254-9CC13978E82E}",
+      "default": true,
+      "description": "@Settings_FormatOnPaste_Description;{CF49EC7D-92B1-4BBD-9254-9CC13978E82E}",
+      "migration": {
+        "pass": {
+          "input": {
+            "store": "SettingsManager",
+            "path": "TextEditor.HTML.Specific.FormatOnPaste"
+          }
+        }
+      }
+    },
+    "languages.html.advanced.razor.useLegacyAspNetCoreRazorEditor": {
+      "type": "boolean",
+      "title": "@Settings_Html_UseLegacyASPNETCoreRazorEditor;{CF49EC7D-92B1-4BBD-9254-9CC13978E82E}",
+      "default": false,
+      "description": "@Settings_Html_UseLegacyASPNETCoreRazorEditorDescription;{CF49EC7D-92B1-4BBD-9254-9CC13978E82E}",
+      "requiresRestart": true,
+      "migration": {
+        "pass": {
+          "input": {
+            "store": "SettingsManager",
+            "path": "TextEditor.HTML.Specific.UseLegacyASPNETCoreRazorEditor"
+          }
+        }
+      }
+    },
+    "languages.html.advanced.tooltips.enableTooltips": {
+      "type": "boolean",
+      "title": "@Settings_Html_EnableHtmlTooltips;{CF49EC7D-92B1-4BBD-9254-9CC13978E82E}",
+      "default": true,
+      "description": "@Settings_Html_EnableHtmlTooltips_Description;{CF49EC7D-92B1-4BBD-9254-9CC13978E82E}",
+      "migration": {
+        "pass": {
+          "input": {
+            "store": "SettingsManager",
+            "path": "TextEditor.HTML.Specific.EnableTooltips"
+          }
+        }
+      }
+    },
+    "languages.html.advanced.tooltips.enableTagHelperTooltips": {
+      "type": "boolean",
+      "title": "@Settings_Html_EnableTagHelperTooltips;{CF49EC7D-92B1-4BBD-9254-9CC13978E82E}",
+      "default": true,
+      "description": "@Settings_Html_EnableTagHelperTooltips_Description;{CF49EC7D-92B1-4BBD-9254-9CC13978E82E}",
+      "migration": {
+        "pass": {
+          "input": {
+            "store": "SettingsManager",
+            "path": "TextEditor.HTML.Specific.EnableTagHelperTooltips"
+          }
+        }
+      }
+    },
+    "languages.html.advanced.validation.enableValidation": {
+      "type": "boolean",
+      "title": "@Settings_EnableValidation;{CF49EC7D-92B1-4BBD-9254-9CC13978E82E}",
+      "default": true,
+      "description": "@Settings_EnableValidation_Description;{CF49EC7D-92B1-4BBD-9254-9CC13978E82E}",
+      "migration": {
+        "pass": {
+          "input": {
+            "store": "SettingsManager",
+            "path": "TextEditor.HTML.Specific.EnableValidation"
+          }
+        }
+      }
+    },
+    "languages.html.advanced.validation.errorsAsWarnings": {
+      "type": "boolean",
+      "title": "@Settings_ShowErrorsAsWarnings;{CF49EC7D-92B1-4BBD-9254-9CC13978E82E}",
+      "default": true,
+      "description": "@Settings_ShowErrorsAsWarnings_Description;{CF49EC7D-92B1-4BBD-9254-9CC13978E82E}",
+      "enableWhen": "${config:languages.html.advanced.validation.enableValidation}=='true'",
+      "migration": {
+        "pass": {
+          "input": {
+            "store": "SettingsManager",
+            "path": "TextEditor.HTML.Specific.ErrorsAsWarnings"
+          }
+        }
+      }
+    },
+
+    // ASP.NET Web Forms properties,
+    "languages.webforms.formatting.serverTagCasing": {
+      "type": "string",
+      "title": "@Settings_CapitalizeServerTag;{CF49EC7D-92B1-4BBD-9254-9CC13978E82E}",
+      "default": "assembly-definition",
+      "enum": [ "as-entered", "uppercase", "lowercase", "assembly-definition" ],
+      "enumItemLabels": [
+        "@Settings_CapitalizeAsEntered;{CF49EC7D-92B1-4BBD-9254-9CC13978E82E}",
+        "@Settings_CapitalizeUppercase;{CF49EC7D-92B1-4BBD-9254-9CC13978E82E}",
+        "@Settings_CapitalizeLowercase;{CF49EC7D-92B1-4BBD-9254-9CC13978E82E}",
+        "@Settings_CapitalizeAssemblyDefinition;{CF49EC7D-92B1-4BBD-9254-9CC13978E82E}"
+      ],
+      "transientScopesSupported": false,
+      "migration": {
+        "custom": {
+          "mode": "full",
+          "inputs": [
+            {
+              "store": "SettingsManager",
+              "path": "TextEditor.WebForms.Specific.VSSetting.ServerTagCasing"
+            }
+          ],
+          "map": [
+            {
+              "result": "as-entered",
+              "matches": [ "0" ]
+            },
+            {
+              "result": "uppercase",
+              "matches": [ "1" ]
+            },
+            {
+              "result": "lowercase",
+              "matches": [ "2" ]
+            },
+            {
+              "result": "assembly-definition",
+              "matches": [ "3" ]
+            }
+          ]
+        }
+      }
+    },
+    "languages.webforms.formatting.serverAttributeCasing": {
+      "type": "string",
+      "title": "@Settings_CapitalizeServerAttributes;{CF49EC7D-92B1-4BBD-9254-9CC13978E82E}",
+      "default": "assembly-definition",
+      "enum": [ "as-entered", "uppercase", "lowercase", "assembly-definition" ],
+      "enumItemLabels": [
+        "@Settings_CapitalizeAsEntered;{CF49EC7D-92B1-4BBD-9254-9CC13978E82E}",
+        "@Settings_CapitalizeUppercase;{CF49EC7D-92B1-4BBD-9254-9CC13978E82E}",
+        "@Settings_CapitalizeLowercase;{CF49EC7D-92B1-4BBD-9254-9CC13978E82E}",
+        "@Settings_CapitalizeAssemblyDefinition;{CF49EC7D-92B1-4BBD-9254-9CC13978E82E}"
+      ],
+      "transientScopesSupported": false,
+      "migration": {
+        "custom": {
+          "mode": "full",
+          "inputs": [
+            {
+              "store": "SettingsManager",
+              "path": "TextEditor.WebForms.Specific.VSSetting.ServerAttrCasing"
+            }
+          ],
+          "map": [
+            {
+              "result": "as-entered",
+              "matches": [ "0" ]
+            },
+            {
+              "result": "uppercase",
+              "matches": [ "1" ]
+            },
+            {
+              "result": "lowercase",
+              "matches": [ "2" ]
+            },
+            {
+              "result": "assembly-definition",
+              "matches": [ "3" ]
+            }
+          ]
+        }
+      }
+    },
+    "languages.webforms.formatting.clientTagCasing": {
+      "type": "string",
+      "title": "@Settings_CapitalizeClientTag;{CF49EC7D-92B1-4BBD-9254-9CC13978E82E}",
+      "default": "lowercase",
+      "enum": [ "as-entered", "uppercase", "lowercase" ],
+      "enumItemLabels": [
+        "@Settings_CapitalizeAsEntered;{CF49EC7D-92B1-4BBD-9254-9CC13978E82E}",
+        "@Settings_CapitalizeUppercase;{CF49EC7D-92B1-4BBD-9254-9CC13978E82E}",
+        "@Settings_CapitalizeLowercase;{CF49EC7D-92B1-4BBD-9254-9CC13978E82E}"
+      ],
+      "transientScopesSupported": false,
+      "migration": {
+        "custom": {
+          "mode": "full",
+          "inputs": [
+            {
+              "store": "SettingsManager",
+              "path": "TextEditor.WebForms.Specific.VSSetting.ClientTagCasing"
+            }
+          ],
+          "map": [
+            {
+              "result": "as-entered",
+              "matches": [ "0" ]
+            },
+            {
+              "result": "uppercase",
+              "matches": [ "1" ]
+            },
+            {
+              "result": "lowercase",
+              "matches": [ "2" ]
+            },
+            {
+              "result": "assembly-definition",
+              "matches": [ "3" ]
+            }
+          ]
+        }
+      }
+    },
+    "languages.webforms.formatting.clientAttributeCasing": {
+      "type": "string",
+      "title": "@Settings_CapitalizeClientAttributes;{CF49EC7D-92B1-4BBD-9254-9CC13978E82E}",
+      "default": "lowercase",
+      "enum": [ "as-entered", "uppercase", "lowercase" ],
+      "enumItemLabels": [
+        "@Settings_CapitalizeAsEntered;{CF49EC7D-92B1-4BBD-9254-9CC13978E82E}",
+        "@Settings_CapitalizeUppercase;{CF49EC7D-92B1-4BBD-9254-9CC13978E82E}",
+        "@Settings_CapitalizeLowercase;{CF49EC7D-92B1-4BBD-9254-9CC13978E82E}"
+      ],
+      "transientScopesSupported": false,
+      "migration": {
+        "custom": {
+          "mode": "full",
+          "inputs": [
+            {
+              "store": "SettingsManager",
+              "path": "TextEditor.WebForms.Specific.VSSetting.ClientAttrCasing"
+            }
+          ],
+          "map": [
+            {
+              "result": "as-entered",
+              "matches": [ "0" ]
+            },
+            {
+              "result": "uppercase",
+              "matches": [ "1" ]
+            },
+            {
+              "result": "lowercase",
+              "matches": [ "2" ]
+            },
+            {
+              "result": "assembly-definition",
+              "matches": [ "3" ]
+            }
+          ]
+        }
+      }
+    },
+    "languages.webforms.formatting.autoInsertAttributeQuotesTyping": {
+      "type": "boolean",
+      "title": "@Settings_AutoInsertAttributeQuotesWhenTyping;{CF49EC7D-92B1-4BBD-9254-9CC13978E82E}",
+      "default": true,
+      "transientScopesSupported": false,
+      "migration": {
+        "custom": {
+          "mode": "full",
+          "inputs": [
+            {
+              "store": "SettingsManager",
+              "path": "TextEditor.WebForms.Specific.VSSetting.InsertAttrValueQuotesTyping"
+            }
+          ],
+          "map": [
+            {
+              "result": false,
+              "matches": [ "0" ]
+            },
+            {
+              "result": true,
+              "matches": [ "-1" ]
+            }
+          ]
+        }
+      }
+    },
+    "languages.webforms.formatting.autoInsertAttributeQuotesFormatting": {
+      "type": "boolean",
+      "title": "@Settings_AutoInsertAttributeQuotesWhenFormatting;{CF49EC7D-92B1-4BBD-9254-9CC13978E82E}",
+      "default": true,
+      "transientScopesSupported": false,
+      "migration": {
+        "custom": {
+          "mode": "full",
+          "inputs": [
+            {
+              "store": "SettingsManager",
+              "path": "TextEditor.WebForms.Specific.VSSetting.InsertAttrValueQuotesFormatting"
+            }
+          ],
+          "map": [
+            {
+              "result": false,
+              "matches": [ "0" ]
+            },
+            {
+              "result": true,
+              "matches": [ "-1" ]
+            }
+          ]
+        }
+      }
+    },
+    "languages.webforms.formatting.autoInsertCloseTag": {
+      "type": "boolean",
+      "title": "@Settings_InsertClosingTag;{CF49EC7D-92B1-4BBD-9254-9CC13978E82E}",
+      "default": true,
+      "transientScopesSupported": false,
+      "migration": {
+        "custom": {
+          "mode": "full",
+          "inputs": [
+            {
+              "store": "SettingsManager",
+              "path": "TextEditor.WebForms.Specific.VSSetting.AutoInsertCloseTag"
+            }
+          ],
+          "map": [
+            {
+              "result": false,
+              "matches": [ "0" ]
+            },
+            {
+              "result": true,
+              "matches": [ "-1" ]
+            }
+          ]
+        }
+      }
+    },
+    "languages.webforms.formatting.formatHtmlOnPaste": {
+      "type": "boolean",
+      "title": "@Settings_FormatHtml;{CF49EC7D-92B1-4BBD-9254-9CC13978E82E}",
+      "default": true,
+      "transientScopesSupported": false,
+      "migration": {
+        "custom": {
+          "mode": "full",
+          "inputs": [
+            {
+              "store": "SettingsManager",
+              "path": "TextEditor.WebForms.Specific.VSSetting.FormatHTMLOnPaste"
+            }
+          ],
+          "map": [
+            {
+              "result": false,
+              "matches": [ "0" ]
+            },
+            {
+              "result": true,
+              "matches": [ "-1" ]
+            }
+          ]
+        }
+      }
+    },
+    "languages.webforms.formatting.requireAngleBracketForTagIntellisense": {
+      "type": "boolean",
+      "title": "@Settings_RequireAngleBracketForTagIntellisense;{CF49EC7D-92B1-4BBD-9254-9CC13978E82E}",
+      "default": true,
+      "transientScopesSupported": false,
+      "migration": {
+        "custom": {
+          "mode": "full",
+          "inputs": [
+            {
+              "store": "SettingsManager",
+              "path": "TextEditor.WebForms.Specific.VSSetting.RequireAngleBracketForTagIntellisense"
+            }
+          ],
+          "map": [
+            {
+              "result": false,
+              "matches": [ "0" ]
+            },
+            {
+              "result": true,
+              "matches": [ "-1" ]
+            }
+          ]
+        }
+      }
+    },
+    "languages.webforms.formatting.wrapTag": {
+      "type": "boolean",
+      "title": "@Settings_WrapTag;{CF49EC7D-92B1-4BBD-9254-9CC13978E82E}",
+      "default": true,
+      "transientScopesSupported": false,
+      "migration": {
+        "custom": {
+          "mode": "full",
+          "inputs": [
+            {
+              "store": "SettingsManager",
+              "path": "TextEditor.WebForms.Specific.VSSetting.WrapTag"
+            }
+          ],
+          "map": [
+            {
+              "result": false,
+              "matches": [ "0" ]
+            },
+            {
+              "result": true,
+              "matches": [ "-1" ]
+            }
+          ]
+        }
+      }
+    },
+    "languages.webforms.formatting.wrapTagLength": {
+      "type": "integer",
+      "title": "@Settings_Length;{CF49EC7D-92B1-4BBD-9254-9CC13978E82E}",
+      "default": 80,
+      "enableWhen": "${config:languages.webforms.formatting.wrapTag}=='true'",
+      "transientScopesSupported": false,
+      "migration": {
+        "pass": {
+          "mode": "full",
+          "input": {
+            "store": "SettingsManager",
+            "path": "TextEditor.WebForms.Specific.VSSetting.WrapTagLength"
+          }
+        }
+      }
+    },
+    "languages.webforms.validation.htmlDoctypeValidation": {
+      "type": "boolean",
+      "title": "@Settings_UseDoctypeForValidation;{CF49EC7D-92B1-4BBD-9254-9CC13978E82E}",
+      "default": true,
+      "transientScopesSupported": false,
+      "migration": {
+        "custom": {
+          "mode": "full",
+          "inputs": [
+            {
+              "store": "SettingsManager",
+              "path": "TextEditor.WebForms.Specific.VSSetting.HtmlDoctypeValidation"
+            }
+          ],
+          "map": [
+            {
+              "result": false,
+              "matches": [ "0" ]
+            },
+            {
+              "result": true,
+              "matches": [ "-1" ]
+            }
+          ]
+        }
+      }
+    },
+    "languages.webforms.validation.targetFriendlyName": {
+      "type": "string",
+      "title": "@Settings_TargetType;{CF49EC7D-92B1-4BBD-9254-9CC13978E82E}",
+      "default": "target-html5",
+      "enum": [
+        "target-html401",
+        "target-html5",
+        "target-xhtml11",
+        "target-xhtml10-frameset",
+        "target-xhtml10-transitional",
+        "target-xhtml5"
+      ],
+      "enumItemLabels": [
+        "@Settings_TargetHtml401;{CF49EC7D-92B1-4BBD-9254-9CC13978E82E}",
+        "@Settings_TargetHtml5;{CF49EC7D-92B1-4BBD-9254-9CC13978E82E}",
+        "@Settings_TargetXHtml11;{CF49EC7D-92B1-4BBD-9254-9CC13978E82E}",
+        "@Settings_TargetXHtml10Frameset;{CF49EC7D-92B1-4BBD-9254-9CC13978E82E}",
+        "@Settings_TargetXHtml10Transitional;{CF49EC7D-92B1-4BBD-9254-9CC13978E82E}",
+        "@Settings_TargetXHtml5;{CF49EC7D-92B1-4BBD-9254-9CC13978E82E}"
+      ],
+      "transientScopesSupported": false,
+      "migration": {
+        "custom": {
+          "mode": "full",
+          "inputs": [
+            {
+              "store": "SettingsManager",
+              "path": "TextEditor.WebForms.Specific.VsTargetFriendlyNameSetting.TargetFriendlyName"
+            }
+          ],
+          "map": [
+            {
+              "result": "target-html401",
+              "matches": [ "HTML 4.01" ]
+            },
+            {
+              "result": "target-html5",
+              "matches": [ "HTML5" ]
+            },
+            {
+              "result": "target-xhtml11",
+              "matches": [ "XHTML 1.1" ]
+            },
+            {
+              "result": "target-xhtml10-frameset",
+              "matches": [ "XHTML 1.0 Frameset" ]
+            },
+            {
+              "result": "target-xhtml10-transitional",
+              "matches": [ "XHTML 1.0 Transitional" ]
+            },
+            {
+              "result": "target-xhtml5",
+              "matches": [ "XHTML5" ]
+            }
+          ]
+        }
+      }
+    },
+    "languages.webforms.validation.enableValidation": {
+      "type": "boolean",
+      "title": "@Settings_EnableValidation;{CF49EC7D-92B1-4BBD-9254-9CC13978E82E}",
+      "default": true,
+      "transientScopesSupported": false,
+      "migration": {
+        "custom": {
+          "mode": "full",
+          "inputs": [
+            {
+              "store": "SettingsManager",
+              "path": "TextEditor.WebForms.Specific.VSSetting.ShowErrors"
+            }
+          ],
+          "map": [
+            {
+              "result": false,
+              "matches": [ "0" ]
+            },
+            {
+              "result": true,
+              "matches": [ "-1" ]
+            }
+          ]
+        }
+      }
+    },
+    "languages.webforms.validation.clientTagNotLowerCase": {
+      "type": "boolean",
+      "title": "@Settings_ShowErrorsWhenClientTagsNotLowercase;{CF49EC7D-92B1-4BBD-9254-9CC13978E82E}",
+      "default": false,
+      "enableWhen": "${config:languages.webforms.validation.enableValidation}=='true'",
+      "transientScopesSupported": false,
+      "migration": {
+        "custom": {
+          "mode": "full",
+          "inputs": [
+            {
+              "store": "SettingsManager",
+              "path": "TextEditor.WebForms.Specific.VSSetting.ClientTagNotLowerCase"
+            }
+          ],
+          "map": [
+            {
+              "result": false,
+              "matches": [ "0" ]
+            },
+            {
+              "result": true,
+              "matches": [ "-1" ]
+            }
+          ]
+        }
+      }
+    },
+    "languages.webforms.validation.tagNotWellFormed": {
+      "type": "boolean",
+      "title": "@Settings_ShowErrorsWhenTagsAreNotWellFormed;{CF49EC7D-92B1-4BBD-9254-9CC13978E82E}",
+      "default": false,
+      "enableWhen": "${config:languages.webforms.validation.enableValidation}=='true'",
+      "transientScopesSupported": false,
+      "migration": {
+        "custom": {
+          "mode": "full",
+          "inputs": [
+            {
+              "store": "SettingsManager",
+              "path": "TextEditor.WebForms.Specific.VSSetting.TagNotWellFormed"
+            }
+          ],
+          "map": [
+            {
+              "result": false,
+              "matches": [ "0" ]
+            },
+            {
+              "result": true,
+              "matches": [ "-1" ]
+            }
+          ]
+        }
+      }
+    },
+    "languages.webforms.validation.attributeValueNotQuoted": {
+      "type": "boolean",
+      "title": "@Settings_ShowErrorsAttributeValuesNotQuoted;{CF49EC7D-92B1-4BBD-9254-9CC13978E82E}",
+      "default": false,
+      "enableWhen": "${config:languages.webforms.validation.enableValidation}=='true'",
+      "transientScopesSupported": false,
+      "migration": {
+        "custom": {
+          "mode": "full",
+          "inputs": [
+            {
+              "store": "SettingsManager",
+              "path": "TextEditor.WebForms.Specific.VSSetting.AttrValueNotQuoted"
+            }
+          ],
+          "map": [
+            {
+              "result": false,
+              "matches": [ "0" ]
+            },
+            {
+              "result": true,
+              "matches": [ "-1" ]
+            }
+          ]
+        }
+      }
+    },
+    "languages.webforms.validation.validateDeprecated": {
+      "type": "boolean",
+      "title": "@Settings_ShowErrorsWhenElemetAttributeDeprecated;{CF49EC7D-92B1-4BBD-9254-9CC13978E82E}",
+      "default": false,
+      "enableWhen": "${config:languages.webforms.validation.enableValidation}=='true'",
+      "transientScopesSupported": false,
+      "migration": {
+        "custom": {
+          "mode": "full",
+          "inputs": [
+            {
+              "store": "SettingsManager",
+              "path": "TextEditor.WebForms.Specific.VSSetting.ValidateDeprecated"
+            }
+          ],
+          "map": [
+            {
+              "result": false,
+              "matches": [ "0" ]
+            },
+            {
+              "result": true,
+              "matches": [ "-1" ]
+            }
+          ]
+        }
+      }
+    },
+    "languages.webforms.validation.errorsAsWarnings": {
+      "type": "boolean",
+      "title": "@Settings_ShowErrorsAsWarnings;{CF49EC7D-92B1-4BBD-9254-9CC13978E82E}",
+      "default": true,
+      "enableWhen": "${config:languages.webforms.validation.enableValidation}=='true'",
+      "transientScopesSupported": false,
+      "migration": {
+        "custom": {
+          "mode": "full",
+          "inputs": [
+            {
+              "store": "SettingsManager",
+              "path": "TextEditor.WebForms.Specific.VSSetting.MarkupValidationErrorLevel"
+            },
+            {
+              "store": "SettingsManager",
+              "path": "TextEditor.WebForms.Specific.VSSetting.MarkupValidationWarningLevell"
+            }
+          ],
+          "map": [
+            {
+              "result": false,
+              "matches": [ "0", "1" ]
+            },
+            {
+              "result": true,
+              "matches": [ "1", "2" ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "categories": {
+    // HTML categories,
+    "languages.html.advanced": {
+      "title": "@Settings_Category_Advanced;{CF49EC7D-92B1-4BBD-9254-9CC13978E82E}",
+      "legacyOptionPageId": "3D9C2439-5C0A-4592-B9E8-42E26DFE636B"
+    },
+    "languages.html.advanced.formatting": {
+      "title": "@Settings_Category_Formatting;{CF49EC7D-92B1-4BBD-9254-9CC13978E82E}"
+    },
+    "languages.html.advanced.razor": {
+      "title": "@Settings_Category_Razor;{CF49EC7D-92B1-4BBD-9254-9CC13978E82E}"
+    },
+    "languages.html.advanced.tooltips": {
+      "title": "@Settings_Category_Tooltips;{CF49EC7D-92B1-4BBD-9254-9CC13978E82E}"
+    },
+    "languages.html.advanced.validation": {
+      "title": "@Settings_Category_Validation;{CF49EC7D-92B1-4BBD-9254-9CC13978E82E}"
+    },
+
+    // ASP.NET Web Forms categories,
+    "languages.webforms.formatting": {
+      "title": "@Settings_Category_Formatting;{CF49EC7D-92B1-4BBD-9254-9CC13978E82E}",
+      "legacyOptionPageId": "14D94957-CF37-413e-85E7-A4E59BF69AB0"
+    },
+    "languages.webforms.validation": {
+      "title": "@Settings_Category_Validation;{CF49EC7D-92B1-4BBD-9254-9CC13978E82E}",
+      "legacyOptionPageId": "CD914678-D0EC-11d2-A87B-00C04F79EFB7"
+    }
+  }
+}

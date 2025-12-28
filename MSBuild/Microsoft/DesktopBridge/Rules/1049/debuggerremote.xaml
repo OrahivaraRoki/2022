@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--Copyright, Microsoft Corporation, All rights reserved.-->
+<Rule Name="AppHostRemoteDebugger" DisplayName="Удаленный компьютер" PageTemplate="debugger" Order="400" Description="Параметры удаленного отладчика" xmlns:sys="clr-namespace:System;assembly=mscorlib" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns="http://schemas.microsoft.com/build/2009/properties">
+    <Rule.Metadata>
+        <sys:Guid x:Key="DebugTargetTypeCommandGuid">FEEA6E9D-77D8-423F-9EDE-3970CBB76125</sys:Guid>
+        <sys:UInt32 x:Key="DebugTargetTypeCommandId">0x400</sys:UInt32>
+    </Rule.Metadata>
+
+    <Rule.DataSource>
+        <DataSource Persistence="UserFile"/>
+    </Rule.DataSource>
+
+    <Rule.Categories>
+        <Category Name="StartOptions" DisplayName="Параметры запуска" Description="Параметры запуска"/>
+        <Category Name="AdvancedRemoteDeploymentOptions" DisplayName="Дополнительные параметры удаленного развертывания" Description="Дополнительные параметры удаленного развертывания"/>
+    </Rule.Categories>
+
+    <BoolProperty Name="RemoteDebugEnabled" Category="StartOptions" Description="Указывает, включена ли удаленная отладка."/>
+
+    <StringProperty Name="RemoteDebugMachine" Category="StartOptions" Description="Задает имя компьютера для использования при удаленной отладке. Для поиска близлежащих компьютеров нажмите кнопку &quot;Найти&quot;."/>
+
+    <EnumProperty Name="AuthenticationMode" Category="StartOptions" Description="Указывает, какой уровень проверки подлинности требуется при отладке на удаленных устройствах.">
+        <EnumValue Name="Windows" DisplayName="Windows"/>
+        <EnumValue Name="Universal" DisplayName="Универсальный (незашифрованный протокол)"/>
+        <EnumValue Name="None" DisplayName="Нет"/>
+    </EnumProperty>
+
+    <EnumProperty Name="DeploymentType" Category="AdvancedRemoteDeploymentOptions">
+        <EnumValue Name="CopyToDevice" DisplayName="Копировать файлы на устройство"/>
+        <EnumValue Name="RegisterFromNetwork" DisplayName="Зарегистрировать макет из сети"/>
+    </EnumProperty>
+    <StringProperty Name="PackageRegistrationPath" Category="AdvancedRemoteDeploymentOptions" Description="При развертывании путем копирования на устройство этот параметр означает физическое расположение на удаленном устройстве, куда будет скопирован макет, и является необязательным. При развертывании путем регистрации из сети этот параметр означает удаленное сетевое расположение макета пакета и является обязательным."/>
+    <BoolProperty Name="RemoveNonLayoutFiles" Category="AdvancedRemoteDeploymentOptions" Description="Должны ли файлы, не являющиеся частью макета, удаляться с целевого устройства при развертывании. Применимо только для развертывания &quot;Копировать на устройство&quot;."/>
+</Rule>

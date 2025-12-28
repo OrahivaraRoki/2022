@@ -1,0 +1,27 @@
+<PackageManifest Version="2.0.0" xmlns="http://schemas.microsoft.com/developer/vsx-schema/2011">
+  <Metadata>
+    <Identity Id="Microsoft.Modernization.AppCAT" Version="1.0.785.44033" Language="en-US" Publisher="Microsoft" />
+    <DisplayName>Azure Migrate application and code assessment</DisplayName>
+    <Description xml:space="preserve">Azure Migrate application and code assessment for .NET helps to assess .NET applications source code, settings and dependencies to identify replatforming and migration opportunities for Azure.</Description>
+    <Icon>AppCAT-logo.png</Icon>
+    <PreviewImage>AppCAT-logo.png</PreviewImage>
+    <Tags>Assess;CAT;App;Web;Replatform;Modernize;ASP.NET;.NET;Azure;Migrate</Tags>
+  </Metadata>
+  <Installation InstalledByMsi="false" AllUsers="false" SystemComponent="true" Experimental="false">
+    <InstallationTarget Id="Microsoft.VisualStudio.Community" Version="[17.3, 18.0)">
+      <ProductArchitecture>amd64</ProductArchitecture>
+    </InstallationTarget>
+    <InstallationTarget Id="Microsoft.VisualStudio.Community" Version="[17.3, 18.0)">
+      <ProductArchitecture>arm64</ProductArchitecture>
+    </InstallationTarget>
+  </Installation>
+  <Prerequisites>
+    <Prerequisite Id="Microsoft.VisualStudio.Component.CoreEditor" Version="[17.0,18.0)" DisplayName="Visual Studio core editor" />
+  </Prerequisites>
+  <Assets>
+    <Asset Type="Microsoft.VisualStudio.MefComponent" Path="Microsoft.AppCAT.dll" />
+    <Asset Type="Microsoft.VisualStudio.MefComponent" Path="Microsoft.AppCAT.Msbuild.dll" />
+    <Asset Type="Microsoft.VisualStudio.MefComponent" Path="Microsoft.AppCAT.VS.dll" />
+    <Asset Type="Microsoft.VisualStudio.VsPackage" Path="Microsoft.AppCAT.VS.pkgdef" />
+  </Assets>
+</PackageManifest>

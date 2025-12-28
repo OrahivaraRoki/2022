@@ -1,0 +1,83 @@
+{
+  "parts": [
+    {
+      "contract": "Microsoft.VisualStudio.Copilot.ICopilotResponderProvider",
+      "serviceMoniker": {
+        "name": "Microsoft.UpgradeAssistant.Agents.VS.Chat.UpgradeResponderProvider",
+        "version": "0.3"
+      },
+      "metadata": [
+        {
+          "name": "CopilotAgentProviderConfiguration",
+          "values": {
+            "shortName": "Modernize",
+            "displayName": "%UpgradeAgent.DisplayName%",
+            "shortDescription": "%UpgradeAgent.ShortDescription%",
+            "avatarMoniker": "GitHubCopilotAppModernization"
+          }
+        }
+      ]
+    }
+  ],
+  "customImages": [
+    {
+      "id": "GitHubCopilotAppModernization",
+      "sources": [
+        "Images\\GitHubCopilotAppModernization.png",
+        "Images\\GitHubCopilotAppModernization.xaml"
+      ]
+    }
+  ],
+  "commandSets": [
+    {
+      "name": "Microsoft.UpgradeAssistant.Agents.VS.UpgradeAgentsExtension",
+      "serviceMoniker": {
+        "name": "Microsoft.UpgradeAssistant.Agents.VS.UpgradeAgentsExtensionCommandSet",
+        "version": "1.0"
+      },
+      "commands": [],
+      "dynamicCommandAnchors": []
+    }
+  ],
+  "services": [
+    {
+      "host": "dotnetExtensibility",
+      "name": "Microsoft.UpgradeAssistant.Agents.VS.Chat.UpgradeResponderProvider",
+      "serviceBaseDirectory": ".",
+      "serviceAudience": "Local | RemoteExclusiveClient",
+      "version": "0.3",
+      "entryPoint": {
+        "assemblyPath": "Microsoft.UpgradeAssistant.Agents.VS.dll",
+        "fullClassName": "Microsoft.UpgradeAssistant.Agents.VS.UpgradeAgentsExtension"
+      },
+      "additionalServiceInterfaceTypes": [
+        "Microsoft.VisualStudio.Copilot.ICopilotResponderProvider, Microsoft.VisualStudio.Copilot, Version=18.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a"
+      ],
+      "allowHostingInProcess": true
+    },
+    {
+      "host": "dotnetExtensibility",
+      "name": "Microsoft.UpgradeAssistant.Agents.VS.UpgradeAgentsExtensionCommandSet",
+      "serviceBaseDirectory": ".",
+      "serviceAudience": "Local | RemoteExclusiveClient",
+      "version": "1.0",
+      "entryPoint": {
+        "assemblyPath": "Microsoft.UpgradeAssistant.Agents.VS.dll",
+        "fullClassName": "Microsoft.UpgradeAssistant.Agents.VS.UpgradeAgentsExtension"
+      },
+      "allowHostingInProcess": true
+    },
+    {
+      "host": "dotnetExtensibility",
+      "name": "Microsoft.UpgradeAssistant.Agents.UpgradeActivationFunctions",
+      "serviceBaseDirectory": ".",
+      "serviceAudience": "Local | RemoteExclusiveClient",
+      "version": "0.1",
+      "entryPoint": {
+        "assemblyPath": "Microsoft.UpgradeAssistant.Agents.VS.dll",
+        "fullClassName": "Microsoft.UpgradeAssistant.Agents.VS.UpgradeAgentsExtension"
+      },
+      "allowHostingInProcess": true
+    }
+  ]
+}

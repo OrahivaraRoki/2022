@@ -1,0 +1,3387 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Xamarin.Messaging.Integration</name>
+    </assembly>
+    <members>
+        <member name="T:Xamarin.Messaging.Integration.BatchedObservableCollection`1">
+            <summary>
+            Represents an observable collection meant to be used in UI models,
+            that batches the elements and updates them publicly after a specific period of time
+            </summary>
+            <typeparam name="T">The type of elements to store in the collection</typeparam>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.BatchedObservableCollection`1.#ctor(Microsoft.VisualStudio.Threading.JoinableTaskContext)">
+            <summary>
+            Creates a new instance of <see cref="T:Xamarin.Messaging.Integration.BatchedObservableCollection`1"/>
+            </summary>
+            <param name="asyncManager">The joinable task context to use for threading management</param>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.BatchedObservableCollection`1.#ctor(System.Collections.Generic.IEnumerable{`0},Microsoft.VisualStudio.Threading.JoinableTaskContext)">
+            <summary>
+            Creates a new instance of <see cref="T:Xamarin.Messaging.Integration.BatchedObservableCollection`1"/>
+            </summary>
+            <param name="initialItems">The initial list of items to initialize the collection</param>
+            <param name="asyncManager">The joinable task context to use for threading management</param>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.BatchedObservableCollection`1.Collection">
+            <summary>
+            Gets the observable collection of items
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.BatchedObservableCollection`1.IsActive">
+            <summary>
+            Gets a value that indicates if the batched collection refreshing logic is active
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.BatchedObservableCollection`1.Pause">
+            <summary>
+            Pauses the batched collection refreshing logic
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.BatchedObservableCollection`1.Resume">
+            <summary>
+            Resumes the batched collection refreshing logic
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.BatchedObservableCollection`1.Add(`0)">
+            <summary>
+            Adds a new element to the collection, in a synchronous way
+            </summary>
+            <param name="newItem">The element to add to the collection</param>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.BatchedObservableCollection`1.AddAsync(`0)">
+            <summary>
+            Adds a new element to the collection, in an asynchronous way
+            </summary>
+            <param name="newItem">The element to add to the collection</param>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.BatchedObservableCollection`1.Remove(`0)">
+            <summary>
+            Removes an element from the collection, in a synchronous way
+            </summary>
+            <param name="itemToRemove">The element to remove from the collection</param>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.BatchedObservableCollection`1.RemoveAsync(`0)">
+            <summary>
+            Removes an element from the collection, in an asynchronous way
+            </summary>
+            <param name="itemToRemove">The element to remove from the collection</param>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.BatchedObservableCollection`1.Find(System.Func{`0,System.Boolean})">
+            <summary>
+            Finds an element in the collection
+            </summary>
+            <param name="predicate">The delegate with the criteria to find the element</param>
+            <returns>The element found, if any</returns>
+        </member>
+        <member name="T:Xamarin.Messaging.Integration.CommandHandlers.DisconnectServerHandler">
+            <summary>
+            Represents a command handler for disconnection commands,
+            which will perform a disconnection from the remote server
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.CommandHandlers.DisconnectServerHandler.#ctor(Xamarin.Messaging.Integration.IRemoteServerSourceManager)">
+            <summary>
+            Creates a new instance of <see cref="T:Xamarin.Messaging.Integration.CommandHandlers.DisconnectServerHandler"/>
+            </summary>
+            <param name="serverSourceManager">The server source manager instance to use to get a remote server interface</param>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.CommandHandlers.DisconnectServerHandler.CanExecute(Xamarin.Messaging.Integration.Commands.DisconnectServerAsync)">
+            <summary>
+            Determines if the disconnection command can be executed
+            </summary>
+            <param name="command">The disconnection command to analyze</param>
+            <returns>A value that indicates if the disconnection command can be executed</returns>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.CommandHandlers.DisconnectServerHandler.ExecuteAsync(Xamarin.Messaging.Integration.Commands.DisconnectServerAsync,System.Threading.CancellationToken)">
+            <summary>
+            Execute the disconnection from the remote server
+            </summary>
+            <param name="command">The disconnection command to execute</param>
+            <param name="cancellation">A cancellation  token. This command doesn't support cancellation though</param>
+            <returns></returns>
+        </member>
+        <member name="T:Xamarin.Messaging.Integration.CommandHandlers.ShowServersManagerHandler">
+            <summary>
+            Represents a command handler for showing the remote servers UI
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.CommandHandlers.ShowServersManagerHandler.#ctor(Xamarin.Messaging.Integration.IRemoteServerSourceManager)">
+            <summary>
+            Creates a new instance of <see cref="T:Xamarin.Messaging.Integration.CommandHandlers.ShowServersManagerHandler"/>
+            </summary>
+            <param name="serverSourceManager">The server source manager instance to use to show the UI</param>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.CommandHandlers.ShowServersManagerHandler.CanExecute(Xamarin.Messaging.Integration.Commands.ShowServersManagerAsync)">
+            <summary>
+            Determines if the command to show the remote servers UI can be executed
+            </summary>
+            <param name="command">The command to analyze</param>
+            <returns>A value that indicates if the command to show the remote servers UI can be executed</returns>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.CommandHandlers.ShowServersManagerHandler.ExecuteAsync(Xamarin.Messaging.Integration.Commands.ShowServersManagerAsync,System.Threading.CancellationToken)">
+            <summary>
+            Execute the command and show the remote servers UI
+            </summary>
+            <param name="command">The command to execute</param>
+            <param name="cancellation">A cancellation  token. This command doesn't support cancellation though</param>
+            <returns></returns>
+        </member>
+        <member name="T:Xamarin.Messaging.Integration.Commands.DisconnectServerAsync">
+            <summary>
+            Represents a command to be used to request a disconnection from the remote server
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.Commands.DisconnectServerAsync.#ctor(Xamarin.Messaging.MessagingPlatform)">
+            <summary>
+            Creates a new instance of <see cref="T:Xamarin.Messaging.Integration.Commands.DisconnectServerAsync"/>
+            </summary>
+            <param name="platform">Platform of the server to disconnect</param>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Commands.DisconnectServerAsync.Platform">
+            <summary>
+            Gets the platform of the server to disconnect
+            </summary>
+        </member>
+        <member name="T:Xamarin.Messaging.Integration.Commands.ShowServersManagerAsync">
+            <summary>
+            Represents a command to be used to request showing the remote servers UI
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.Commands.ShowServersManagerAsync.#ctor(Xamarin.Messaging.MessagingPlatform)">
+            <summary>
+            Creates a new instance of <see cref="T:Xamarin.Messaging.Integration.Commands.ShowServersManagerAsync"/>
+            </summary>
+            <param name="platform">Platform to filter the remote servers to show</param>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Commands.ShowServersManagerAsync.Platform">
+            <summary>
+            Gets the platform to filter the remote servers to show
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Commands.ShowServersManagerAsync.InformationMessage">
+            <summary>
+            Gets an information message to show in the UI, if any
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Commands.ShowServersManagerAsync.WarningMessage">
+            <summary>
+            Gets an warning message to show in the UI, if any
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Commands.ShowServersManagerAsync.ErrorMessage">
+            <summary>
+            Gets an error message to show in the UI, if any
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Commands.ShowServersManagerAsync.Title">
+            <summary>
+            Gets the title to show in the UI
+            </summary>
+        </member>
+        <member name="T:Xamarin.Messaging.Integration.ConnectionFailureReason">
+            <summary>
+            Possible reasons of a remote connection failure
+            </summary>
+        </member>
+        <member name="F:Xamarin.Messaging.Integration.ConnectionFailureReason.Unknown">
+            <summary>
+            Unknown reason
+            </summary>
+        </member>
+        <member name="F:Xamarin.Messaging.Integration.ConnectionFailureReason.Cancelled">
+            <summary>
+            Connection cancelled
+            </summary>
+        </member>
+        <member name="F:Xamarin.Messaging.Integration.ConnectionFailureReason.Exception">
+            <summary>
+            Connection error
+            </summary>
+        </member>
+        <member name="F:Xamarin.Messaging.Integration.ConnectionFailureReason.InvalidAddress">
+            <summary>
+            Invalid remote address
+            </summary>
+        </member>
+        <member name="F:Xamarin.Messaging.Integration.ConnectionFailureReason.UserLogin">
+            <summary>
+            User login error
+            </summary>
+        </member>
+        <member name="F:Xamarin.Messaging.Integration.ConnectionFailureReason.CredentialsNotProvided">
+            <summary>
+            No user credentials for the remote server
+            </summary>
+        </member>
+        <member name="F:Xamarin.Messaging.Integration.ConnectionFailureReason.CredentialsAuthentication">
+            <summary>
+            User credentials authentication error
+            </summary>
+        </member>
+        <member name="F:Xamarin.Messaging.Integration.ConnectionFailureReason.SshKeysNotConfigured">
+            <summary>
+            SSH keys not configured in the remote server
+            </summary>
+        </member>
+        <member name="F:Xamarin.Messaging.Integration.ConnectionFailureReason.SshKeysNotSupported">
+            <summary>
+            SSH keys not supported in the remote server
+            </summary>
+        </member>
+        <member name="F:Xamarin.Messaging.Integration.ConnectionFailureReason.SshKeysAuthentication">
+            <summary>
+            SSH keys authentication error
+            </summary>
+        </member>
+        <member name="F:Xamarin.Messaging.Integration.ConnectionFailureReason.UnknownServer">
+            <summary>
+            Unknown remote server
+            </summary>
+        </member>
+        <member name="F:Xamarin.Messaging.Integration.ConnectionFailureReason.Unconfigured">
+            <summary>
+            Unconfigured remote server
+            </summary>
+        </member>
+        <member name="F:Xamarin.Messaging.Integration.ConnectionFailureReason.Configurator">
+            <summary>
+            Connection error on the configuration step
+            </summary>
+        </member>
+        <member name="F:Xamarin.Messaging.Integration.ConnectionFailureReason.Validator">
+            <summary>
+            Connection error on the validation step
+            </summary>
+        </member>
+        <member name="F:Xamarin.Messaging.Integration.ConnectionFailureReason.Fingerprint">
+            <summary>
+            SSH fingerprint error
+            </summary>
+        </member>
+        <member name="T:Xamarin.Messaging.Integration.CredentialsAskingMode">
+            <summary>
+            Possible values for credentials prompt
+            </summary>
+        </member>
+        <member name="F:Xamarin.Messaging.Integration.CredentialsAskingMode.Login">
+            <summary>
+            User name and password credentials mode
+            </summary>
+        </member>
+        <member name="F:Xamarin.Messaging.Integration.CredentialsAskingMode.Password">
+            <summary>
+            Password only credentials mode
+            </summary>
+        </member>
+        <member name="T:Xamarin.Messaging.Integration.Events.RemoteServerConnected">
+            <summary>
+            Represents an event meant to be used with and <see cref="T:Merq.IEventStream"/>
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.Events.RemoteServerConnected.#ctor(Xamarin.Messaging.MessagingPlatform,Xamarin.Messaging.Integration.IRemoteServer)">
+            <summary>
+            Creates a new instance of <see cref="T:Xamarin.Messaging.Integration.Events.RemoteServerConnected"/>
+            </summary>
+            <param name="platform">The platform of the remote server</param>
+            <param name="server">The remote server instance</param>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Events.RemoteServerConnected.Platform">
+            <summary>
+            Gets the platform of the remote server
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Events.RemoteServerConnected.Server">
+            <summary>
+            Gets the remote server instance
+            </summary>
+        </member>
+        <member name="T:Xamarin.Messaging.Integration.Events.RemoteServerStateChanged">
+            <summary>
+            Represents the arguments of the <see cref="E:Xamarin.Messaging.Integration.IRemoteServer.StateChanged"/> event
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.Events.RemoteServerStateChanged.#ctor(Xamarin.Messaging.MessagingPlatform,Xamarin.Messaging.Integration.State.IServerState,Xamarin.Messaging.Integration.State.IServerState)">
+            <summary>
+            Creates a new instance of <see cref="T:Xamarin.Messaging.Integration.Events.RemoteServerStateChanged"/>
+            </summary>
+            <param name="platform">The platform of the remote server that changed</param>
+            <param name="previousState">The previous state of the remote server</param>
+            <param name="currentState">The current state of the remote server</param>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Events.RemoteServerStateChanged.Platform">
+            <summary>
+            Gets the platform of the remote server that changed
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Events.RemoteServerStateChanged.PreviousState">
+            <summary>
+            Gets the previous state of the remote server
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Events.RemoteServerStateChanged.CurrentState">
+            <summary>
+            Gets the current state of the remote server
+            </summary>
+        </member>
+        <member name="T:Xamarin.Messaging.Integration.Exceptions.MessagingConfigurationException">
+            <summary>
+            Represents an exception that can occur in the configuration phase of a Messaging connection
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.Exceptions.MessagingConfigurationException.#ctor">
+            <summary>
+            Creates an instance of <see cref="T:Xamarin.Messaging.Integration.Exceptions.MessagingConfigurationException"/>
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.Exceptions.MessagingConfigurationException.#ctor(System.String)">
+            <summary>
+            Creates an instance of <see cref="T:Xamarin.Messaging.Integration.Exceptions.MessagingConfigurationException"/>
+            </summary>
+            <param name="message">Exception message</param>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.Exceptions.MessagingConfigurationException.#ctor(System.String,System.Exception)">
+            <summary>
+            Creates an instance of <see cref="T:Xamarin.Messaging.Integration.Exceptions.MessagingConfigurationException"/>
+            </summary>
+            <param name="message">Exception message</param>
+            <param name="innerException">Inner exception that caused the current exception</param>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Exceptions.MessagingConfigurationException.Reason">
+            <summary>
+            Gets or sets the reason of the configuration error
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Exceptions.MessagingConfigurationException.IsWarning">
+            <summary>
+            Gets or sets a value that indicates if the exception should be treated as a warning
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.Exceptions.MessagingConfigurationException.GetSerializableProperties">
+            <summary>
+            Gets the list of additional properties of the exception to serialize and deserialize
+            </summary>
+            <returns>The list of additional properties to serialize and deserialize</returns>
+        </member>
+        <member name="T:Xamarin.Messaging.Integration.ExecutionImportance">
+            <summary>
+            Possible values for the importance of the execution of either a <see cref="T:Xamarin.Messaging.Integration.IRemoteServerValidator"/> or a <see cref="T:Xamarin.Messaging.Integration.IRemoteServerConfigurator"/>
+            </summary>
+        </member>
+        <member name="F:Xamarin.Messaging.Integration.ExecutionImportance.High">
+            <summary>
+            High priority
+            </summary>
+        </member>
+        <member name="F:Xamarin.Messaging.Integration.ExecutionImportance.Medium">
+            <summary>
+            Medium priority
+            </summary>
+        </member>
+        <member name="F:Xamarin.Messaging.Integration.ExecutionImportance.Low">
+            <summary>
+            Low priority
+            </summary>
+        </member>
+        <member name="T:Xamarin.Messaging.Integration.ConnectionSettingsExtensions">
+            <summary>
+            Extension methods for <see cref="T:Xamarin.Messaging.Ssh.ConnectionSettings"/>
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.ConnectionSettingsExtensions.GetDebugSettings(Xamarin.Messaging.Ssh.ConnectionSettings)">
+            <summary>
+            Gets the connection settings overridden by the Messaging.ini file content, 
+            which is meant to be used for setting properties on the fly for debugging and testing purposes
+            </summary>
+            <param name="settings">The connection settings to override</param>
+            <returns>The connection settings with the overridden properties from the Messagin.ini file</returns>
+        </member>
+        <member name="T:Xamarin.Messaging.Integration.Extensions">
+            <summary>
+            Variety of extension methods for Xamarin.Messaging.Integration
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.Extensions.GetActiveSource(Xamarin.Messaging.Integration.IRemoteServerSourceManager,Xamarin.Messaging.MessagingPlatform)">
+            <summary>
+            Gets the active remote server source of a given platform
+            </summary>
+            <param name="serverSourceManager">The server source manager instance to check</param>
+            <param name="platform">The platform to look for</param>
+            <returns>The active remote server source</returns>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.Extensions.GetServerPasswordAsync(Xamarin.Messaging.Integration.State.IServerStateContext,System.Boolean,System.Boolean,System.String,System.String,System.String)">
+            <summary>
+            Gets the server password of the current remote server in a secure way, prompting for credentials if needed
+            </summary>
+            <param name="context">The current server context</param>
+            <param name="forceCredentialsDialog">A value that indicates if prompting for credentials should be forced</param>
+            <param name="showError">A value that indicates if an error should be shown if something goes wrong</param>
+            <param name="headerText">The text for the credentials prompt header</param>
+            <param name="dialogText">The text for the credentials prompt</param>
+            <param name="dialogTooltip">The tooltip for the credentials prompt</param>
+            <returns>The secure password of the current remote server</returns>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.Extensions.GetUsername(Xamarin.Messaging.Integration.State.IServerStateContext)">
+            <summary>
+            Gets the username of the current remote server
+            </summary>
+            <param name="context">The current server context</param>
+            <returns>The username of the current remote server</returns>
+        </member>
+        <member name="T:Xamarin.Messaging.Integration.FingerprintRetriever">
+            <summary>
+            Represents the default implementation of a <see cref="T:Xamarin.Messaging.Integration.IFingerprintRetriever"/>, to retrieve the fingerprint of a remote server
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.FingerprintRetriever.#ctor">
+            <summary>
+            Creates an instance of <see cref="T:Xamarin.Messaging.Integration.FingerprintRetriever"/>
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.FingerprintRetriever.LastFingerprint">
+            <summary>
+            Gets the value of the last SSH fingerprint retrieved
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.FingerprintRetriever.RetrieveFingerprintAsync(System.String,System.Int32)">
+            <summary>
+            Retrieves the fingerprint of a remote server by its address and port
+            </summary>
+            <param name="host">Address of the remote server</param>
+            <param name="port">Port of the remote server</param>
+            <returns>The fingerprint of the remote server</returns>
+        </member>
+        <member name="T:Xamarin.Messaging.Integration.IErrorItem">
+            <summary>
+            Contract that defines an error item to handle with an <see cref="T:Xamarin.Messaging.Integration.IErrorsManager"/>
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.IErrorItem.ShowAsync">
+            <summary>
+            Shows the error
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.IErrorItem.RemoveAsync">
+            <summary>
+            Removes the error
+            </summary>
+        </member>
+        <member name="T:Xamarin.Messaging.Integration.IErrorsManager">
+            <summary>
+            Contract that defines an error manager to register and show errors somewhere
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.IErrorsManager.AddErrorAsync(System.String,System.Action{Xamarin.Messaging.Integration.IErrorItem},System.Exception)">
+            <summary>
+            Adds an error item
+            </summary>
+            <param name="text">The text of the error to add</param>
+            <param name="handler">A delegate to handle the error</param>
+            <param name="ex">An exception associated to the error, if any</param>
+            <returns>The added error item</returns>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.IErrorsManager.AddWarningAsync(System.String,System.Action{Xamarin.Messaging.Integration.IErrorItem},System.Exception)">
+            <summary>
+            Adds a warning item
+            </summary>
+            <param name="text">The text of the warning to add</param>
+            <param name="handler">A delegate to handle the warning</param>
+            <param name="ex">An exception associated to the warning, if any</param>
+            <returns>The added warning item</returns>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.IErrorsManager.ClearErrorsAsync">
+            <summary>
+            Clear all the added errors and warnings
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.IErrorsManager.ShowErrorsAsync">
+            <summary>
+            Shows all the added errors and warnings
+            </summary>
+        </member>
+        <member name="T:Xamarin.Messaging.Integration.IFingerprintRetriever">
+            <summary>
+            Contract that defines a retriever of remote server fingerprints
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.IFingerprintRetriever.LastFingerprint">
+            <summary>
+            Gets the value of the last SSH fingerprint retrieved
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.IFingerprintRetriever.RetrieveFingerprintAsync(System.String,System.Int32)">
+            <summary>
+            Retrieves the fingerprint of a remote server by its address and port
+            </summary>
+            <param name="host">Address of the remote server</param>
+            <param name="port">Port of the remote server</param>
+            <returns>The fingerprint of the remote server</returns>
+        </member>
+        <member name="T:Xamarin.Messaging.Integration.IRemoteServer">
+            <summary>
+            Contract that defines a remote server and its information at the UI level
+            </summary>
+        </member>
+        <member name="E:Xamarin.Messaging.Integration.IRemoteServer.StateChanged">
+            <summary>
+            Event that is raised when the remote server changes its state
+            </summary>
+        </member>
+        <member name="E:Xamarin.Messaging.Integration.IRemoteServer.Connected">
+            <summary>
+            Event that is raised when the remote server is connected
+            </summary>
+        </member>
+        <member name="E:Xamarin.Messaging.Integration.IRemoteServer.Disconnected">
+            <summary>
+            Event that is raised when the remote server is disconnected
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.IRemoteServer.Platform">
+            <summary>
+            Gets the platform of the remote server
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.IRemoteServer.Type">
+            <summary>
+            Gets the type of the remote server
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.IRemoteServer.Images">
+            <summary>
+            Gets the images for the remote server UI
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.IRemoteServer.MessagingService">
+            <summary>
+            Gets the Messaging service associated to the remote server, to access and execute actions
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.IRemoteServer.IsConnected">
+            <summary>
+            Gets a value that indicates if the remote server is connected
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.IRemoteServer.State">
+            <summary>
+            Gets the current state of the remote server
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.IRemoteServer.CurrentServer">
+            <summary>
+            Gets the information of the current server, at the UI level
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.IRemoteServer.Agents">
+            <summary>
+            Gets the registered agents of the remote server
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.IRemoteServer.GetConnectionSettings">
+            <summary>
+            Gets the settings of the current connection to the remote server
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.IRemoteServer.GetAgentsRunning">
+            <summary>
+            Gets the registered agents that are currently connected to the remote server
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.IRemoteServer.GetAgentsNotRunning">
+            <summary>
+            Gets the registered agents that are currently disconnected from the remote server
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="T:Xamarin.Messaging.Integration.IRemoteServerConfigurator">
+            <summary>
+            Contract that defines a configurator for a remote server 
+            that will run as part of the configuration step of a remote connection.
+            A configurator is meant to execute any action against a remote server that
+            contributes to the setup and configuration of it
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.IRemoteServerConfigurator.Name">
+            <summary>
+            Gets the name of the configurator
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.IRemoteServerConfigurator.Importance">
+            <summary>
+            Gets the execution importance of the configurator
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.IRemoteServerConfigurator.Order">
+            <summary>
+            Gets the execution order of the configurator
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.IRemoteServerConfigurator.ConfigureAsync(System.Threading.CancellationToken,Xamarin.Messaging.Integration.State.IServerStateContext,Xamarin.Messaging.Ssh.ISshService,Xamarin.Messaging.Analytics.IMessagingAnalyticsAggregator)">
+            <summary>
+            Executes the logic of the configurator
+            </summary>
+            <param name="cancellationToken">The cancellation token to use</param>
+            <param name="context">The context of the remote server being configured</param>
+            <param name="sshService">The SSH service to execute SSH related action against the remote server</param>
+            <param name="analytics">A telemetry aggregator to add telemetry data, if needed</param>
+            <returns>The result of the remote server configuration action</returns>
+        </member>
+        <member name="T:Xamarin.Messaging.Integration.IRemoteServerConfiguratorProvider">
+            <summary>
+            Contract that defines a provider of <see cref="T:Xamarin.Messaging.Integration.IRemoteServerConfigurator"/>
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.IRemoteServerConfiguratorProvider.GetConfigurators">
+            <summary>
+            Gets the list of implemented remote server configurators
+            </summary>
+            <returns>The list of implemented remote server configurators</returns>
+        </member>
+        <member name="T:Xamarin.Messaging.Integration.IRemoteServerConnectionManager">
+            <summary>
+            Contract that defines a manager of remote server connections of a given platform
+            It usually defines connection management against platform specific events or conditions
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.IRemoteServerConnectionManager.Configure(Xamarin.Messaging.MessagingPlatform,System.Boolean)">
+            <summary>
+            Configures a remote connection management against platform specific events of conditions
+            </summary>
+            <param name="platform">The platform to configure</param>
+            <param name="connectAutomatically">A value that indicates if the connection to remote servers should be automatic</param>
+        </member>
+        <member name="T:Xamarin.Messaging.Integration.IRemoteServerContextConfigurator">
+            <summary>
+            Contract that defines a configurator for the Messaging context 
+            and any additional platform-specific configuration needed for the connection
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.IRemoteServerContextConfigurator.ConfigureContextAsync(Xamarin.Messaging.Ssh.ISshCommands)">
+            <summary>
+            Configures the Messaging context and any additional platform-specific configuration needed for the connection
+            </summary>
+            <param name="sshCommands">The commands to interact via SSH with the remote server</param>
+        </member>
+        <member name="T:Xamarin.Messaging.Integration.IRemoteServerContextProvider">
+            <summary>
+            Contract that defines a provider for remote servers information and actions
+            </summary>
+        </member>
+        <member name="E:Xamarin.Messaging.Integration.IRemoteServerContextProvider.ServerChanged">
+            <summary>
+            Event that is raised when the list of remote servers changed, whether because a new server is added or removed
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.IRemoteServerContextProvider.Servers">
+            <summary>
+            Gets the observable list of remote servers
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.IRemoteServerContextProvider.DefaultServer">
+            <summary>
+            Gets the default remote server
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.IRemoteServerContextProvider.AutoConnect">
+            <summary>
+            Gets a value tha indicates if remote server auto connection is enabled
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.IRemoteServerContextProvider.AutoConfigure">
+            <summary>
+            Gets a value tha indicates if remote server auto configuration is enabled
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.IRemoteServerContextProvider.SkipForgetConfirmation">
+            <summary>
+            Gets a value tha indicates if a confirmation prompt should be shown when forgetting a remote server
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.IRemoteServerContextProvider.SkipAutoConnectionUI">
+            <summary>
+            Gets a value tha indicates if the auto connection UI should be shown
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.IRemoteServerContextProvider.StartServersDiscovery">
+            <summary>
+            Starts the auto discovery of remote servers in the network
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.IRemoteServerContextProvider.StopServersDiscovery">
+            <summary>
+            Stops the auto discovery of remote servers in the network
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.IRemoteServerContextProvider.FindServer(Xamarin.Messaging.Integration.Models.IServerData)">
+            <summary>
+            Finds a known or auto discovered remote server given its information
+            </summary>
+            <param name="serverData">The information of the remote server to find</param>
+            <returns>Complete information of the remote server found, if any</returns>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.IRemoteServerContextProvider.SetDefaultServerAsync(Xamarin.Messaging.Integration.Models.IServerData)">
+            <summary>
+            Sets the default remote server
+            </summary>
+            <param name="serverData">The information of the remote server to set as default</param>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.IRemoteServerContextProvider.ForgetServerAsync(Xamarin.Messaging.Integration.Models.IServerData)">
+            <summary>
+            Forgets a known remote server
+            </summary>
+            <param name="serverData">The known remote server to forget</param>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.IRemoteServerContextProvider.GetCustomSettingsValue``1(System.String)">
+            <summary>
+            Gets a custom specific value from the remote server settings
+            </summary>
+            <typeparam name="T">Type of the value to get from the settings</typeparam>
+            <param name="name">Name of the value to get from the settings</param>
+            <returns>Retrieved value from the remote server settings</returns>
+        </member>
+        <member name="T:Xamarin.Messaging.Integration.IRemoteServerInteractive">
+            <summary>
+            Contract that defines an <see cref="T:Xamarin.Messaging.Integration.IRemoteServer"/> with interactive capabilities at the UI level,
+            like connection, agent actions, notifications, etc.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.IRemoteServerInteractive.Notification">
+            <summary>
+            Gets the interactive notifications interface
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.IRemoteServerInteractive.AutoConnect">
+            <summary>
+            Gets a value that indicates if the remote server can connect automatically
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.IRemoteServerInteractive.AutoConfigure">
+            <summary>
+            Gets a value that indicates if the remote server can be configured automatically
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.IRemoteServerInteractive.IsReachabilityCheckEnabled">
+            <summary>
+            Gets a value that indicates if remote host reachability is enabled,
+            which is used for checking remote server availability in the network
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.IRemoteServerInteractive.IsDnsLookupEnabled">
+            <summary>
+            Gets a value that indicates if DNS lookup is enabled,
+            which is used for remote address resolution
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.IRemoteServerInteractive.ContextConfigurator">
+            <summary>
+            Gets the configurator of the Messaging context and any additional platform-specific configuration needed for the connection
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.IRemoteServerInteractive.Configurators">
+            <summary>
+            Gets the list of registered remote server configurators
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.IRemoteServerInteractive.Validators">
+            <summary>
+            Gets the list of registered remote server validators
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.IRemoteServerInteractive.ShowServersManagerAsync">
+            <summary>
+            Shows the remote server selector UI
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.IRemoteServerInteractive.AddNewServerAsync">
+            <summary>
+            Shows the UI for manually adding a new remote server
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.IRemoteServerInteractive.ValidateFingerprintAsync(Xamarin.Messaging.Integration.Models.IServerData)">
+            <summary>
+            Performs a remote server fingerprint validation
+            </summary>
+            <param name="serverData">The information of the remote server to validate</param>
+            <returns>A value that indicates if the fingerprint validation was successful</returns>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.IRemoteServerInteractive.AskCredentialsAsync(Xamarin.Messaging.Integration.CredentialsAskingMode,System.String,System.String,System.String,System.Boolean)">
+            <summary>
+            Shows the remote server credentials UI
+            </summary>
+            <param name="askingMode">The credentials UI mode</param>
+            <param name="headerText">The text to show in the UI header</param>
+            <param name="notificationText">The text to show in the UI</param>
+            <param name="notificationTooltip">The tooltip to show in the UI</param>
+            <param name="showError">A value that indicates if an error should be shown if something goes wrong</param>
+            <returns></returns>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.IRemoteServerInteractive.TryAutoConnectAsync(System.Boolean,System.Boolean)">
+            <summary>
+            Tries to perform an auto connection to the default remote server, if any
+            </summary>
+            <param name="silent">A value that indicates if the connection should be silent, meaning no UI should be shown</param>
+            <param name="force">A value that indicates if the auto connection should be forced, no matter if <see cref="P:Xamarin.Messaging.Integration.IRemoteServerInteractive.AutoConnect"/> is not enabled</param>
+            <returns></returns>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.IRemoteServerInteractive.TryConnectAsync(Xamarin.Messaging.Integration.Models.IServerData,System.Boolean)">
+            <summary>
+            Tries to perform a connection to a given remote server
+            </summary>
+            <param name="serverToConnect">The information of the remote server to connect</param>
+            <param name="silent">A value that indicates if the connection should be silent, meaning no UI should be shown</param>
+            <returns></returns>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.IRemoteServerInteractive.RegisterAgents(Xamarin.Messaging.AgentInfo[])">
+            <summary>
+            Performs the registration of a given list of agents
+            </summary>
+            <param name="agents">The list of agents to register</param>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.IRemoteServerInteractive.RegisterConfigurators(Xamarin.Messaging.Integration.IRemoteServerConfigurator[])">
+            <summary>
+            Performs the registration of a given list of remote server configurators
+            </summary>
+            <param name="configurators">The list of remote server configurators to register</param>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.IRemoteServerInteractive.RegisterValidators(Xamarin.Messaging.Integration.IRemoteServerValidator[])">
+            <summary>
+            Performs the registration of a given list of remote server validators
+            </summary>
+            <param name="validators">The list of remote server validators to register</param>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.IRemoteServerInteractive.StartAgentsAsync">
+            <summary>
+            Starts the registered agents
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.IRemoteServerInteractive.SubscribeRemoteExceptionsAsync">
+            <summary>
+            Performs a subscription of remote exceptions thrown by agents or clients
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.IRemoteServerInteractive.DisconnectAsync">
+            <summary>
+            Performs a disconnection from the remote server
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="T:Xamarin.Messaging.Integration.IRemoteServerProvider">
+            <summary>
+            Contract that defines a provider of remote servers and remote server events
+            </summary>
+        </member>
+        <member name="E:Xamarin.Messaging.Integration.IRemoteServerProvider.ServerConnected">
+            <summary>
+            Event that is raised when a remote server is connected
+            </summary>
+        </member>
+        <member name="E:Xamarin.Messaging.Integration.IRemoteServerProvider.ServerDisconnected">
+            <summary>
+            Event that is raised when a remote server is disconnected
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.IRemoteServerProvider.GetConnectedServer(Xamarin.Messaging.MessagingPlatform)">
+            <summary>
+            Gets the connected remote server of a given platform, if any
+            </summary>
+            <param name="platform">The platform to look for a connected remote server</param>
+            <returns>The connected remote server, if any</returns>
+        </member>
+        <member name="T:Xamarin.Messaging.Integration.IRemoteServerSettings">
+            <summary>
+            Contract that defines the settings for remote servers of different platforms
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.IRemoteServerSettings.GetPlatformSettings(Xamarin.Messaging.MessagingPlatform)">
+            <summary>
+            Gets the platform settings of a specific platform
+            </summary>
+            <param name="platform">The platform to get the settings for</param>
+            <returns>The resulting platform settings</returns>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.IRemoteServerSettings.SavePlatformSettings(Xamarin.Messaging.Integration.PlatformSettings)">
+            <summary>
+            Saves the platform settings of a specific platform
+            </summary>
+            <param name="settings">The settings to save</param>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.IRemoteServerSettings.GetKnownServers(Xamarin.Messaging.MessagingPlatform)">
+            <summary>
+            Gets the list of known remote servers of a specific platform
+            </summary>
+            <param name="platform">The platform to get the list of known servers</param>
+            <returns>The list of known remote servers of a specific platform</returns>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.IRemoteServerSettings.AddOrUpdateServer(Xamarin.Messaging.Integration.Models.IServerData)">
+            <summary>
+            Adds or update the information of a known remote server in the settings
+            </summary>
+            <param name="server">The information of the remote server to add or update</param>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.IRemoteServerSettings.RemoveServer(System.String)">
+            <summary>
+            Removes a known remote server from the settings
+            </summary>
+            <param name="name">The name of the remote server to remove</param>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.IRemoteServerSettings.GetCustomValue``1(System.String)">
+            <summary>
+            Gets a custom value from the settings
+            </summary>
+            <typeparam name="T">The type of the value to get</typeparam>
+            <param name="name">The name of the value to get</param>
+            <returns>The value from the settings</returns>
+        </member>
+        <member name="T:Xamarin.Messaging.Integration.IRemoteServerSource">
+            <summary>
+            Contract that defines a remote server source, which has a platform, 
+            known servers and a remote server interface to perform remote actions
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.IRemoteServerSource.Platform">
+            <summary>
+            Gets the platform of the remote server source
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.IRemoteServerSource.Type">
+            <summary>
+            Gets the type of the remote server source
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.IRemoteServerSource.AutoConnect">
+            <summary>
+            Gets a value that indicates if the remote servers from this source supports auto connection
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.IRemoteServerSource.KnownServers">
+            <summary>
+            Gets the list of known remote servers from this source
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.IRemoteServerSource.GetServerInterface">
+            <summary>
+            Gets the interface to interact with remote servers
+            </summary>
+            <returns>The interface to interact with remote servers</returns>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.IRemoteServerSource.GetContextConfigurator">
+            <summary>
+            Gets the context configurator for this source
+            </summary>
+            <returns>The instance of the context configurator to use</returns>
+        </member>
+        <member name="T:Xamarin.Messaging.Integration.IRemoteServerSourceManager">
+            <summary>
+            Contract that defines a manager of remote server sources
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.IRemoteServerSourceManager.Platforms">
+            <summary>
+            Gets the remote server source platforms
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.IRemoteServerSourceManager.ActiveSources">
+            <summary>
+            Gets the active remote server sources
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.IRemoteServerSourceManager.InactiveSources">
+            <summary>
+            Gets the inactive remote server sources
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.IRemoteServerSourceManager.CurrentSource">
+            <summary>
+            Gets the current remote server source being used
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.IRemoteServerSourceManager.AddSource(Xamarin.Messaging.Integration.IRemoteServerSource)">
+            <summary>
+            Register a new remote server source
+            </summary>
+            <param name="source">The remote server source to register</param>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.IRemoteServerSourceManager.RemoveSource(Xamarin.Messaging.MessagingPlatform)">
+            <summary>
+            Unregister a remote server source, marking it as inactive
+            </summary>
+            <param name="platform">The platform of the remote server source to unregister</param>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.IRemoteServerSourceManager.GetSource(Xamarin.Messaging.MessagingPlatform,System.Boolean@)">
+            <summary>
+            Gets the remote server source of a given platform
+            </summary>
+            <param name="platform">The platform to get the remote server source</param>
+            <param name="isActive">A value that indicates if the remote server source is active or not</param>
+            <returns>The resulting remote server source</returns>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.IRemoteServerSourceManager.SetCurrentSource(Xamarin.Messaging.MessagingPlatform)">
+            <summary>
+            Sets the remote server source of a given platform as current
+            </summary>
+            <param name="platform">The platform of the remote server source to register as current</param>
+        </member>
+        <member name="T:Xamarin.Messaging.Integration.IRemoteServerValidator">
+            <summary>
+            Contract that defines a validator for a remote server 
+            that will run as part of the validation step of a remote connection.
+            A validator is meant to execute any action against a remote server that
+            contributes to the validation of the environment after the connection took place
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.IRemoteServerValidator.Name">
+            <summary>
+            Gets the name of the validator
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.IRemoteServerValidator.Importance">
+            <summary>
+            Gets the execution importance of the validator
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.IRemoteServerValidator.Order">
+            <summary>
+            Gets the execution order of the validator
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.IRemoteServerValidator.BlockConnection">
+            <summary>
+            Gets a value indicating whether the connection should be blocked until the validator finishes
+            If false, the validator will run in parallel and might finish after the connection is completed
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.IRemoteServerValidator.ValidateAsync(Xamarin.Messaging.Integration.State.IServerStateContext,Xamarin.Messaging.Analytics.IMessagingAnalyticsAggregator)">
+            <summary>
+            Executes the logic of the validator
+            </summary>
+            <param name="context">The context of the remote server being validated</param>
+            <param name="analytics">A telemetry aggregator to add telemetry data, if needed</param>
+            <returns>The result of the remote server validation action</returns>
+        </member>
+        <member name="T:Xamarin.Messaging.Integration.IRemoteServerValidatorProvider">
+            <summary>
+            Contract that defines a provider of <see cref="T:Xamarin.Messaging.Integration.IRemoteServerValidator"/>
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.IRemoteServerValidatorProvider.GetValidators">
+            <summary>
+            Gets the list of implemented remote server validators
+            </summary>
+            <returns>The list of implemented remote server validators</returns>
+        </member>
+        <member name="T:Xamarin.Messaging.Integration.IServerDialogProvider">
+            <summary>
+            Contract that defines a provider for Messaging related dialogs
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.IServerDialogProvider.ShowServerSelectorDialogAsync(Xamarin.Messaging.Integration.Models.ServerSelectorModel)">
+            <summary>
+            Shows the remote servers selector dialog
+            </summary>
+            <param name="model">The model to show the dialog</param>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.IServerDialogProvider.ShowCredentialsDialogAsync(Xamarin.Messaging.Integration.Models.CredentialsModel)">
+            <summary>
+            Shows the remote server connection credentials dialog
+            </summary>
+            <param name="model">The model to show the dialog</param>
+            <returns>The result of the user interaction with the dialog</returns>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.IServerDialogProvider.ShowSshPassphraseAsync(Xamarin.Messaging.Integration.Models.SshPassphraseModel)">
+            <summary>
+            Shows the SSH private key passphrase dialog
+            </summary>
+            <param name="model">The model to show the dialog</param>
+            <returns>The result of the user interaction with the dialog</returns>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.IServerDialogProvider.ShowFingerprintMismatchDialogAsync(Xamarin.Messaging.Integration.Models.FingerprintMismatchModel)">
+            <summary>
+            Shows the remote server fingerprint mismatch dialog
+            </summary>
+            <param name="model">The model to show the dialog</param>
+            <returns>The result of the user interaction with the dialog</returns>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.IServerDialogProvider.ShowManualServerDialogAsync(Xamarin.Messaging.Integration.Models.AddNewServerModel)">
+            <summary>
+            Shows the dialog to add a remote server manually
+            </summary>
+            <param name="model">The model to show the dialog</param>
+            <returns>The result of the user interaction with the dialog</returns>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.IServerDialogProvider.ShowForgetServerDialogAsync(Xamarin.Messaging.Integration.Models.ForgetServerModel)">
+            <summary>
+            Shows the dialog to forget a known remote server
+            </summary>
+            <param name="model">The model to show the dialog</param>
+            <returns>The result of the user interaction with the dialog</returns>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.IServerDialogProvider.ShowMessageDialogAsync(System.String,System.String,Xamarin.Messaging.Integration.MessageDialogType)">
+            <summary>
+            Shows a dialog with a user message
+            </summary>
+            <param name="text">The text of the dialog</param>
+            <param name="caption">The caption of the dialog</param>
+            <param name="type">The type of message dialog</param>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.IServerDialogProvider.GetProgressDialogAsync(System.String,System.String,System.Boolean,System.Int32,System.Boolean)">
+            <summary>
+            Shows a dialog with the progress of a specific action
+            </summary>
+            <param name="message">The message to show in the progress dialog</param>
+            <param name="caption">The caption to show in the progress dialog</param>
+            <param name="allowCancel">A value that indicates if cancellation is allowed</param>
+            <param name="delaySeconds">The delay of the progress dialog </param>
+            <param name="showProgress">A value that indicates if the progress should be shown in the UI</param>
+            <returns>The result of the user interaction with the dialog</returns>
+        </member>
+        <member name="T:Xamarin.Messaging.Integration.IServerDiscoveryService">
+            <summary>
+            Contract that defines a service that provides information for remote server discovery in the network
+            </summary>
+        </member>
+        <member name="E:Xamarin.Messaging.Integration.IServerDiscoveryService.ServiceFound">
+            <summary>
+            Event that is raised when a new remote server is discovered
+            </summary>
+        </member>
+        <member name="E:Xamarin.Messaging.Integration.IServerDiscoveryService.ServiceLost">
+            <summary>
+            Event that is raised when an existing remote server is lost
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.IServerDiscoveryService.IsStarted">
+            <summary>
+            Gets a value that indicates if the remote server discovery service is active
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.IServerDiscoveryService.Start">
+            <summary>
+            Starts the remote server discovery service
+            </summary>
+            <returns>A value that indicates if the service was started</returns>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.IServerDiscoveryService.Stop">
+            <summary>
+            Stops the remote server discovery service
+            </summary>
+        </member>
+        <member name="T:Xamarin.Messaging.Integration.KnownServer">
+            <summary>
+            Represents a known remote server, which is a remote server that has been connected at least once
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.KnownServer.Name">
+            <summary>
+            Gets or sets the name of the remote server
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.KnownServer.Platform">
+            <summary>
+            Gets or sets the platform of the remote server
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.KnownServer.IpAddress">
+            <summary>
+            Gets or sets the IP address of the remote server
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.KnownServer.IpAddresses">
+            <summary>
+            Gets or sets the list of IP addresses of the remote server
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.KnownServer.Port">
+            <summary>
+            Gets or sets the port of the remote server
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.KnownServer.Username">
+            <summary>
+            Gets or sets the username of the remote server
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.KnownServer.Fingerprint">
+            <summary>
+            Gets or sets the fingerprint of the remote server
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.KnownServer.IsDefault">
+            <summary>
+            Gets or sets a value that indicates if the remote server is the default for automatic connections
+            </summary>
+        </member>
+        <member name="T:Xamarin.Messaging.Integration.MessageDialogType">
+            <summary>
+            Possible values for a Messaging related dialog
+            </summary>
+        </member>
+        <member name="F:Xamarin.Messaging.Integration.MessageDialogType.Information">
+            <summary>
+            Information dialog
+            </summary>
+        </member>
+        <member name="F:Xamarin.Messaging.Integration.MessageDialogType.Warning">
+            <summary>
+            Warning dialog
+            </summary>
+        </member>
+        <member name="F:Xamarin.Messaging.Integration.MessageDialogType.Error">
+            <summary>
+            Error dialog
+            </summary>
+        </member>
+        <member name="T:Xamarin.Messaging.Integration.Models.AddNewServerModel">
+            <summary>
+            Represents a UI model for registering a new remote server using MVVM
+            The view model and presentation are not part of this library and must be provided externally
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.Models.AddNewServerModel.#ctor(Xamarin.Messaging.Integration.IServerDialogProvider,Microsoft.VisualStudio.Threading.JoinableTaskContext,Xamarin.Messaging.Integration.Models.UIModel)">
+            <summary>
+            Creates a new instance of <see cref="T:Xamarin.Messaging.Integration.Models.AddNewServerModel"/>
+            </summary>
+            <param name="dialogProvider">The remote server dialog provider to use</param>
+            <param name="asyncManager">The joinable task context to use for threading management</param>
+            <param name="parentModel">The parent UI model, if any</param>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Models.AddNewServerModel.ServerAddress">
+            <summary>
+            Gets or sets the address of the new remote server
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Models.AddNewServerModel.ServerAdded">
+            <summary>
+            Gets a value that indicates if the server was added correctly
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.Models.AddNewServerModel.AddAsync">
+            <summary>
+            Adds the new remote server to the list of servers
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.Models.AddNewServerModel.Cancel">
+            <summary>
+            Cancel the action to add a new remote server
+            </summary>
+        </member>
+        <member name="T:Xamarin.Messaging.Integration.Models.CredentialsModel">
+            <summary>
+            Represents a UI model for asking remote server credentials using MVVM
+            The view model and presentation are not part of this library and must be provided externally
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.Models.CredentialsModel.#ctor(Xamarin.Messaging.Integration.Models.IServerData,Xamarin.Messaging.Integration.CredentialsAskingMode,Xamarin.Messaging.Integration.IRemoteServerInteractive,Xamarin.Messaging.Integration.IFingerprintRetriever,Microsoft.VisualStudio.Threading.JoinableTaskContext,System.Boolean,Xamarin.Messaging.Integration.Models.UIModel)">
+            <summary>
+            Creates a new instance of <see cref="T:Xamarin.Messaging.Integration.Models.CredentialsModel"/>
+            </summary>
+            <param name="serverData">The information of the remote server that is requesting credentials</param>
+            <param name="mode">The mode of the credentials UI</param>
+            <param name="remoteServer">The remote server interface to use</param>
+            <param name="fingerprintRetriever">The fingerprint retriever to use</param>
+            <param name="asyncManager">The joinable task context to use for threading management</param>
+            <param name="showError">A value that indicates if the UI should be shown in error mode</param>
+            <param name="parentModel">The parent UI model, if any</param>
+        </member>
+        <member name="E:Xamarin.Messaging.Integration.Models.CredentialsModel.FocusChanged">
+            <summary>
+            Event that is raised when the focus of an element has changed
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Models.CredentialsModel.ServerData">
+            <summary>
+            Gets or sets the information of the remote server that is requesting credentials
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Models.CredentialsModel.IsSelectAnotherServerVisible">
+            <summary>
+            Gets or sets value that indicates if the option to select another remote server is visible
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Models.CredentialsModel.FocusedElement">
+            <summary>
+            Gets or sets the element type that has the current focus
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Models.CredentialsModel.IsFingerprintVisible">
+            <summary>
+            Gets a value that indicates if the remote server fingerprint is visible
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Models.CredentialsModel.IsShowingError">
+            <summary>
+            Gets or sets a value that indicates if an error is being shown
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Models.CredentialsModel.IsWaitingUserInput">
+            <summary>
+            Gets or sets a value that indicates if user input is required
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Models.CredentialsModel.HeaderText">
+            <summary>
+            Gets or sets the text of the dialog header
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Models.CredentialsModel.NotificationText">
+            <summary>
+            Gets or sets the text of the dialog notification
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Models.CredentialsModel.NotificationTooltip">
+            <summary>
+            Gets or sets the tooltip text of the dialog notification
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Models.CredentialsModel.IsNotificationVisible">
+            <summary>
+            Gets a value that indicates if there is a visible notification
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Models.CredentialsModel.IsWarningVisible">
+            <summary>
+            Gets or sets a value that indicates if there is a visible warning
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Models.CredentialsModel.IsCredentialsWarningVisible">
+            <summary>
+            Gets or sets a value that indicates if there is a visible credentials warning
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Models.CredentialsModel.IsSpinnerVisible">
+            <summary>
+            Gets or sets a value that indicates if there is a visible progress spinner
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Models.CredentialsModel.HostInfo">
+            <summary>
+            Gets or sets the information of the remote server
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Models.CredentialsModel.Username">
+            <summary>
+            Gets or sets the username of the remote server
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Models.CredentialsModel.Fingerprint">
+            <summary>
+            Gets or sets the fingerprint of the remote server
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Models.CredentialsModel.Password">
+            <summary>
+            Gets or sets the password of the remote server
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Models.CredentialsModel.ActionButtonText">
+            <summary>
+            Gets or sets the text of the action button for the credentials dialog
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Models.CredentialsModel.EnableUsername">
+            <summary>
+            Gets or sets a value that indicates if the username field is enabled
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Models.CredentialsModel.FingerprintFailed">
+            <summary>
+            Gets or sets a value that indicates if the fingerprint retrieving process failed
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Models.CredentialsModel.FingerprintRetrieving">
+            <summary>
+            Gets or sets a value that indicates if the fingerprint retrieving process is running
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.Models.CredentialsModel.ConfirmCredentials">
+            <summary>
+            Confirms the credentials entered in the dialog
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.Models.CredentialsModel.SelectAnotherServerAsync">
+            <summary>
+            Shows the remote server selector UI to select another server instead of the current one
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.Models.CredentialsModel.Cancel">
+            <summary>
+            Cancel the action to enter the remote server credentials
+            </summary>
+        </member>
+        <member name="T:Xamarin.Messaging.Integration.Models.FingerprintMismatchModel">
+            <summary>
+            Represents a UI model for showing a fingerprint mismatch using MVVM
+            The view model and presentation are not part of this library and must be provided externally
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.Models.FingerprintMismatchModel.#ctor(Microsoft.VisualStudio.Threading.JoinableTaskContext,Xamarin.Messaging.Integration.Models.UIModel)">
+            <summary>
+            Creates a new instance of <see cref="T:Xamarin.Messaging.Integration.Models.FingerprintMismatchModel"/>
+            </summary>
+            <param name="asyncManager">The joinable task context to use for threading management</param>
+            <param name="parentModel">The parent UI model, if any</param>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Models.FingerprintMismatchModel.HostName">
+            <summary>
+            Gets or sets the name or address of the remote server
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Models.FingerprintMismatchModel.Fingerprint">
+            <summary>
+            Gets or sets the fingerprint of the remote server
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Models.FingerprintMismatchModel.IsValidFingerprint">
+            <summary>
+            Gets a value that indicates if the fingerprint is valid or not
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.Models.FingerprintMismatchModel.Continue">
+            <summary>
+            Allows the current action to continue
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.Models.FingerprintMismatchModel.Cancel">
+            <summary>
+            Cancel the current UI action
+            </summary>
+        </member>
+        <member name="T:Xamarin.Messaging.Integration.Models.FocusOptions">
+            <summary>
+            Possible options for element focus on the remote server credentials UI
+            </summary>
+        </member>
+        <member name="F:Xamarin.Messaging.Integration.Models.FocusOptions.Username">
+            <summary>
+            Username
+            </summary>
+        </member>
+        <member name="F:Xamarin.Messaging.Integration.Models.FocusOptions.Password">
+            <summary>
+            Password
+            </summary>
+        </member>
+        <member name="T:Xamarin.Messaging.Integration.Models.ForgetServerModel">
+            <summary>
+            Represents a UI model for forgetting an existing remote server using MVVM
+            The view model and presentation are not part of this library and must be provided externally
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.Models.ForgetServerModel.#ctor(Microsoft.VisualStudio.Threading.JoinableTaskContext,Xamarin.Messaging.Integration.Models.UIModel)">
+            <summary>
+            Creates a new instance of <see cref="T:Xamarin.Messaging.Integration.Models.ForgetServerModel"/>
+            </summary>
+            <param name="asyncManager">The joinable task context to use for threading management</param>
+            <param name="parentModel">The parent UI model, if any</param>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Models.ForgetServerModel.ServerAddress">
+            <summary>
+            Gets or sets the address of the remote server
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Models.ForgetServerModel.ServerForgotten">
+            <summary>
+            Gets or sets that indicates if the remote server has been marked to forget
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.Models.ForgetServerModel.Forget">
+            <summary>
+            Performs the forget action against the remote server
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.Models.ForgetServerModel.Cancel">
+            <summary>
+            Cancel the action to forget the remote server
+            </summary>
+        </member>
+        <member name="T:Xamarin.Messaging.Integration.Models.InteractiveNotificationModel">
+            <summary>
+            Represents a UI model for interactive notifications using MVVM
+            The view model and presentation are not part of this library and must be provided externally
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.Models.InteractiveNotificationModel.#ctor(Microsoft.VisualStudio.Threading.JoinableTaskContext)">
+            <summary>
+            Creates a new instance of <see cref="T:Xamarin.Messaging.Integration.Models.InteractiveNotificationModel"/>
+            </summary>
+            <param name="asyncManager">The joinable task context to use for threading management</param>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Models.InteractiveNotificationModel.Title">
+            <summary>
+            Gets or sets the title of the notification
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Models.InteractiveNotificationModel.Description">
+            <summary>
+            Gets or sets the description of the notification
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Models.InteractiveNotificationModel.AutomationDescription">
+            <summary>
+            Gets or sets the description of the notification for automation purposes
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Models.InteractiveNotificationModel.Stage">
+            <summary>
+            Gets or sets the current stage of the notification
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Models.InteractiveNotificationModel.Percentage">
+            <summary>
+            Gets or sets the progress percentage of the notification, in case it's a progress notification
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Models.InteractiveNotificationModel.Done">
+            <summary>
+            Gets or sets a value that indicates if the notification is completed
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Models.InteractiveNotificationModel.ExecutionActionText">
+            <summary>
+            Gets or sets the text of the action control
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Models.InteractiveNotificationModel.ExecutionCancelText">
+            <summary>
+            Gets or sets the text of the cancel control
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Models.InteractiveNotificationModel.CanCancelActionRequired">
+            <summary>
+            Gets or sets a value that indicates if a required action can be cancelled, in case the notification requires action
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Models.InteractiveNotificationModel.AdditionalInformation">
+            <summary>
+            Gets or sets the additional information text of the notification, if any
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Models.InteractiveNotificationModel.ShowAdditionalInformation">
+            <summary>
+            Gets a value that indicates if additional information should be shown for the notification
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.Models.InteractiveNotificationModel.SetProgressAsync(System.String,System.String,System.String,System.Nullable{System.Double})">
+            <summary>
+            Sets the current progress of the notification, in case it is a progress notification
+            </summary>
+            <param name="title">The title of the notification</param>
+            <param name="description">The description of the notification</param>
+            <param name="automationDescription">The description of the notification for automation purposes</param>
+            <param name="percentage">The progress percentage of the notification</param>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.Models.InteractiveNotificationModel.SetInformationAsync(System.String,System.String,System.String,System.Boolean)">
+            <summary>
+            Sets the notification as an information notification
+            </summary>
+            <param name="title">The title of the notification</param>
+            <param name="description">The description of the notification</param>
+            <param name="automationDescription">The description of the notification for automation purposes</param>
+            <param name="autoHide">A value that indicates if the notification should be hidden automatically</param>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.Models.InteractiveNotificationModel.SetWarningAsync(System.String,System.String,System.String)">
+            <summary>
+            Sets the notification as an warning notification
+            </summary>
+            <param name="title">The title of the notification</param>
+            <param name="description">The description of the notification</param>
+            <param name="automationDescription">The description of the notification for automation purposes</param>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.Models.InteractiveNotificationModel.SetErrorAsync(System.String,System.String,System.String)">
+            <summary>
+            Sets the notification as an error notification
+            </summary>
+            <param name="title">The title of the notification</param>
+            <param name="description">The description of the notification</param>
+            <param name="automationDescription">The description of the notification for automation purposes</param>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.Models.InteractiveNotificationModel.SetAttentionRequiredAsync(System.String,System.String,System.String)">
+            <summary>
+            Sets the notification as a notification that requires user attention
+            </summary>
+            <param name="title">The title of the notification</param>
+            <param name="description">The description of the notification</param>
+            <param name="automationDescription">The description of the notification for automation purposes</param>
+            <returns>A value that indicates if the user response was positive</returns>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.Models.InteractiveNotificationModel.SetActionRequiredAsync(System.String,System.String,System.String,System.String,System.Func{System.Threading.Tasks.Task{System.Boolean}},System.String,System.String)">
+            <summary>
+            Sets the notification as a notification that requires a user action
+            </summary>
+            <param name="title">The title of the notification</param>
+            <param name="description">The description of the notification</param>
+            <param name="actionText"></param>
+            <param name="cancelText"></param>
+            <param name="asyncAction"></param>
+            <param name="additionalInformation"></param>
+            <param name="automationDescription">The description of the notification for automation purposes</param>
+            <returns>A value that indicates if the user confirmed the action</returns>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.Models.InteractiveNotificationModel.ExecuteActionAsync">
+            <summary>
+            Performs the execution of an action required as part of a notification
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.Models.InteractiveNotificationModel.CancelExecution">
+            <summary>
+            Performs the cancellation of an action required as part of a notification
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.Models.InteractiveNotificationModel.Reset">
+            <summary>
+            Resets the state of the notification area
+            </summary>
+        </member>
+        <member name="T:Xamarin.Messaging.Integration.Models.IServerData">
+            <summary>
+            Contract that defines the information of a remote server at the UI level
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Models.IServerData.CanConnect">
+            <summary>
+            Gets a value that indicates if the remote server can be used to connect
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Models.IServerData.CanDisconnect">
+            <summary>
+            Gets a value that indicates if the remote server can be disconnected
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Models.IServerData.DisplayAddress">
+            <summary>
+            Gets the display name of the remote server
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Models.IServerData.Fingerprint">
+            <summary>
+            Gets or sets the SSH fingerprint of the remote server
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Models.IServerData.FullName">
+            <summary>
+            Gets or sets the full name of the remote server, which can be a host name or address
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Models.IServerData.HostName">
+            <summary>
+            Gets or sets the host name of the remote server, if any
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Models.IServerData.HostNameWithAddress">
+            <summary>
+            Gets the host name and address of the remote server
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Models.IServerData.IpAddress">
+            <summary>
+            Gets the IP address of the remote server
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Models.IServerData.IpHostEntry">
+            <summary>
+            Gets or sets the IP host entry of the remote server, which consists of the host name and the reachable IP addresses
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Models.IServerData.IsChanging">
+            <summary>
+            Gets a value that indicates if the remote server state is changing
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Models.IServerData.IsConnected">
+            <summary>
+            Gets a value that indicates if the remote server is connected
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Models.IServerData.IsDefault">
+            <summary>
+            Gets or sets a value that indicates if the remote server is the default to use for a Messaging session
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Models.IServerData.IsDiscovered">
+            <summary>
+            Gets or sets a value that indicates if the remote server has been auto discovered
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Models.IServerData.IsKnown">
+            <summary>
+            Gets or sets a value that indicates if the remote server is known, meaning it has been connected before
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Models.IServerData.IsReachabilityCheckEnabled">
+            <summary>
+            Gets or sets a value that indicates if the host reachability feature is enabled, which means using ICMP to ping remote servers
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Models.IServerData.IsDnsLookupEnabled">
+            <summary>
+            Gets or sets a value that indicates if DNS lookup is enabled, which is used for remote address resolution
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Models.IServerData.IsReachable">
+            <summary>
+            Gets a value that indicates if the remote server is reachable in the current network
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Models.IServerData.Platform">
+            <summary>
+            Gets or sets the platform of the remote server
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Models.IServerData.Port">
+            <summary>
+            Gets or sets the port of the remote server
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Models.IServerData.ShowWarning">
+            <summary>
+            Gets or sets a value that indicates if a warning should be shown for the remote server
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Models.IServerData.Username">
+            <summary>
+            Gets or sets the username of the remote server
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.Models.IServerData.ChangeState(System.Boolean,System.Boolean,System.Boolean)">
+            <summary>
+            Performs a change of state in the remote server
+            </summary>
+            <param name="isConnected">A value that indicates if the remote server is connected</param>
+            <param name="isChanging">A value that indicates if the remote server is changing</param>
+            <param name="canDisconnect">A value that indicates if the remote server can be disconnected</param>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.Models.IServerData.CheckHostReachabilityAsync">
+            <summary>
+            Performs a reachability check in the remote server
+            This will be possible if <see cref="P:Xamarin.Messaging.Integration.Models.IServerData.IsReachabilityCheckEnabled"/> is true
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.Models.IServerData.ClearCredentials">
+            <summary>
+            Clear the existing credentials of a remote server
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.Models.IServerData.GetPasswordAsync">
+            <summary>
+            Gets the user password of a remote server in a secure way
+            </summary>
+            <returns>The secure user password of the remote server</returns>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.Models.IServerData.StorePasswordAsync(System.Security.SecureString)">
+            <summary>
+            Saves the password of the remote server in a secure way and place
+            </summary>
+            <param name="password">The secure password of the remote server</param>
+        </member>
+        <member name="T:Xamarin.Messaging.Integration.Models.Model">
+            <summary>
+            Represents the base class of an MVVM model for the Messaging layer
+            </summary>
+        </member>
+        <member name="F:Xamarin.Messaging.Integration.Models.Model.asyncManager">
+            <summary>
+            The joinable task context to use for threading management
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.Models.Model.#ctor(Microsoft.VisualStudio.Threading.JoinableTaskContext)">
+            <summary>
+            Creates a new instance of <see cref="T:Xamarin.Messaging.Integration.Models.Model"/>
+            </summary>
+            <param name="asyncManager">The joinable task context to use for threading management</param>
+        </member>
+        <member name="E:Xamarin.Messaging.Integration.Models.Model.PropertyChanged">
+            <summary>
+            Event that is raised when a property of the model is changed
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.Models.Model.SetField``1(``0@,``0,System.String,System.Boolean)">
+            <summary>
+            Sets a value in a specific model and invokes the <see cref="E:Xamarin.Messaging.Integration.Models.Model.PropertyChanged"/> event
+            </summary>
+            <typeparam name="T">The type of the field to set</typeparam>
+            <param name="field">The field to set</param>
+            <param name="value">The value to set</param>
+            <param name="propertyName">The name of the property that invoked the set field call</param>
+            <param name="onUIThread">A value that indicates if the <see cref="E:Xamarin.Messaging.Integration.Models.Model.PropertyChanged"/> event should be invoked in the main thread</param>
+            <returns>A value that indicates if the fields was set successfully</returns>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.Models.Model.OnPropertyChanged``1(System.Linq.Expressions.Expression{System.Func{``0}},System.Boolean)">
+            <summary>
+            Performs the invocation of the <see cref="E:Xamarin.Messaging.Integration.Models.Model.PropertyChanged"/> event for a given property
+            </summary>
+            <typeparam name="T">Type of the property that changed</typeparam>
+            <param name="propertyExpresion">Expression to get the property that changed</param>
+            <param name="onUIThread">A value that indicates if the <see cref="E:Xamarin.Messaging.Integration.Models.Model.PropertyChanged"/> event should be invoked in the main thread</param>
+            <exception cref="T:System.InvalidOperationException"></exception>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.Models.Model.OnPropertyChanged(System.String,System.Boolean)">
+            <summary>
+            Performs the invocation of the <see cref="E:Xamarin.Messaging.Integration.Models.Model.PropertyChanged"/> event for a given property
+            </summary>
+            <param name="propertyName">The name of the property that changed</param>
+            <param name="onUIThread">A value that indicates if the <see cref="E:Xamarin.Messaging.Integration.Models.Model.PropertyChanged"/> event should be invoked in the main thread</param>
+        </member>
+        <member name="T:Xamarin.Messaging.Integration.Models.NotificationStage">
+            <summary>
+            Possible values for the status of a notification
+            </summary>
+        </member>
+        <member name="F:Xamarin.Messaging.Integration.Models.NotificationStage.Hidden">
+            <summary>
+            The notification is hidden
+            </summary>
+        </member>
+        <member name="F:Xamarin.Messaging.Integration.Models.NotificationStage.Done">
+            <summary>
+            The notification is completed
+            </summary>
+        </member>
+        <member name="F:Xamarin.Messaging.Integration.Models.NotificationStage.InProgress">
+            <summary>
+            The notification is for an action in progress
+            </summary>
+        </member>
+        <member name="F:Xamarin.Messaging.Integration.Models.NotificationStage.Error">
+            <summary>
+            The notification is an error
+            </summary>
+        </member>
+        <member name="F:Xamarin.Messaging.Integration.Models.NotificationStage.Warning">
+            <summary>
+            The notification is a warning
+            </summary>
+        </member>
+        <member name="F:Xamarin.Messaging.Integration.Models.NotificationStage.ActionRequired">
+            <summary>
+            The notification requires a user action
+            </summary>
+        </member>
+        <member name="T:Xamarin.Messaging.Integration.Models.ServerSelectorModel">
+            <summary>
+            Represents a UI model for the selector of remote servers to connect using MVVM
+            The view model and presentation are not part of this library and must be provided externally
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.Models.ServerSelectorModel.#ctor(Xamarin.Messaging.Integration.IRemoteServerInteractive,Xamarin.Messaging.Integration.IRemoteServerContextProvider,Xamarin.Messaging.Integration.IServerDialogProvider,Microsoft.VisualStudio.Threading.JoinableTaskContext,Xamarin.Messaging.Integration.Models.UIModel)">
+            <summary>
+            Creates a new instance of <see cref="T:Xamarin.Messaging.Integration.Models.ServerSelectorModel"/>, needed to enable design-time
+            </summary>
+            <param name="remoteServer">The remote server interface to use for connections</param>
+            <param name="contextProvider">The provider of context for remote server connections</param>
+            <param name="dialogProvider">The provider of dialogs to use as part of a remote server connection</param>
+            <param name="asyncManager">The joinable task context to use for threading management</param>
+            <param name="parentModel">The parent UI model, if any</param>
+        </member>
+        <member name="E:Xamarin.Messaging.Integration.Models.ServerSelectorModel.ServerListRequiresFocus">
+            <summary>
+            Event that is raised when the server selector UI requires focus
+            </summary>
+        </member>
+        <member name="E:Xamarin.Messaging.Integration.Models.ServerSelectorModel.ServerListRefreshRequested">
+            <summary>
+            Event that is raised when the server list needs to b refreshed
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Models.ServerSelectorModel.Servers">
+            <summary>
+            Gets the collection of existing remote servers as an observable collection for future updates
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Models.ServerSelectorModel.SelectedServer">
+            <summary>
+            Gets or sets the current selected remote server
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Models.ServerSelectorModel.ServerListHasItems">
+            <summary>
+            Gets a value that indicates if there is any remote server in the list
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Models.ServerSelectorModel.ServerListIsEmpty">
+            <summary>
+            Gets a value that indicates if the remote server list is empty
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Models.ServerSelectorModel.NewServerImage">
+            <summary>
+            Gets the image to use for identifying new remote servers in the list
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Models.ServerSelectorModel.KnownServerImage">
+            <summary>
+            Gets the image to use for identifying known remote servers in the list
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Models.ServerSelectorModel.ShowOk">
+            <summary>
+            Gets or sets a value that indicates if the OK control should be shown
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Models.ServerSelectorModel.HeaderText">
+            <summary>
+            Gets or sets the value of the header of the component
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Models.ServerSelectorModel.NotificationModel">
+            <summary>
+            Gets the interactive notification model to use for notifications in the remote server selector
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Models.ServerSelectorModel.ShowConnect">
+            <summary>
+            Gets a value that indicates if the connection option should be shown
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Models.ServerSelectorModel.CanConnect">
+            <summary>
+            Gets a value that indicates if the current selected remote server can be used to connect
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Models.ServerSelectorModel.ShowDisconnect">
+            <summary>
+            Gets a value that indicates if the disconnection option should be shown
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Models.ServerSelectorModel.CanDisconnect">
+            <summary>
+            Gets a value that indicates if the current selected remote server can be disconnected
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Models.ServerSelectorModel.IsInProgress">
+            <summary>
+            Gets a value that indicates if there is an ongoing operation running on a remote server
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.Models.ServerSelectorModel.ConnectAsync">
+            <summary>
+            Performs a remote connection to the selected remote server
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.Models.ServerSelectorModel.EnterServerManuallyAsync">
+            <summary>
+            Registers a new remote server by providing the UI to manually enter its information
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.Models.ServerSelectorModel.ForgetServerAsync">
+            <summary>
+            Forgets the currently selected remote server
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.Models.ServerSelectorModel.PauseServersRefresh">
+            <summary>
+            Pauses the refreshing of the remote servers
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.Models.ServerSelectorModel.ResumeServersRefresh">
+            <summary>
+            Resumes the refreshing of the remote servers
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.Models.ServerSelectorModel.StartServersDiscovery">
+            <summary>
+            Starts the auto discovery of new remote servers in the network
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.Models.ServerSelectorModel.StopServersDiscovery">
+            <summary>
+            Stops the auto discovery of new remote servers in the network
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.Models.ServerSelectorModel.DisconnectAsync">
+            <summary>
+            Performs a disconnection from the current remote server
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.Models.ServerSelectorModel.Close">
+            <summary>
+            Close the UI of the remote server selector
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.Models.ServerSelectorModel.OnClosed">
+            <summary>
+            Performs cleanup logic after the remote server selector was closed
+            </summary>
+        </member>
+        <member name="T:Xamarin.Messaging.Integration.Models.SshPassphraseModel">
+            <summary>
+            Represents a UI model for entering the SSH key passphrase to connect to a remote server using MVVM
+            The view model and presentation are not part of this library and must be provided externally
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.Models.SshPassphraseModel.#ctor(Xamarin.Messaging.Integration.IServerDialogProvider,Microsoft.VisualStudio.Threading.JoinableTaskContext,Xamarin.Messaging.Ssh.ISshInformationProvider)">
+            <summary>
+            Creates a new instance of <see cref="T:Xamarin.Messaging.Integration.Models.SshPassphraseModel"/>
+            </summary>
+            <param name="dialogProvider">The provider of dialogs to use as part of a remote server connection</param>
+            <param name="asyncManager">The joinable task context to use for threading management</param>
+            <param name="sshInformationProvider">The provider of SSH keys related information</param>
+        </member>
+        <member name="E:Xamarin.Messaging.Integration.Models.SshPassphraseModel.FocusChanged">
+            <summary>
+            Event that is raised when the focus of an element has changed
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Models.SshPassphraseModel.Passphrase">
+            <summary>
+            Gets or sets the SSH passphrase of the current SSH private key
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Models.SshPassphraseModel.FocusedElement">
+            <summary>
+            Gets or sets the element type that has the current focus
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Models.SshPassphraseModel.SshKeyPath">
+            <summary>
+            Gets or sets the path of the SSH key
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.Models.SshPassphraseModel.ConfirmPassphraseAsync">
+            <summary>
+            Confirms the provided SSH passphrase
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.Models.SshPassphraseModel.Cancel">
+            <summary>
+            Cancel the action to enter the SSH passphrase
+            </summary>
+        </member>
+        <member name="T:Xamarin.Messaging.Integration.Models.UIModel">
+            <summary>
+            Represents a <see cref="T:Xamarin.Messaging.Integration.Models.Model"/> for MVVM in the Messaging layer, with extra capabilities to associate child models and interact with the view
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.Models.UIModel.#ctor(Microsoft.VisualStudio.Threading.JoinableTaskContext,Xamarin.Messaging.Integration.Models.UIModel)">
+            <summary>
+            Creates a new instance of <see cref="T:Xamarin.Messaging.Integration.Models.UIModel"/>
+            </summary>
+            <param name="asyncManager">The joinable task context to use for threading management</param>
+            <param name="parentModel">The parent UI model, if any</param>
+        </member>
+        <member name="E:Xamarin.Messaging.Integration.Models.UIModel.CloseViewRequested">
+            <summary>
+            Event that is raised the a request to close the associated view is needed
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.Models.UIModel.Associate(Xamarin.Messaging.Integration.Models.UIModel)">
+            <summary>
+            Associates another <see cref="T:Xamarin.Messaging.Integration.Models.UIModel"/> as a child of the current one
+            </summary>
+            <param name="childModel">The model to associate as a child</param>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.Models.UIModel.Disassociate(Xamarin.Messaging.Integration.Models.UIModel)">
+            <summary>
+            Disassociates another child <see cref="T:Xamarin.Messaging.Integration.Models.UIModel"/> from the current one
+            </summary>
+            <param name="childModel">The child model to disassociate from the current one</param>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.Models.UIModel.RequestCloseView(System.Boolean)">
+            <summary>
+            Request the associated view to be closed
+            </summary>
+            <param name="isCancelling">A value that indicates if the view closing is needed because of an operation cancellation</param>
+        </member>
+        <member name="T:Xamarin.Messaging.Integration.PlatformSettings">
+            <summary>
+            Represents the specific settings of a Messaging platform
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.PlatformSettings.#ctor">
+            <summary>
+            Creates a new instance of <see cref="T:Xamarin.Messaging.Integration.PlatformSettings"/>
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.PlatformSettings.Platform">
+            <summary>
+            Gets or sets the platform of the settings
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.PlatformSettings.AutoConnect">
+            <summary>
+            Gets or sets a value that indicates if the platform support auto connection
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.PlatformSettings.AutoConfigure">
+            <summary>
+            Gets or sets a value that indicates if the platform support auto configuration
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.PlatformSettings.EnableHostReachability">
+            <summary>
+            Gets or sets a value that indicates if host reachability checks are enabled for the platform
+            This setting is important to detect the availability of the host in the network and it usually requires ICMP
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.PlatformSettings.EnableDnsLookup">
+            <summary>
+            Gets or sets a value that indicates if DNS lookup is enabled for the platform
+            This setting is important for address resolution
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.PlatformSettings.SkipInstructions">
+            <summary>
+            Gets or sets a value that indicates if the instructions to connect to a remote server should be shown
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.PlatformSettings.SkipForgetConfirmation">
+            <summary>
+            Gets or sets a value that indicates if confirmation to forget a remote server should be shown
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.PlatformSettings.SkipAutoConnectionUI">
+            <summary>
+            Gets or sets a value that indicates if the UI for remote server auto connection should be shown
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.PlatformSettings.UseRemoteSimulator">
+            <summary>
+            Gets or sets a value that indicates if remote simulators usage is enabled
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.PlatformSettings.Version">
+            <summary>
+            Gets or sets the version of the settings
+            </summary>
+        </member>
+        <member name="T:Xamarin.Messaging.Integration.Properties.Resources">
+            <summary>
+              A strongly-typed resource class, for looking up localized strings, etc.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Properties.Resources.ResourceManager">
+            <summary>
+              Returns the cached ResourceManager instance used by this class.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Properties.Resources.Culture">
+            <summary>
+              Overrides the current thread's CurrentUICulture property for all
+              resource lookups using this strongly typed resource class.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Properties.Resources.AddNewServerModel_Accepted_Message_Caption">
+            <summary>
+              Looks up a localized string similar to Attention.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Properties.Resources.AddNewServerModel_Accepted_Message_Text">
+            <summary>
+              Looks up a localized string similar to Mac name or IP address is empty.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Properties.Resources.AgentsStarted_Report_Succeeded">
+            <summary>
+              Looks up a localized string similar to The Agents have been started successfully.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Properties.Resources.AgentsStarted_Report_Warning">
+            <summary>
+              Looks up a localized string similar to The Agents have been started partially. Agents not started: {0}.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Properties.Resources.AgentsStartingState_AgentStarted">
+            <summary>
+              Looks up a localized string similar to {0} started.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Properties.Resources.AgentsStartingState_ErrorReport">
+            <summary>
+              Looks up a localized string similar to {0} Agent failed to start..
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Properties.Resources.AgentsStartingState_Failed_Error">
+            <summary>
+              Looks up a localized string similar to An unexpected error occurred while starting Agents.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Properties.Resources.AgentsStartingState_Failed_Many">
+            <summary>
+              Looks up a localized string similar to One or more errors occurred while starting the following Agents: {0}.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Properties.Resources.AgentsStartingState_Failed_One">
+            <summary>
+              Looks up a localized string similar to An error occurred while starting Agent {0}.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Properties.Resources.AgentsStartingState_Report">
+            <summary>
+              Looks up a localized string similar to Starting registered Agents: {0}....
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Properties.Resources.AgentsStartingState_StartAgentError">
+            <summary>
+              Looks up a localized string similar to An error occurred starting the {0} agent: {1}.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Properties.Resources.AgentsStartingState_StartingAgent">
+            <summary>
+              Looks up a localized string similar to Starting {0}....
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Properties.Resources.AgentsStartingState_Succeeded">
+            <summary>
+              Looks up a localized string similar to The Agents {0} have been started successfully.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Properties.Resources.AgentsStartingState_WaitForManualStart">
+            <summary>
+              Looks up a localized string similar to The current connection is configured to manually start the agents, so the process will pause in order to let them be started. Please start the &apos;{0}&apos; agent and click &apos;Ok&apos; when it is ready..
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Properties.Resources.AgentsWorkflow_Title">
+            <summary>
+              Looks up a localized string similar to Starting Agents....
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Properties.Resources.ConfiguredState_Report">
+            <summary>
+              Looks up a localized string similar to Host &apos;{0}&apos; is configured correctly.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Properties.Resources.ConfiguringState_Address_Error">
+            <summary>
+              Looks up a localized string similar to The host couldn&apos;t be configured because the address provided &apos;{0}&apos; is not valid.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Properties.Resources.ConfiguringState_ConfigureSshKeys_Error">
+            <summary>
+              Looks up a localized string similar to An error occurred while trying to configure the SSH keys for authentication with &apos;{0}&apos;.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Properties.Resources.ConfiguringState_ConnectSshKeys_Error">
+            <summary>
+              Looks up a localized string similar to An error occurred while trying to establish an SSH connection with SSH keys to &apos;{0}&apos;.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Properties.Resources.ConfiguringState_CredentialsCancelled">
+            <summary>
+              Looks up a localized string similar to Host &apos;{0}&apos; couldn&apos;t be configured because the user authentication has been cancelled.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Properties.Resources.ConfiguringState_GenerateSshKeys_Error">
+            <summary>
+              Looks up a localized string similar to The SSH keys could not be generated because there was a problem while generating the passphrase.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Properties.Resources.ConfiguringState_NoConfigured">
+            <summary>
+              Looks up a localized string similar to Host &apos;{0}&apos; couldn&apos;t be configured because there is no authentication information and the configuration is set as silent.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Properties.Resources.ConfiguringState_NoCredentials">
+            <summary>
+              Looks up a localized string similar to Host &apos;{0}&apos; couldn&apos;t be configured because the user credentials were not provided correctly.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Properties.Resources.ConfiguringState_Report">
+            <summary>
+              Looks up a localized string similar to Checking host configuration for connecting to &apos;{0}&apos;....
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Properties.Resources.ConfiguringState_SshConnect_Cancel">
+            <summary>
+              Looks up a localized string similar to Cancel.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Properties.Resources.ConfiguringState_SshConnect_Cancelled">
+            <summary>
+              Looks up a localized string similar to The SSH connection has been cancelled because the host was not responding. Please ensure Remote Login is enabled on the remote host and try again.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Properties.Resources.ConfiguringState_SshConnect_Error">
+            <summary>
+              Looks up a localized string similar to An SSH connection to &apos;{0}&apos; couldn&apos;t be established. Please ensure the host has Remote Login enabled and then click on &apos;Retry&apos; to continue with the connection or &apos;Cancel&apos; to stop it.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Properties.Resources.ConfiguringState_SshConnect_Retry">
+            <summary>
+              Looks up a localized string similar to Retry.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Properties.Resources.ConfiguringState_UserLogin_Cancelled">
+            <summary>
+              Looks up a localized string similar to The connection has been cancelled because the user is not logged in on the remote host. Please login and try again.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Properties.Resources.ConfiguringState_VerifySshKeys_Error">
+            <summary>
+              Looks up a localized string similar to An error occured while deleting unsupported SSH keys.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Properties.Resources.ConfiguringState_VerifySshKeys_Info">
+            <summary>
+              Looks up a localized string similar to Unsupported SSH keys under: &apos;{0}&apos;. Removing and re-generating....
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Properties.Resources.ConnectedState_Report_Succeeded">
+            <summary>
+              Looks up a localized string similar to Connection to &apos;{0}&apos; completed successfully.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Properties.Resources.ConnectedState_Report_Warning">
+            <summary>
+              Looks up a localized string similar to Connection to &apos;{0}&apos; completed with limited support. The following Agents couldn&apos;t be started: {1}.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Properties.Resources.ConnectedState_Title">
+            <summary>
+              Looks up a localized string similar to Connected.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Properties.Resources.ConnectingState_Activation_Error">
+            <summary>
+              Looks up a localized string similar to Activation failed.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Properties.Resources.ConnectingState_Errors_CouldNotConnectToHost">
+            <summary>
+              Looks up a localized string similar to Couldn&apos;t connect to {0}, an unexpected error occurred. Please try again..
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Properties.Resources.ConnectingState_Fingerprint_Error">
+            <summary>
+              Looks up a localized string similar to Fingerprint validation failed.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Properties.Resources.ConnectingState_Report">
+            <summary>
+              Looks up a localized string similar to Starting connection to &apos;{0}&apos;....
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Properties.Resources.ConnectingState_Status_ConnectionWasCancelled">
+            <summary>
+              Looks up a localized string similar to The connection has been cancelled.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Properties.Resources.Connection_UserLogin_Cancel">
+            <summary>
+              Looks up a localized string similar to Cancel.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Properties.Resources.Connection_UserLogin_Error_WithoutUser">
+            <summary>
+              Looks up a localized string similar to The connection cannot continue because there is no active user session on the remote host. Please ensure the user is logged in and click &apos;Retry&apos; to continue with the connection or &apos;Cancel&apos; to stop it.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Properties.Resources.Connection_UserLogin_Error_WithUser">
+            <summary>
+              Looks up a localized string similar to The connection cannot continue because there is no user session for &apos;{0}&apos; on the remote host. Please ensure the user is logged in and click &apos;Retry&apos; to continue with the connection or &apos;Cancel&apos; to stop it.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Properties.Resources.Connection_UserLogin_Retry">
+            <summary>
+              Looks up a localized string similar to Retry.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Properties.Resources.ConnectionSettings_Override_Error">
+            <summary>
+              Looks up a localized string similar to Could not parse connection setting to override: &apos;{0}&apos;.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Properties.Resources.ConnectionSettings_Override_Found">
+            <summary>
+              Looks up a localized string similar to Found settings file to override connection settings.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Properties.Resources.ConnectionSettings_Override_Overriding">
+            <summary>
+              Looks up a localized string similar to Overriding property {0}={1}.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Properties.Resources.ConnectionWorkflow_Title">
+            <summary>
+              Looks up a localized string similar to Connecting....
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Properties.Resources.Credentials_Errors_AuthenticationKeysFailed">
+            <summary>
+              Looks up a localized string similar to Unable to authenticate with SSH keys. Please try to log in with credentials first.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Properties.Resources.Credentials_Errors_InvalidCredentials">
+            <summary>
+              Looks up a localized string similar to Invalid credentials. Please try again..
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Properties.Resources.Credentials_Errors_KeysGenerationFailed">
+            <summary>
+              Looks up a localized string similar to Unable to generate SSH keys for the user..
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Properties.Resources.Credentials_Errors_TooltipForInvalidCredentials">
+            <summary>
+              Looks up a localized string similar to Please make sure that the credentials used matches the credentials configured for SSH in the Mac.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Properties.Resources.Credentials_Errors_TooltipForSshErrors">
+            <summary>
+              Looks up a localized string similar to Please make sure that the host environment is properly configured for using SSH authentication.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Properties.Resources.CredentialsDialogModel_Status_Connected">
+            <summary>
+              Looks up a localized string similar to Connected to {0}!!.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Properties.Resources.CredentialsDialogModel_Status_TryingToConnect">
+            <summary>
+              Looks up a localized string similar to Trying to connect....
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Properties.Resources.CredentialsDialogViewModel_NewServer">
+            <summary>
+              Looks up a localized string similar to Visual Studio needs to connect to the following Mac:.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Properties.Resources.CredentialsModel_ActionButtonText_Login">
+            <summary>
+              Looks up a localized string similar to Sign in.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Properties.Resources.CredentialsModel_ActionButtonText_Password">
+            <summary>
+              Looks up a localized string similar to Ok.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Properties.Resources.DisconnectedState_Report">
+            <summary>
+              Looks up a localized string similar to The connection to &apos;{0}&apos; has been finished.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Properties.Resources.DisconnectedState_Title">
+            <summary>
+              Looks up a localized string similar to Disconnected.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Properties.Resources.DisconnectingState_Error">
+            <summary>
+              Looks up a localized string similar to An unexpected error occurred while trying to disconnect from host &apos;{0}&apos;.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Properties.Resources.DisconnectingState_Report">
+            <summary>
+              Looks up a localized string similar to Starting disconnection from {0}....
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Properties.Resources.DisconnectionWorkflow_Title">
+            <summary>
+              Looks up a localized string similar to Disconnecting....
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Properties.Resources.FailureState_Report_Default">
+            <summary>
+              Looks up a localized string similar to An unexpected error occurred.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Properties.Resources.FailureState_Title_Error">
+            <summary>
+              Looks up a localized string similar to Error.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Properties.Resources.FailureState_Title_Warning">
+            <summary>
+              Looks up a localized string similar to Warning.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Properties.Resources.InteractiveNotificationModel_ActionRequired_DefaultCancelText">
+            <summary>
+              Looks up a localized string similar to Cancel.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Properties.Resources.InteractiveNotificationModel_ActionRequired_DefaultText">
+            <summary>
+              Looks up a localized string similar to Ok.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Properties.Resources.ISshCommandsExtensions_Default_CredentialsRequiredHeader">
+            <summary>
+              Looks up a localized string similar to To execute this action in the following Mac, the password is required:.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Properties.Resources.ISshCommandsExtensions_PasswordNotProvided">
+            <summary>
+              Looks up a localized string similar to The password wasn&apos;t provided, so command execution cannot continue..
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Properties.Resources.ISshCommandsExtensions_UserNotAdmin">
+            <summary>
+              Looks up a localized string similar to The current user is not an admin on the remote server, so sudo commands cannot be executed.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Properties.Resources.Login_ReportError_Fingerprint">
+            <summary>
+              Looks up a localized string similar to The SSH Server fingerprint couldn&apos;t be retrieved.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Properties.Resources.Login_ReportError_Simple">
+            <summary>
+              Looks up a localized string similar to The connection to &apos;{0}&apos; couldn&apos;t be established because the login failed.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Properties.Resources.Login_ReportError_WithDetails">
+            <summary>
+              Looks up a localized string similar to The connection to &apos;{0}&apos; couldn&apos;t be established because the login failed. Error: {1}. Details: {2}.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Properties.Resources.Login_ReportError_WithError">
+            <summary>
+              Looks up a localized string similar to The connection to &apos;{0}&apos; couldn&apos;t be established because the login failed. Error: {1}.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Properties.Resources.RegisterServerSourceHandler_SourceNull">
+            <summary>
+              Looks up a localized string similar to The Server Source to register cannot be null.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Properties.Resources.RemoteServer_ConnectError_Disconnected">
+            <summary>
+              Looks up a localized string similar to The connection to the Mac has been lost in the middle of the process. Please try to connect again.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Properties.Resources.RemoteServer_ConnectError_WithDetail">
+            <summary>
+              Looks up a localized string similar to An unexpected error occurred while trying to connect. Details: {0}.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Properties.Resources.RemoteServer_DisconnectError">
+            <summary>
+              Looks up a localized string similar to An unexpected error occurred while trying to disconnect. Details: {0}.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Properties.Resources.RemoteServer_Errors_StartAgentsUnexpectedError">
+            <summary>
+              Looks up a localized string similar to An error occurred while starting Pair to Mac Agents. Details: {0}.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Properties.Resources.RemoteServer_FingerprintError">
+            <summary>
+              Looks up a localized string similar to An unexpected error occurred while validating the server fingerprint. Details: {0}.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Properties.Resources.RemoteServer_RegisterExceptionsHandler_Error">
+            <summary>
+              Looks up a localized string similar to An error occurred while registering a handler for remote exception messages, so the remote errors content will not be handled in this active connection.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Properties.Resources.RemoteServer_RemoteExceptions_Error">
+            <summary>
+              Looks up a localized string similar to A remote error occurred in the connected Mac.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Properties.Resources.RemoteServer_Status_Connecting">
+            <summary>
+              Looks up a localized string similar to Starting connection process....
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Properties.Resources.RemoteServer_Status_Disconnected">
+            <summary>
+              Looks up a localized string similar to Disconnected from the Mac.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Properties.Resources.RemoteServer_Status_Failed_Simple">
+            <summary>
+              Looks up a localized string similar to Connection to &apos;{0}&apos; failed to complete..
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Properties.Resources.RemoteServer_Status_Failed_WithDetails">
+            <summary>
+              Looks up a localized string similar to Connection to &apos;{0}&apos; failed to complete. Error: {1}. Details: {2}.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Properties.Resources.RemoteServer_Status_Failed_WithError">
+            <summary>
+              Looks up a localized string similar to Connection to &apos;{0}&apos; failed to complete. Error: {1}.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Properties.Resources.RemoteServer_Status_Successfully">
+            <summary>
+              Looks up a localized string similar to Successfully connected to the Mac!.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Properties.Resources.RemoteServerProvider_RemoteServerConnected">
+            <summary>
+              Looks up a localized string similar to A connection to a {0} server source has been established on: {1}.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Properties.Resources.ServerData_CheckingHost">
+            <summary>
+              Looks up a localized string similar to Checking host....
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Properties.Resources.ServerData_GetHostsCredentials_DecryptionError">
+            <summary>
+              Looks up a localized string similar to The credentials for &apos;{0}&apos; could not be retrieved because of a decryption issue.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Properties.Resources.ServerData_HostUnreachable">
+            <summary>
+              Looks up a localized string similar to Host unreachable.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Properties.Resources.ServerData_StorePassword_EncryptionError">
+            <summary>
+              Looks up a localized string similar to The credentials for &apos;{0}&apos; could not be saved because of an encryption issue.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Properties.Resources.ServerData_UnnamedServer">
+            <summary>
+              Looks up a localized string similar to Unnamed Host.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Properties.Resources.ServerSelectorModel_Errors_CouldNotResolveServer">
+            <summary>
+              Looks up a localized string similar to Couldn&apos;t resolve Mac &quot;{0}&quot;..
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Properties.Resources.ServerSelectorModel_Errors_ManualServer">
+            <summary>
+              Looks up a localized string similar to Error looking for Mac.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Properties.Resources.ServerSelectorModel_HeaderForDetectedServers">
+            <summary>
+              Looks up a localized string similar to Select a Mac:.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Properties.Resources.ServerState_Configured">
+            <summary>
+              Looks up a localized string similar to Pair to Mac Agent - {0} (Configured...).
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Properties.Resources.ServerState_Configuring">
+            <summary>
+              Looks up a localized string similar to Pair to Mac Agent - {0} (Configuring...).
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Properties.Resources.ServerState_Connected">
+            <summary>
+              Looks up a localized string similar to Paired to Mac - {0} (Connected).
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Properties.Resources.ServerState_Connecting">
+            <summary>
+              Looks up a localized string similar to Pairing to Mac - {0} (Connecting...).
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Properties.Resources.ServerState_Disconnected">
+            <summary>
+              Looks up a localized string similar to Pair to Mac - Disconnected.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Properties.Resources.ServerState_StartingAgents">
+            <summary>
+              Looks up a localized string similar to Pair to Mac Agent - {0} (Starting Agents...).
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Properties.Resources.ServerState_UnexpectedError">
+            <summary>
+              Looks up a localized string similar to An unexpected error occurred while executing a workflow step. Server State: &apos;{0}&apos;, Details: {1}.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Properties.Resources.ServerState_Validating">
+            <summary>
+              Looks up a localized string similar to Xamarin Agent - {0} (Validating...).
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Properties.Resources.ServerStateChanged_Handler_Error">
+            <summary>
+              Looks up a localized string similar to An unexpected error occurred while handling XMA Server State changes.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Properties.Resources.ServerStateContext_Agent_StatusReport">
+            <summary>
+              Looks up a localized string similar to {0} Agent is {1}....
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Properties.Resources.ServerStateContext_NoHost">
+            <summary>
+              Looks up a localized string similar to No Host.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Properties.Resources.ServerStateContext_Transition">
+            <summary>
+              Looks up a localized string similar to Server State transition from {0} to {1} on {2}.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Properties.Resources.SshConnectedState_Report">
+            <summary>
+              Looks up a localized string similar to SSH connection to &apos;{0}&apos; has been established....
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Properties.Resources.SshKeysConfigurator_Error">
+            <summary>
+              Looks up a localized string similar to An unexpected error occurred while checking the SSH configuration of &apos;{0}&apos;.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Properties.Resources.SshKeysConfigurator_KeysError">
+            <summary>
+              Looks up a localized string similar to An error occurred while trying to generate the SSH keys for &apos;{0}&apos;.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Properties.Resources.SshKeysConfigurator_Report">
+            <summary>
+              Looks up a localized string similar to Checking SSH configuration....
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Properties.Resources.SshPassphraseModel_Message_Caption">
+            <summary>
+              Looks up a localized string similar to Attention.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Properties.Resources.SshPassphraseModel_Message_Text">
+            <summary>
+              Looks up a localized string similar to The passphrase cannot be empty.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Properties.Resources.StartConsoleHandler_ToolNotFound">
+            <summary>
+              Looks up a localized string similar to The tool &apos;{0}&apos; could not be found in &apos;{1}&apos;.
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Properties.Resources.ValidatingState_Report">
+            <summary>
+              Looks up a localized string similar to Performing server validations against &apos;{0}&apos;....
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.Properties.Resources.ViewModel_InvalidExpressionProperty">
+            <summary>
+              Looks up a localized string similar to The expression &apos;{0}&apos; does not contain a valid property..
+            </summary>
+        </member>
+        <member name="T:Xamarin.Messaging.Integration.RemoteServerCredentials">
+            <summary>
+            Represents the credentials of a remote server
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.RemoteServerCredentials.#ctor(System.String,System.String,System.Security.SecureString)">
+            <summary>
+            Creates a new instance of <see cref="T:Xamarin.Messaging.Integration.RemoteServerCredentials"/>
+            </summary>
+            <param name="serverFingerprint">The fingerprint of the remote server</param>
+            <param name="username">The username of the remote server</param>
+            <param name="password">The password of the remote server</param>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.RemoteServerCredentials.ServerFingerprint">
+            <summary>
+            Gets the fingerprint of the remote server
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.RemoteServerCredentials.Username">
+            <summary>
+            Gets the username of the remote server
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.RemoteServerCredentials.Password">
+            <summary>
+            Gets the password of the remote server
+            </summary>
+        </member>
+        <member name="T:Xamarin.Messaging.Integration.RemoteServerDialogResult`1">
+            <summary>
+            Represents the possible result of a user interaction with a Messaging related dialog
+            </summary>
+            <typeparam name="T">The type of result that the dialog interaction will return</typeparam>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.RemoteServerDialogResult`1.#ctor(`0,System.Boolean)">
+            <summary>
+            Creates a new instance of <see cref="T:Xamarin.Messaging.Integration.RemoteServerDialogResult`1"/>
+            </summary>
+            <param name="result">The result of the dialog interaction</param>
+            <param name="cancelled">A value that indicates if the dialog was cancelled by the user</param>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.RemoteServerDialogResult`1.Result">
+            <summary>
+            Gets the result of the dialog interaction
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.RemoteServerDialogResult`1.Cancelled">
+            <summary>
+            Gets a value that indicates if the dialog was cancelled by the user
+            </summary>
+        </member>
+        <member name="T:Xamarin.Messaging.Integration.RemoteServerExecutionResult">
+            <summary>
+            Represents the possible result of a configuration or validation performed against a remote server as part of the connection
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.RemoteServerExecutionResult.#ctor(System.Boolean,System.String)">
+            <summary>
+            Creates a new instance of <see cref="T:Xamarin.Messaging.Integration.RemoteServerExecutionResult"/>
+            </summary>
+            <param name="succeeded">A value that indicates if the execution succeeded</param>
+            <param name="message">The additional message for the execution result, if any</param>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.RemoteServerExecutionResult.#ctor(System.Exception,System.String)">
+            <summary>
+            Creates a new instance of <see cref="T:Xamarin.Messaging.Integration.RemoteServerExecutionResult"/>
+            </summary>
+            <param name="ex">The exception associated with the result, in case it is a failure</param>
+            <param name="message">The additional message for the execution result, if any</param>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.RemoteServerExecutionResult.Succeeded">
+            <summary>
+            Gets a value that indicates if the execution succeeded
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.RemoteServerExecutionResult.Message">
+            <summary>
+            Gets the additional message for the execution result, if any
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.RemoteServerExecutionResult.Exception">
+            <summary>
+            Gets the exception associated with the result, in case it is a failure
+            </summary>
+        </member>
+        <member name="T:Xamarin.Messaging.Integration.RemoteServerImages">
+            <summary>
+            Represents the images to display in the UI to represent a remote server
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.RemoteServerImages.NewServerImage">
+            <summary>
+            Gets or sets the image for a new remote server in the UI
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.RemoteServerImages.KnownServerImage">
+            <summary>
+            Gets or sets the image for a known remote server in the UI
+            </summary>
+        </member>
+        <member name="T:Xamarin.Messaging.Integration.RemoteServerProvider">
+            <summary>
+            Default implementation of <see cref="T:Xamarin.Messaging.Integration.IRemoteServerProvider"/>, that represents a provider of remote servers and remote server events
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.RemoteServerProvider.#ctor(Merq.IEventStream)">
+            <summary>
+            Creates a new instance of <see cref="T:Xamarin.Messaging.Integration.RemoteServerProvider"/>
+            </summary>
+            <param name="eventStream">The event stream to subscribe to events</param>
+        </member>
+        <member name="E:Xamarin.Messaging.Integration.RemoteServerProvider.ServerConnected">
+            <summary>
+            Event that is raised when a remote server is connected
+            </summary>
+        </member>
+        <member name="E:Xamarin.Messaging.Integration.RemoteServerProvider.ServerDisconnected">
+            <summary>
+            Event that is raised when a remote server is disconnected
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.RemoteServerProvider.GetConnectedServer(Xamarin.Messaging.MessagingPlatform)">
+            <summary>
+            Gets the connected remote server of a given platform, if any
+            </summary>
+            <param name="platform">The platform to look for a connected remote server</param>
+            <returns>The connected remote server, if any</returns>
+        </member>
+        <member name="T:Xamarin.Messaging.Integration.RemoteServerSource">
+            <summary>
+            Base class to represent a remote server source, which has a platform, 
+            known servers and a remote server interface to perform remote actions
+            </summary>
+        </member>
+        <member name="F:Xamarin.Messaging.Integration.RemoteServerSource.messagingService">
+            <summary>
+            The messaging service instance to use
+            </summary>
+        </member>
+        <member name="F:Xamarin.Messaging.Integration.RemoteServerSource.fingerprintRetriever">
+            <summary>
+            The fingerprint retriever instance to use
+            </summary>
+        </member>
+        <member name="F:Xamarin.Messaging.Integration.RemoteServerSource.remoteSettings">
+            <summary>
+            The remote settings to use
+            </summary>
+        </member>
+        <member name="F:Xamarin.Messaging.Integration.RemoteServerSource.dialogProvider">
+            <summary>
+            The dialog provider instance to use
+            </summary>
+        </member>
+        <member name="F:Xamarin.Messaging.Integration.RemoteServerSource.analyticsProvider">
+            <summary>
+            The analytics provider instance to use
+            </summary>
+        </member>
+        <member name="F:Xamarin.Messaging.Integration.RemoteServerSource.progress">
+            <summary>
+            The progress instance to use
+            </summary>
+        </member>
+        <member name="F:Xamarin.Messaging.Integration.RemoteServerSource.errorsManager">
+            <summary>
+            The errors manager instance to use
+            </summary>
+        </member>
+        <member name="F:Xamarin.Messaging.Integration.RemoteServerSource.asyncManager">
+            <summary>
+            The joinable task context to use for threading management
+            </summary>
+        </member>
+        <member name="F:Xamarin.Messaging.Integration.RemoteServerSource.eventStream">
+            <summary>
+            The event stream instance to use
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.RemoteServerSource.#ctor(Xamarin.Messaging.Ssh.IMessagingService,Xamarin.Messaging.Integration.IFingerprintRetriever,Xamarin.Messaging.Integration.IRemoteServerSettings,Xamarin.Messaging.Integration.IServerDialogProvider,Xamarin.Messaging.Analytics.IMessagingAnalyticsProvider,System.Lazy{System.IProgress{System.String}},Xamarin.Messaging.Integration.IErrorsManager,Microsoft.VisualStudio.Threading.JoinableTaskContext,Merq.IEventStream)">
+            <summary>
+            Creates a new instance of <see cref="T:Xamarin.Messaging.Integration.RemoteServerSource"/>
+            </summary>
+            <param name="messagingService">The messaging service instance to use</param>
+            <param name="fingerprintRetriever">The fingerprint retriever instance to use</param>
+            <param name="remoteSettings">The remote settings to use</param>
+            <param name="dialogProvider">The dialog provider instance to use</param>
+            <param name="analyticsProvider">The analytics provider instance to use</param>
+            <param name="progress">The progress instance to use</param>
+            <param name="errorsManager">The errors manager instance to use</param>
+            <param name="asyncManager">The joinable task context to use for threading management</param>
+            <param name="eventStream">The event stream instance to use</param>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.RemoteServerSource.Platform">
+            <summary>
+            Gets the platform of the remote server source
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.RemoteServerSource.Type">
+            <summary>
+            Gets the type of the remote server source
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.RemoteServerSource.AutoConnect">
+            <summary>
+            Gets a value that indicates if the remote servers from this source supports auto connection
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.RemoteServerSource.KnownServers">
+            <summary>
+            Gets the list of known remote servers from this source
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.RemoteServerSource.GetServerInterface">
+            <summary>
+            Gets the interface to interact with remote servers
+            </summary>
+            <returns>The interface to interact with remote servers</returns>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.RemoteServerSource.GetContextConfigurator">
+            <summary>
+            Gets the context configurator for this source
+            </summary>
+            <returns>The instance of the context configurator to use</returns>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.RemoteServerSource.GetImages">
+            <summary>
+            Gets the images that represents the remote servers for this source
+            </summary>
+            <returns>The images that represents the remote servers for this source</returns>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.RemoteServerSource.GetDiscoveryService">
+            <summary>
+            Gets the instance of the service that provides information for remote server discovery in the network
+            </summary>
+            <returns>The instance of the service that provides information for remote server discovery in the network</returns>
+        </member>
+        <member name="T:Xamarin.Messaging.Integration.RemoteServerSourceManager">
+            <summary>
+            Default implementation of <see cref="T:Xamarin.Messaging.Integration.IRemoteServerSourceManager"/>, that represents a manager of remote server sources
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.RemoteServerSourceManager.#ctor(System.Collections.Generic.IEnumerable{Xamarin.Messaging.Integration.IRemoteServerSource})">
+            <summary>
+            Creates a new instance of <see cref="T:Xamarin.Messaging.Integration.RemoteServerSourceManager"/>
+            </summary>
+            <param name="serverSources">The collection of remote server sources implementations</param>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.RemoteServerSourceManager.Platforms">
+            <summary>
+            Gets the remote server source platforms
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.RemoteServerSourceManager.ActiveSources">
+            <summary>
+            Gets the active remote server sources
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.RemoteServerSourceManager.InactiveSources">
+            <summary>
+            Gets the inactive remote server sources
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.RemoteServerSourceManager.CurrentSource">
+            <summary>
+            Gets the current remote server source being used
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.RemoteServerSourceManager.AddSource(Xamarin.Messaging.Integration.IRemoteServerSource)">
+            <summary>
+            Register a new remote server source
+            </summary>
+            <param name="source">The remote server source to register</param>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.RemoteServerSourceManager.RemoveSource(Xamarin.Messaging.MessagingPlatform)">
+            <summary>
+            Unregister a remote server source, marking it as inactive
+            </summary>
+            <param name="platform">The platform of the remote server source to unregister</param>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.RemoteServerSourceManager.GetSource(Xamarin.Messaging.MessagingPlatform,System.Boolean@)">
+            <summary>
+            Gets the remote server source of a given platform
+            </summary>
+            <param name="platform">The platform to get the remote server source</param>
+            <param name="isActive">A value that indicates if the remote server source is active or not</param>
+            <returns>The resulting remote server source</returns>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.RemoteServerSourceManager.SetCurrentSource(Xamarin.Messaging.MessagingPlatform)">
+            <summary>
+            Sets the remote server source of a given platform as current
+            </summary>
+            <param name="platform">The platform of the remote server source to register as current</param>
+        </member>
+        <member name="T:Xamarin.Messaging.Integration.RemoteServerType">
+            <summary>
+            Possible types of remote servers
+            </summary>
+        </member>
+        <member name="F:Xamarin.Messaging.Integration.RemoteServerType.Server">
+            <summary>
+            Remote server
+            </summary>
+        </member>
+        <member name="F:Xamarin.Messaging.Integration.RemoteServerType.Device">
+            <summary>
+            Remote device
+            </summary>
+        </member>
+        <member name="T:Xamarin.Messaging.Integration.ServerDisconnectedEventArgs">
+            <summary>
+            Represents the arguments of a remote server disconnection event
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.ServerDisconnectedEventArgs.#ctor(Xamarin.Messaging.Integration.IRemoteServer,Xamarin.Messaging.Client.ClientDisconnectedReason)">
+            <summary>
+            Creates a new instance of <see cref="T:Xamarin.Messaging.Integration.ServerDisconnectedEventArgs"/>
+            </summary>
+            <param name="remoteServer">The remote server that has been disconnected</param>
+            <param name="reason">The reason of the remote server disconnection</param>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.ServerDisconnectedEventArgs.RemoteServer">
+            <summary>
+            Gets the remote server that has been disconnected
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.ServerDisconnectedEventArgs.Reason">
+            <summary>
+            Gets the reason of the remote server disconnection
+            </summary>
+        </member>
+        <member name="T:Xamarin.Messaging.Integration.ServerDiscoveryInfo">
+            <summary>
+            Represents the information provided by an <see cref="T:Xamarin.Messaging.Integration.IServerDiscoveryService"/>
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.ServerDiscoveryInfo.#ctor(System.Net.IPHostEntry,System.String)">
+            <summary>
+            Creates a new instance of <see cref="T:Xamarin.Messaging.Integration.ServerDiscoveryInfo"/>
+            </summary>
+            <param name="hostEntry">The host entry of the discovered remote server</param>
+            <param name="serviceType">The service type of discovered remote server</param>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.ServerDiscoveryInfo.HostEntry">
+            <summary>
+            Gets the host entry of the discovered remote server
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.ServerDiscoveryInfo.HostName">
+            <summary>
+            Gets the host name of the discovered remote server
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.ServerDiscoveryInfo.ServiceType">
+            <summary>
+            Gets the service type of discovered remote server
+            </summary>
+        </member>
+        <member name="T:Xamarin.Messaging.Integration.ServerStateChangedEventArgs">
+            <summary>
+            Represents the arguments of an event of a remote server state change
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.ServerStateChangedEventArgs.#ctor(Xamarin.Messaging.Integration.State.IServerState,Xamarin.Messaging.Integration.State.IServerState)">
+            <summary>
+            Creates a new instance of <see cref="T:Xamarin.Messaging.Integration.ServerStateChangedEventArgs"/>
+            </summary>
+            <param name="newState">The new state of the remote server</param>
+            <param name="previousState">The previous state of the remote server</param>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.ServerStateChangedEventArgs.NewState">
+            <summary>
+            Gets the new state of the remote server
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.ServerStateChangedEventArgs.PreviousState">
+            <summary>
+            Gets the previous state of the remote server
+            </summary>
+        </member>
+        <member name="T:Xamarin.Messaging.Integration.State.IConnectedState">
+            <summary>
+            Contract that defines a remote server connected state in a Messaging session
+            </summary>
+        </member>
+        <member name="T:Xamarin.Messaging.Integration.State.IConnectingState">
+            <summary>
+            Contract that defines a remote server connecting state in a Messaging session
+            </summary>
+        </member>
+        <member name="T:Xamarin.Messaging.Integration.State.IDisconnectedState">
+            <summary>
+            Contract that defines a remote server disconnected state in a Messaging session
+            </summary>
+        </member>
+        <member name="T:Xamarin.Messaging.Integration.State.IServerState">
+            <summary>
+            Contract that defines a remote server state that participates in a workflow for a remote server action
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.State.IServerState.Name">
+            <summary>
+            Gets the name of the remote server state
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.State.IServerState.Context">
+            <summary>
+            Gets the context to interact with the current Messaging session
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.State.IServerState.CurrentServer">
+            <summary>
+            Gets the data of the remote server being used in the current state
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.State.IServerState.Icon">
+            <summary>
+            Gets the icon that represents the current state
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.State.IServerState.Tooltip">
+            <summary>
+            Gets the tooltip to use for the current state
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.State.IServerState.Refresh">
+            <summary>
+            Refresh the current server status given the current state configuration
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.State.IServerState.ReportAsync(System.String,System.Nullable{System.Double})">
+            <summary>
+            Reports the information of the current state
+            </summary>
+            <param name="title">Title to report</param>
+            <param name="progress">Progress to report, if needed</param>
+        </member>
+        <member name="T:Xamarin.Messaging.Integration.State.IServerStateContext">
+            <summary>
+            Contract that defines the context and elements of a Messaging session
+            </summary>
+        </member>
+        <member name="E:Xamarin.Messaging.Integration.State.IServerStateContext.StateChanged">
+            <summary>
+            Event that is raised when there is a change of state in a remote server
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.State.IServerStateContext.CurrentState">
+            <summary>
+            Gets the current state of the Messaging session
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.State.IServerStateContext.RemoteServer">
+            <summary>
+            Gets the interface to interact against a remote server
+            </summary>
+        </member>
+        <member name="P:Xamarin.Messaging.Integration.State.IServerStateContext.ServerContextProvider">
+            <summary>
+            Gets the provider of remote servers information
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.State.IServerStateContext.SetStateAsync(Xamarin.Messaging.Integration.State.IServerState)">
+            <summary>
+            Performs a change if state in the current remote server
+            </summary>
+            <param name="newState">The new state to apply in the remote server</param>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.State.IServerStateContext.ReportProgressAsync(System.String,System.String,System.String,System.Nullable{System.Double},System.Boolean)">
+            <summary>
+            Shows an progress message to the user
+            </summary>
+            <param name="message">The message to show to the user</param>
+            <param name="automationMessage">The message to use for automation purposes</param>
+            <param name="title">The title to show to the user</param>
+            <param name="percentage">The progress percentage of the message</param>
+            <param name="autoHide">A value that indicates if the message should be hidden automatically</param>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.State.IServerStateContext.ReportInformationAsync(System.String,System.String,System.String,System.Boolean)">
+            <summary>
+            Shows an information message to the user
+            </summary>
+            <param name="message">The message to show to the user</param>
+            <param name="automationMessage">The message to use for automation purposes</param>
+            <param name="title">The title to show to the user</param>
+            <param name="autoHide">A value that indicates if the message should be hidden automatically</param>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.State.IServerStateContext.ReportWarningAsync(System.String,System.String,System.String,System.Exception)">
+            <summary>
+            Shows a warning message to the user
+            </summary>
+            <param name="message">The message to show to the user</param>
+            <param name="automationMessage">The message to use for automation purposes</param>
+            <param name="title">The title to show to the user</param>
+            <param name="ex">The exception that is causing the warning to be shown, if any</param>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.State.IServerStateContext.ReportErrorAsync(System.String,System.String,System.String,System.Exception)">
+            <summary>
+            Shows an error message to the user
+            </summary>
+            <param name="message">The message to show to the user</param>
+            <param name="automationMessage">The message to use for automation purposes</param>
+            <param name="title">The title to show to the user</param>
+            <param name="ex">The exception that is causing the error to be shown, if any</param>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.State.IServerStateContext.ReportAttentionRequiredAsync(System.String,System.String)">
+            <summary>
+            Shows a message that requires user attention
+            </summary>
+            <param name="message">The message to show to the user</param>
+            <param name="automationMessage">The message to use for automation purposes</param>
+            <returns>A value that indicates if the user response was positive</returns>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.State.IServerStateContext.ReportAttentionRequiredAsync(System.String,System.String,System.String)">
+            <summary>
+            Shows a message that requires user attention
+            </summary>
+            <param name="title">The title to show to the user</param>
+            <param name="message">The message to show to the user</param>
+            <param name="automationMessage">The message to use for automation purposes</param>
+            <returns>A value that indicates if the user response was positive</returns>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.State.IServerStateContext.ReportActionRequiredAsync(System.String,System.Func{System.Threading.Tasks.Task{System.Boolean}},System.String,System.String)">
+            <summary>
+            Shows a message that requires user attention and interaction to execute a specific action
+            </summary>
+            <param name="message">The message to show to the user</param>
+            <param name="asyncAction">The action to perform after the user interacts</param>
+            <param name="additionalInformation">The additional information to show to the user</param>
+            <param name="automationMessage">The message to use for automation purposes</param>
+            <returns>A value that indicates if the user accepted the proposed action</returns>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.State.IServerStateContext.ReportActionRequiredAsync(System.String,System.String,System.Func{System.Threading.Tasks.Task{System.Boolean}},System.String,System.String)">
+            <summary>
+            Shows a message that requires user attention and interaction to execute a specific action
+            </summary>
+            <param name="message">The message to show to the user</param>
+            <param name="actionText">The text of the action control</param>
+            <param name="asyncAction">The action to perform after the user interacts</param>
+            <param name="additionalInformation">The additional information to show to the user</param>
+            <param name="automationMessage">The message to use for automation purposes</param>
+            <returns>A value that indicates if the user accepted the proposed action</returns>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.State.IServerStateContext.ReportActionRequiredAsync(System.String,System.String,System.String,System.Func{System.Threading.Tasks.Task{System.Boolean}},System.String,System.String)">
+            <summary>
+            Shows a message that requires user attention and interaction to execute a specific action
+            </summary>
+            <param name="message">The message to show to the user</param>
+            <param name="actionText">The text of the action control</param>
+            <param name="cancelText">The text of the cancel control</param>
+            <param name="asyncAction">The action to perform after the user interacts</param>
+            <param name="additionalInformation">The additional information to show to the user</param>
+            <param name="automationMessage">The message to use for automation purposes</param>
+            <returns>A value that indicates if the user accepted the proposed action</returns>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.State.IServerStateContext.ReportActionRequiredAsync(System.String,System.String,System.String,System.String,System.Func{System.Threading.Tasks.Task{System.Boolean}},System.String,System.String)">
+            <summary>
+            Shows a message that requires user attention and interaction to execute a specific action
+            </summary>
+            <param name="title">The title to show to the user</param>
+            <param name="message">The message to show to the user</param>
+            <param name="actionText">The text of the action control</param>
+            <param name="cancelText">The text of the cancel control</param>
+            <param name="asyncAction">The action to perform after the user interacts</param>
+            <param name="additionalInformation">The additional information to show to the user</param>
+            <param name="automationMessage">The message to use for automation purposes</param>
+            <returns>A value that indicates if the user accepted the proposed action</returns>
+        </member>
+        <member name="T:Xamarin.Messaging.Integration.State.ServerStateContextExtensions">
+            <summary>
+            Extension methods for <see cref="T:Xamarin.Messaging.Integration.State.IServerState"/>
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.State.ServerStateContextExtensions.IsInProgress(Xamarin.Messaging.Integration.State.IServerState)">
+            <summary>
+            Gets a value that indicates if the current state represents an in-progress state
+            </summary>
+            <param name="state">The state to analyze</param>
+            <returns>A value that indicates if the current state represents an in-progress state</returns>
+        </member>
+        <member name="M:Xamarin.Messaging.Integration.State.ServerStateContextExtensions.IsStartingAgents(Xamarin.Messaging.Integration.State.IServerState)">
+            <summary>
+            Gets a value that indicates if the current state represents a state of starting agents
+            </summary>
+            <param name="state">The state to analyze</param>
+            <returns>A value that indicates if the current state represents a state of starting agents</returns>
+        </member>
+        <member name="T:Xamarin.Messaging.Ssh.ISshCommandsExtensions">
+            <summary>
+            Extension methods for <see cref="T:Xamarin.Messaging.Ssh.ISshCommands"/>
+            </summary>
+        </member>
+        <member name="M:Xamarin.Messaging.Ssh.ISshCommandsExtensions.RunSudoCommandAsync(Xamarin.Messaging.Ssh.ISshCommands,System.String,Xamarin.Messaging.Integration.State.IServerStateContext)">
+            <summary>
+            Executes a sudo command using a password and an interactive shell, and showing a password prompt if needed
+            </summary>
+            <param name="sshCommands">Current interface for running the SSH commands</param>
+            <param name="commandText">The command to execute as sudo</param>
+            <param name="context">The remote server state context to use for prompting credentials if needed</param>
+            <returns>An observable sequence of the progress of the command execution</returns>
+             <exception cref="T:Xamarin.Messaging.Ssh.Exceptions.SshRootAuthenticationException">SshRootAuthenticationException</exception>
+        </member>
+        <member name="M:Xamarin.Messaging.Ssh.ISshCommandsExtensions.RunSudoCommandAsync(Xamarin.Messaging.Ssh.ISshCommands,System.String,Xamarin.Messaging.Integration.State.IServerStateContext,System.String)">
+            <summary>
+            Executes a sudo command using a password and an interactive shell, and showing a password prompt if needed
+            </summary>
+            <param name="sshCommands">Current interface for running the SSH commands</param>
+            <param name="commandText">The command to execute as sudo</param>
+            <param name="context">The remote server state context to use for prompting credentials if needed</param>
+            <param name="credentialsHeaderText">Text to use in the header of the password prompt, if shown</param>
+            <returns>An observable sequence of the progress of the command execution</returns>
+             <exception cref="T:Xamarin.Messaging.Ssh.Exceptions.SshRootAuthenticationException">SshRootAuthenticationException</exception>
+        </member>
+        <member name="M:Xamarin.Messaging.Ssh.ISshCommandsExtensions.ExecuteSudoCommandActionAsync(Xamarin.Messaging.Ssh.ISshCommands,System.Func{System.Security.SecureString,System.Threading.Tasks.Task{System.IObservable{System.String}}},Xamarin.Messaging.Integration.State.IServerStateContext,System.Boolean,System.Boolean,System.String,System.String,System.String)">
+            <summary>
+            Executes a specific action against a remote server, that requires root authentication
+            </summary>
+            <param name="sshCommands">Current interface for running the SSH commands</param>
+            <param name="sudoCommandAction">The action to execute against a remote server, that requires root authentication</param>
+            <param name="context">The remote server state context to use for prompting credentials if needed</param>
+            <param name="forceCredentialsDialog">A value that indicates if the password prompt should be forced to show</param>
+            <param name="showError">A value that indicates if an error should be shown if something happens with the password prompt</param>
+            <param name="headerText">The custom header text to use in the password prompt, if needed</param>
+            <param name="dialogText">The custom dialog text to use in the password prompt, if needed</param>
+            <param name="dialogTooltip">The custom dialog tooltip text to use in the password prompt, if needed</param>
+            <returns>An observable sequence of the progress of the action execution</returns>
+        </member>
+    </members>
+</doc>
